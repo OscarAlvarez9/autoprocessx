@@ -105,7 +105,7 @@ export default async function BlogPostPage({ params }: Params) {
         dateModified: post.date,
         articleSection: cat.name,
         ...(post.tags.length > 0 && { keywords: post.tags.join(", ") }),
-        ...(post.cover && { image: post.cover }),
+        ...(post.cover && { image: post.cover.startsWith("/") ? `${SITE_URL}${post.cover}` : post.cover }),
         // El autor es Óscar (la persona), no la marca: es lo que Google y los
         // asistentes usan para saber quién firma el contenido.
         author: { "@id": FOUNDER_ID },

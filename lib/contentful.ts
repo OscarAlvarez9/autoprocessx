@@ -1,11 +1,11 @@
 import { createClient } from "contentful"
 import { CATEGORIES, CATEGORY_ALIASES, CATEGORY_FALLBACK } from "./blogCategories"
 import { POST_SEO } from "./postSeo"
+import { localPosts, getLocalPost, mergePosts } from "./localPosts"
 import type { Document } from "@contentful/rich-text-types"
 import {
     blogPosts as seedPosts,
     getPostSeed,
-    getPostsByCategorySeed,
     retiredPostSlugs,
     sortedSeedPosts,
     type BlogPost,
@@ -376,18 +376,21 @@ export async function fetchAllSlugs(): Promise<string[]> {
 
 /* ------------------------------------------------------------------ */
 /*  Unified getters                                                   */
-/*  - If Contentful is configured (env vars set) → only Contentful.   */
-/*  - If NOT configured → fall back to local seed posts.              */
+/*  - Contentful configurado → Contentful + artículos del repo.       */
+/*  - Sin Contentful → posts de ejemplo + artículos del repo.         */
+/*  Los artículos del repo (lib/localPosts.ts) se suman siempre; si un */
+/*  slug existe también en Contentful, gana Contentful.               */
 /* ------------------------------------------------------------------ */
 
+const repoPosts = () => localPosts.map((p) => p.post).filter((p) => !(p.slug in retiredPostSlugs))
+
 export async function getAllPosts(): Promise<BlogPost[]> {
-    if (!isConfigured) return sortedSeedPosts()
-    return fetchAllPosts()
+    const base = isConfigured ? await fetchAllPosts() : sortedSeedPosts()
+    return mergePosts(base, repoPosts())
 }
 
 export async function getPostsByCategory(category: CategorySlug): Promise<BlogPost[]> {
-    if (!isConfigured) return getPostsByCategorySeed(category)
-    const all = await fetchAllPosts()
+    const all = await getAllPosts()
     return all.filter((p) => p.category === category)
 }
 
@@ -401,16 +404,15 @@ export async function getPostWithBody(
     let decoded = slug
     try { decoded = decodeURIComponent(slug) } catch { /* slug malformado: se usa tal cual */ }
     const clean = cleanSlug(decoded)
-    if (!isConfigured) {
-        const seed = getPostSeed(clean)
-        return seed ? { post: seed } : null
-    }
-    return fetchPostBySlug(clean)
+    const fromCms = isConfigured ? await fetchPostBySlug(clean) : (() => { const seed = getPostSeed(clean); return seed ? { post: seed } : null })()
+    if (fromCms) return fromCms
+    const local = clean in retiredPostSlugs ? undefined : getLocalPost(clean)
+    return local ? { post: local.post, body: local.body } : null
 }
 
 export async function getAllPostSlugs(): Promise<string[]> {
-    if (!isConfigured) return seedPosts.map((p) => p.slug)
-    return fetchAllSlugs()
+    const base = isConfigured ? await fetchAllSlugs() : seedPosts.map((p) => p.slug)
+    return [...new Set([...base, ...repoPosts().map((p) => p.slug)])]
 }
 
 /** Debug helper: returns raw Contentful fields for a slug (dev only). */

@@ -1,0 +1,200 @@
+{
+ "id": "productos-agotados-seo",
+ "titulo": "Productos agotados",
+ "size": [
+  1536,
+  1024
+ ],
+ "seed": 21,
+ "duration": 4.0,
+ "light": {
+  "x": 0.25,
+  "y": 0.15
+ },
+ "paper": {
+  "kind": "sheet",
+  "x": 290,
+  "y": 190,
+  "w": 640,
+  "h": 620,
+  "rotate": 2.5
+ },
+ "drawing": [
+  {
+   "type": "box",
+   "x": 235.0,
+   "y": 60.0,
+   "w": 170,
+   "h": 70,
+   "scribble": 1,
+   "fill": "butter",
+   "dur": 0.35,
+   "t": 0.0
+  },
+  {
+   "type": "arrow",
+   "points": [
+    [
+     320,
+     132
+    ],
+    [
+     110,
+     290
+    ]
+   ],
+   "curve": false,
+   "dur": 0.35,
+   "t": 0.28
+  },
+  {
+   "type": "arrow",
+   "points": [
+    [
+     320,
+     132
+    ],
+    [
+     320,
+     290
+    ]
+   ],
+   "curve": false,
+   "dur": 0.35,
+   "t": 0.56
+  },
+  {
+   "type": "arrow",
+   "points": [
+    [
+     320,
+     132
+    ],
+    [
+     530,
+     290
+    ]
+   ],
+   "curve": false,
+   "dur": 0.35,
+   "t": 0.84
+  },
+  {
+   "type": "box",
+   "x": 30.0,
+   "y": 297.0,
+   "w": 160,
+   "h": 66,
+   "scribble": 1,
+   "dur": 0.35,
+   "t": 1.12
+  },
+  {
+   "type": "box",
+   "x": 240.0,
+   "y": 297.0,
+   "w": 160,
+   "h": 66,
+   "scribble": 1,
+   "dur": 0.35,
+   "t": 1.4
+  },
+  {
+   "type": "box",
+   "x": 450.0,
+   "y": 297.0,
+   "w": 160,
+   "h": 66,
+   "scribble": 1,
+   "dur": 0.35,
+   "t": 1.68
+  },
+  {
+   "type": "check",
+   "x": 92,
+   "y": 402,
+   "size": 34,
+   "dur": 0.35,
+   "t": 1.96
+  },
+  {
+   "type": "arrow",
+   "points": [
+    [
+     320,
+     365
+    ],
+    [
+     320,
+     470
+    ]
+   ],
+   "dur": 0.35,
+   "t": 2.24
+  },
+  {
+   "type": "box",
+   "x": 240.0,
+   "y": 472.0,
+   "w": 160,
+   "h": 66,
+   "fill": "accent",
+   "scribble": 1,
+   "dur": 0.35,
+   "t": 2.52
+  },
+  {
+   "type": "cross",
+   "x": 514,
+   "y": 404,
+   "size": 30,
+   "dur": 0.35,
+   "t": 2.8
+  },
+  {
+   "type": "scribble",
+   "x": 440,
+   "y": 470,
+   "w": 170,
+   "lines": 2,
+   "color": "inkSoft",
+   "dur": 0.35,
+   "t": 3.08
+  }
+ ],
+ "props": [
+  {
+   "type": "box",
+   "x": 1070,
+   "y": 120,
+   "w": 250,
+   "h": 190,
+   "open": true,
+   "angle": 8
+  },
+  {
+   "type": "box",
+   "x": 1140,
+   "y": 400,
+   "w": 210,
+   "h": 160,
+   "angle": -7
+  },
+  {
+   "type": "tag",
+   "x": 1040,
+   "y": 690,
+   "w": 120,
+   "h": 66,
+   "angle": -14,
+   "string": 90
+  },
+  {
+   "type": "pencil",
+   "x": 110,
+   "y": 900,
+   "len": 400,
+   "angle": -9
+  }
+ ]
+}

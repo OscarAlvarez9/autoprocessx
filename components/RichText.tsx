@@ -79,6 +79,24 @@ const options: Options = {
             </blockquote>
         ),
         [BLOCKS.HR]: () => <hr className="my-10 border-[#E1DCCB]" />,
+        // Tablas de criterios (p. ej. qué hacer con un producto agotado). En
+        // móvil se desplazan en horizontal dentro de su caja, sin romper la página.
+        [BLOCKS.TABLE]: (_node, children) => (
+            <div className="my-8 overflow-x-auto rounded-2xl border border-[#E1DCCB] bg-[#FEFDF9]">
+                <table className="w-full min-w-[560px] border-collapse text-left text-[15px]">
+                    <tbody>{children}</tbody>
+                </table>
+            </div>
+        ),
+        [BLOCKS.TABLE_ROW]: (_node, children) => (
+            <tr className="border-b border-[#E1DCCB] last:border-b-0">{children}</tr>
+        ),
+        [BLOCKS.TABLE_HEADER_CELL]: (_node, children) => (
+            <th className="bg-[#F3F0E4] px-4 py-3 align-top font-black text-[#14201D] [&>p]:mb-0 [&>p]:text-[14px]">{children}</th>
+        ),
+        [BLOCKS.TABLE_CELL]: (_node, children) => (
+            <td className="px-4 py-3 align-top text-[#26332F] [&>p]:mb-0 [&>p]:text-[15px] [&>p]:leading-relaxed">{children}</td>
+        ),
         [BLOCKS.EMBEDDED_ASSET]: (node: Block | Inline) => {
             const file = (node.data?.target?.fields as Record<string, unknown>)?.file as
                 | { url?: string; details?: { image?: { width?: number; height?: number } } }

@@ -45,3 +45,4 @@ next-env.d.ts
 # se sirve en abierto. Las versiones publicables, ya redactadas, viven en
 # public/assets/casos/.
 /public/Captura de pantalla*
+content/articulos/*/portadas/

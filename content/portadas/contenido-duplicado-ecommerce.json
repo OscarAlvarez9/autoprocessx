@@ -1,0 +1,202 @@
+{
+ "id": "contenido-duplicado-ecommerce",
+ "titulo": "Contenido duplicado",
+ "size": [
+  1536,
+  1024
+ ],
+ "seed": 51,
+ "duration": 4.0,
+ "propsUnder": [
+  {
+   "type": "card",
+   "x": 330,
+   "y": 130,
+   "w": 620,
+   "h": 700,
+   "angle": -5
+  }
+ ],
+ "paper": {
+  "kind": "sheet",
+  "x": 520,
+  "y": 170,
+  "w": 620,
+  "h": 700,
+  "rotate": 4
+ },
+ "drawing": [
+  {
+   "type": "scribble",
+   "x": 60,
+   "y": 70,
+   "w": 470,
+   "lines": 3,
+   "lh": 20,
+   "dur": 0.35,
+   "t": 0.0
+  },
+  {
+   "type": "scribble",
+   "x": 60,
+   "y": 190,
+   "w": 470,
+   "lines": 3,
+   "lh": 20,
+   "dur": 0.35,
+   "t": 0.28
+  },
+  {
+   "type": "scribble",
+   "x": 60,
+   "y": 310,
+   "w": 470,
+   "lines": 3,
+   "lh": 20,
+   "dur": 0.35,
+   "t": 0.56
+  },
+  {
+   "type": "scribble",
+   "x": 60,
+   "y": 430,
+   "w": 470,
+   "lines": 3,
+   "lh": 20,
+   "dur": 0.35,
+   "t": 0.84
+  },
+  {
+   "type": "scribble",
+   "x": 60,
+   "y": 550,
+   "w": 470,
+   "lines": 3,
+   "lh": 20,
+   "dur": 0.35,
+   "t": 1.12
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     56,
+     94
+    ],
+    [
+     470,
+     90
+    ]
+   ],
+   "color": "accent",
+   "width": 3,
+   "dur": 0.35,
+   "t": 1.4
+  },
+  {
+   "type": "curve",
+   "points": [
+    [
+     300,
+     180
+    ],
+    [
+     360,
+     160
+    ],
+    [
+     430,
+     175
+    ]
+   ],
+   "color": "accent",
+   "width": 2.6,
+   "dur": 0.35,
+   "t": 1.68
+  },
+  {
+   "type": "circle",
+   "x": 190,
+   "y": 330,
+   "r": 120,
+   "ry": 40,
+   "color": "accent",
+   "width": 2.6,
+   "dur": 0.35,
+   "t": 1.96
+  },
+  {
+   "type": "arrow",
+   "points": [
+    [
+     560,
+     330
+    ],
+    [
+     620,
+     280
+    ],
+    [
+     600,
+     200
+    ]
+   ],
+   "curve": true,
+   "color": "accent",
+   "width": 2.4,
+   "dur": 0.35,
+   "t": 2.24
+  },
+  {
+   "type": "scribble",
+   "x": 500,
+   "y": 150,
+   "w": 90,
+   "lines": 2,
+   "color": "accent",
+   "width": 2,
+   "dur": 0.35,
+   "t": 2.52
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     56,
+     456
+    ],
+    [
+     330,
+     452
+    ]
+   ],
+   "color": "accent",
+   "width": 3,
+   "dur": 0.35,
+   "t": 2.8
+  },
+  {
+   "type": "check",
+   "x": 555,
+   "y": 548,
+   "size": 34,
+   "dur": 0.35,
+   "t": 3.08
+  }
+ ],
+ "props": [
+  {
+   "type": "pencil",
+   "x": 360,
+   "y": 880,
+   "len": 420,
+   "angle": -28
+  },
+  {
+   "type": "mug",
+   "x": 1360,
+   "y": 820,
+   "r": 86
+  }
+ ]
+}

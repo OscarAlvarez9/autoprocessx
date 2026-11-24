@@ -1,0 +1,451 @@
+{
+ "id": "google-merchant-center-tienda",
+ "titulo": "Feed de Google Shopping",
+ "size": [
+  1536,
+  1024
+ ],
+ "seed": 71,
+ "duration": 5.5,
+ "paper": {
+  "kind": "sheet",
+  "x": 250,
+  "y": 190,
+  "w": 760,
+  "h": 620,
+  "rotate": -2
+ },
+ "drawing": [
+  {
+   "type": "box",
+   "x": 40,
+   "y": 60,
+   "w": 680,
+   "h": 70,
+   "fill": "accent",
+   "width": 2.2,
+   "dur": 0.35,
+   "t": 0.0
+  },
+  {
+   "type": "grid",
+   "x": 40,
+   "y": 60,
+   "cols": 5,
+   "rows": 7,
+   "cw": 136,
+   "ch": 70,
+   "dur": 0.8,
+   "t": 0.28
+  },
+  {
+   "type": "scribble",
+   "x": 54,
+   "y": 94,
+   "w": 105,
+   "lines": 1,
+   "color": "ink",
+   "width": 2.2,
+   "dur": 0.12,
+   "t": 0.92
+  },
+  {
+   "type": "scribble",
+   "x": 190,
+   "y": 94,
+   "w": 105,
+   "lines": 1,
+   "color": "ink",
+   "width": 2.2,
+   "dur": 0.12,
+   "t": 1.02
+  },
+  {
+   "type": "scribble",
+   "x": 326,
+   "y": 94,
+   "w": 105,
+   "lines": 1,
+   "color": "ink",
+   "width": 2.2,
+   "dur": 0.12,
+   "t": 1.12
+  },
+  {
+   "type": "scribble",
+   "x": 462,
+   "y": 94,
+   "w": 105,
+   "lines": 1,
+   "color": "ink",
+   "width": 2.2,
+   "dur": 0.12,
+   "t": 1.22
+  },
+  {
+   "type": "scribble",
+   "x": 54,
+   "y": 164,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 1.32
+  },
+  {
+   "type": "scribble",
+   "x": 190,
+   "y": 164,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 1.42
+  },
+  {
+   "type": "scribble",
+   "x": 326,
+   "y": 164,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 1.52
+  },
+  {
+   "type": "scribble",
+   "x": 462,
+   "y": 164,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 1.62
+  },
+  {
+   "type": "scribble",
+   "x": 54,
+   "y": 234,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 1.72
+  },
+  {
+   "type": "scribble",
+   "x": 190,
+   "y": 234,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 1.82
+  },
+  {
+   "type": "scribble",
+   "x": 326,
+   "y": 234,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 1.92
+  },
+  {
+   "type": "scribble",
+   "x": 462,
+   "y": 234,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 2.02
+  },
+  {
+   "type": "scribble",
+   "x": 54,
+   "y": 304,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 2.12
+  },
+  {
+   "type": "scribble",
+   "x": 190,
+   "y": 304,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 2.22
+  },
+  {
+   "type": "scribble",
+   "x": 326,
+   "y": 304,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 2.32
+  },
+  {
+   "type": "scribble",
+   "x": 462,
+   "y": 304,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 2.42
+  },
+  {
+   "type": "scribble",
+   "x": 54,
+   "y": 374,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 2.52
+  },
+  {
+   "type": "scribble",
+   "x": 190,
+   "y": 374,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 2.62
+  },
+  {
+   "type": "scribble",
+   "x": 326,
+   "y": 374,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 2.72
+  },
+  {
+   "type": "scribble",
+   "x": 462,
+   "y": 374,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 2.82
+  },
+  {
+   "type": "scribble",
+   "x": 54,
+   "y": 444,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 2.92
+  },
+  {
+   "type": "scribble",
+   "x": 190,
+   "y": 444,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 3.02
+  },
+  {
+   "type": "scribble",
+   "x": 326,
+   "y": 444,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 3.12
+  },
+  {
+   "type": "scribble",
+   "x": 462,
+   "y": 444,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 3.22
+  },
+  {
+   "type": "scribble",
+   "x": 54,
+   "y": 514,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 3.32
+  },
+  {
+   "type": "scribble",
+   "x": 190,
+   "y": 514,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 3.42
+  },
+  {
+   "type": "scribble",
+   "x": 326,
+   "y": 514,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 3.52
+  },
+  {
+   "type": "scribble",
+   "x": 462,
+   "y": 514,
+   "w": 105,
+   "lines": 1,
+   "color": "inkSoft",
+   "width": 1.6,
+   "dur": 0.12,
+   "t": 3.62
+  },
+  {
+   "type": "check",
+   "x": 638,
+   "y": 152,
+   "size": 26,
+   "dur": 0.15,
+   "t": 3.72
+  },
+  {
+   "type": "check",
+   "x": 638,
+   "y": 222,
+   "size": 26,
+   "dur": 0.15,
+   "t": 3.84
+  },
+  {
+   "type": "check",
+   "x": 638,
+   "y": 292,
+   "size": 26,
+   "dur": 0.15,
+   "t": 3.96
+  },
+  {
+   "type": "cross",
+   "x": 640,
+   "y": 364,
+   "size": 24,
+   "dur": 0.35,
+   "t": 4.08
+  },
+  {
+   "type": "check",
+   "x": 638,
+   "y": 432,
+   "size": 26,
+   "dur": 0.15,
+   "t": 4.36
+  },
+  {
+   "type": "check",
+   "x": 638,
+   "y": 502,
+   "size": 26,
+   "dur": 0.15,
+   "t": 4.48
+  },
+  {
+   "type": "circle",
+   "x": 516,
+   "y": 375,
+   "r": 72,
+   "ry": 34,
+   "color": "red",
+   "width": 2.4,
+   "dur": 0.35,
+   "t": 4.6
+  }
+ ],
+ "props": [
+  {
+   "type": "tag",
+   "x": 1090,
+   "y": 210,
+   "w": 130,
+   "h": 70,
+   "angle": 12,
+   "string": 80
+  },
+  {
+   "type": "tag",
+   "x": 1110,
+   "y": 370,
+   "w": 130,
+   "h": 70,
+   "angle": -8
+  },
+  {
+   "type": "tag",
+   "x": 1070,
+   "y": 520,
+   "w": 130,
+   "h": 70,
+   "angle": 18
+  },
+  {
+   "type": "bag",
+   "x": 1200,
+   "y": 640,
+   "w": 180,
+   "h": 210,
+   "angle": -6
+  },
+  {
+   "type": "pencil",
+   "x": 120,
+   "y": 900,
+   "len": 380,
+   "angle": -12
+  }
+ ]
+}

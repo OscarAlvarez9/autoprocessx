@@ -8,6 +8,16 @@
 // la keyword y no aporta.
 
 export const POST_SEO: Record<string, { title?: string; description?: string }> = {
+  // Lote de 9 artículos SEO ecommerce (2026-11), servidos desde el repo (lib/localPosts.ts).
+  "categorias-ecommerce-seo": { title: "SEO de categorías en ecommerce: cómo optimizarlas bien" },
+  "checklist-auditoria-seo-ecommerce": { title: "Cómo hacer una auditoría SEO de tu tienda online: checklist" },
+  "contenido-duplicado-ecommerce": { title: "Contenido duplicado ecommerce: causas y cómo arreglarlo" },
+  "enlazado-interno-ecommerce": { title: "Enlazado interno ecommerce: categorías, fichas y menús" },
+  "google-merchant-center-tienda": { title: "Feed Google Shopping: cómo prepararlo para fichas gratuitas" },
+  "keyword-research-tienda-online": { title: "Keyword research ecommerce: cómo elegir qué posicionar" },
+  "link-building-ecommerce": { title: "Link building ecommerce: cómo conseguir enlaces de calidad" },
+  "paginacion-seo-ecommerce": { title: "Paginación SEO en ecommerce: scroll infinito y cargar más" },
+  "productos-agotados-seo": { title: "Productos agotados y SEO: qué hacer con cada ficha y URL" },
   "seo-ecommerce": { title: "SEO para ecommerce: la guía para tiendas que ya venden" },
   "que-es-geo": {
     title: "Qué es GEO (Generative Engine Optimization) y cómo aplicarlo",
