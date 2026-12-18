@@ -3,10 +3,11 @@ import type { MetadataRoute } from 'next'
 const SITE_URL = 'https://www.seoscar.com'
 
 export default function robots(): MetadataRoute.Robots {
-  // Paths we don't want indexed by anyone
+  // Paths we don't want indexed by anyone.
+  // /_next/ NO se bloquea: ahí están el CSS, el JS y las fuentes que Google
+  // necesita para renderizar la página (la guía de Google pide no bloquearlos).
   const disallowAll = [
     '/api/',
-    '/_next/',
     '/admin',
     '/admin/',
     '/draft',

@@ -114,6 +114,25 @@ const nextConfig: NextConfig = {
       { source: "/tecnologia", destination: "/metodo", permanent: true },
       { source: "/contacto", destination: "/diagnostico", permanent: true },
 
+      // Web antigua de seoscar.com (Framer). URLs con clics o impresiones en GSC
+      // (ago-2025 a dic-2026) que daban 404. Solo se redirige lo que tiene un
+      // equivalente real; lo que no lo tiene sigue en 404 a propósito (ver lista
+      // al final del bloque). Las rutas con acento van codificadas (%XX).
+      { source: "/contacta", destination: "/diagnostico", permanent: true },
+      { source: "/sobre-m%C3%AD", destination: "/sobre-nosotros", permanent: true },
+      { source: "/sobre-mi", destination: "/sobre-nosotros", permanent: true },
+      { source: "/all-post", destination: "/blog", permanent: true },
+      { source: "/category", destination: "/blog", permanent: true },
+      { source: "/estrategias-seo", destination: "/servicios/crecimiento-ecommerce", permanent: true },
+      { source: "/servicios/cro", destination: "/servicios/crecimiento-ecommerce", permanent: true },
+      { source: "/blog/que-es-seoscar", destination: "/sobre-nosotros", permanent: true },
+      { source: "/blog/c%C3%B3mo-implementar-datos-estructurados-\\(schema-markup\\)-en-tu-web", destination: "/blog/datos-estructurados-ecommerce", permanent: true },
+      { source: "/blog/geo-2026-por-que-el-seo-de-siempre-se-te-va-a-quedar-corto-y-que-hacer-a", destination: "/blog/que-es-geo", permanent: true },
+      { source: "/blog/como-crear-un-agente-ia-que-realmente-trabaje-en-2026", destination: "/blog/crear-agente-ia", permanent: true },
+      // Sin equivalente, se quedan en 404: /servicios/webs-express, y los posts
+      // antiguos sobre penalizaciones, tendencias SEO 2025, Google Analytics,
+      // SEO móvil, empezar un blog, SEO en WordPress y "seo-2026-guia-...".
+
       // Posts retirados y categorías antiguas del blog: la lista vive en lib/blog-retired.json
       // (el blog y el sitemap usan la misma para excluirlos).
       ...Object.entries(retired.posts).map(([from, to]) => (
@@ -132,7 +151,10 @@ const nextConfig: NextConfig = {
       { source: "/blog/3MJucQsILqVS74NhRwmaBE", destination: "/blog", permanent: true },
       { source: "/blog/chatgpt-claude-gemini-o-perplexity-cual-elegir-segun-lo-que-necesites", destination: "/blog", permanent: true },
       { source: "/blog/como-implementar-mcp-con-claude-code-para-automatizacion-de-auditorias-en", destination: "/blog", permanent: true },
-      { source: "/blog/que-es-es-seo-y-como-funciona", destination: "/blog", permanent: true },
+      // Artículo genérico "qué es el SEO" (3.471 impresiones, posición 55-90, 0
+      // clics): se manda a la guía de SEO real en vez de al listado, que Google
+      // trata como un 404.
+      { source: "/blog/que-es-es-seo-y-como-funciona", destination: "/blog/seo-ecommerce", permanent: true },
       { source: "/blog/c%C3%B3mo-optimizar-tu-sitio-para-google-discover", destination: "/blog", permanent: true },
       { source: "/blog/t%C3%A9cnicas-avanzadas-de-seo-sem%C3%A1ntico-y-topic-clustering", destination: "/blog", permanent: true },
       { source: "/blog/seo-internacional-avanzado-hreflang-y-geolocalizaci%C3%B3n", destination: "/blog", permanent: true },
