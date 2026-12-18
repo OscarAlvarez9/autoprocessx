@@ -22,7 +22,10 @@ export const POST_SEO: Record<string, { title?: string; description?: string; h1
   "productos-agotados-seo": { title: "Productos agotados y SEO: qué hacer con cada ficha y URL" },
   // n8n: precio y self-hosted atienden búsquedas distintas. El de precio ya no
   // dice "self-hosted" en el title, y el de self-hosted lleva su keyword.
-  "n8n-precio": { title: "Cuánto cuesta n8n: precios de la nube y coste real" },
+  "n8n-precio": {
+    title: "Cuánto cuesta n8n: precios de la nube y coste real",
+    h1: "¿Cuánto cuesta n8n? Precios de la nube y lo que no sale en la web",
+  },
   "n8n-self-hosted-vps": {
     title: "n8n self-hosted: instálalo en tu servidor con Docker",
     h1: "n8n self-hosted en tu propio servidor: guía con Docker, backups y seguridad",
