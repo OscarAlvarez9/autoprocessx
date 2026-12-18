@@ -145,27 +145,45 @@ const AUDIT_FINDINGS: { t: string; tag: string; red?: boolean }[] = [
 
 /* ---------- dades ---------- */
 
+const linkSx = { color: tokens.ink, fontWeight: 600, textDecoration: "underline", textDecorationColor: tokens.line, "&:hover": { textDecorationColor: tokens.petrol } } as const
+
 const FRENOS: readonly (readonly [string, string, GlyphName])[] = [
   ["URL duplicades de col·lecció i producte", "Shopify genera dues rutes per al mateix producte: la neta (/products/) i la que arrossega la col·lecció (/collections/.../products/). El canonical apunta bé, però l'enllaçat intern de la majoria de temes reparteix l'autoritat entre les dues versions. Es corregeix al tema, no amb una app.", "fork-urls"],
   ["Apps que s'acumulen i frenen la botiga", "Cada app injecta el seu JavaScript, i moltes deixen codi orfe quan es desinstal·len. El resultat és una botiga que carrega lenta al mòbil, just on passen la majoria de les teves visites. La solució no és un tema nou: és netejar el que sobra i mesurar el que queda.", "apps-weight"],
   ["Dades estructurades incompletes", "Molts temes porten un schema de producte bàsic o trencat: sense preu visible per a Google, sense disponibilitat, sense valoracions. Això et resta resultats enriquits a Google i et resta citabilitat quan una IA busca què recomanar.", "schema"],
   ["Pàgines de tag i col·leccions thin", "Les etiquetes de producte generen pàgines de col·lecció filtrada amb poc contingut que competeixen entre si. Ben gestionades són long-tail; sense gestionar són soroll que dilueix el rastreig.", "thin-pages"],
-  ["Un checkout que no pots tocar, i el que sí que pots", "Als plans estàndard el checkout de Shopify no es personalitza a nivell de codi. La conversió es guanya abans: fitxa de producte, cistella, confiança, velocitat i un Shop Pay ben aprofitat. És aquí on el CRO té recorregut real.", "checkout-lock"],
+  ["Un checkout que no pots tocar, i el que sí que pots", "Als plans estàndard el checkout de Shopify no es personalitza a nivell de codi. La conversió es guanya abans: fitxa de producte, cistella, confiança, velocitat i un Shop Pay ben aprofitat. Aquí és on el CRO té recorregut real.", "checkout-lock"],
 ]
 
-const TRABAJO: readonly (readonly [string, string, GlyphName])[] = [
-  ["SEO tècnic sobre el teu tema", "L'auditoria entra al Liquid del teu tema: enllaçat intern cap a URL canòniques, jerarquia de col·leccions, metafields per enriquir fitxes, robots.txt.liquid afinat, schema de producte complet i velocitat real al mòbil. Treballo sobre el teu tema actual i documento cada canvi.", "code-theme"],
-  ["Que la IA et citi (GEO)", "Cada vegada més clients pregunten a ChatGPT o Perplexity on comprar. Shopify renderitza al servidor, així que els bots d'IA llegeixen la teva botiga sense problema si ningú no els bloqueja. Verifico l'accés de GPTBot, ClaudeBot i PerplexityBot, publico el teu llms.txt i estructuro fitxes i FAQ perquè siguin citables, no només indexables.", "ai-cite"],
-  ["CRO on Shopify sí que ho permet", "La feina de conversió es concentra on tens control total: fitxa de producte, cistella, propostes de valor, senyals de confiança i fricció de formularis. Hipòtesis mesurables sobre les teves dades, no redissenys per gust.", "cro-funnel"],
-  ["Agent de vendes IA i automatització", "L'agent respon dubtes de producte, recomana i acompanya fins al checkout, connectat al teu catàleg real de Shopify. I els processos que et mengen hores (avisos d'estoc, seguiment de cistelles, sincronització amb el teu CRM) passen a funcionar sols amb fluxos que queden en propietat teva.", "agent-flow"],
+const TRABAJO: readonly (readonly [string, React.ReactNode, GlyphName])[] = [
+  ["SEO tècnic sobre el teu tema", "Entro al Liquid del teu tema: enllaçat intern cap a les URL canòniques, jerarquia de col·leccions, metafields per enriquir fitxes, robots.txt.liquid afinat, schema de producte complet i velocitat real al mòbil. Treballo sobre el teu tema actual i documento cada canvi.", "code-theme"],
+  ["Visible també als cercadors amb IA", "Shopify serveix l'HTML ja renderitzat, així que ChatGPT o Perplexity poden llegir la teva botiga si res no els ho impedeix. Comprovo que els seus bots hi entren, i ordeno fitxes, col·leccions i preguntes freqüents perquè responguin dubtes de compra reals i es puguin citar.", "ai-cite"],
+  ["CRO on Shopify sí que ho permet", "Primer, una mesura de la compra en què es pugui confiar. Després, la feina de conversió on tens control total: fitxa de producte, cistella, proposta de valor, senyals de confiança i apps de venda creuada que es mesuren en lloc de suposar-se. Hipòtesis sobre les teves dades, no redissenys per gust.", "cro-funnel"],
+  ["Catàleg i operativa sense càrrega manual", <>Altes de producte des del full del proveïdor, metafields omplerts, col·leccions automàtiques per regles i estoc o fotos sincronitzats per l&apos;API de Shopify, amb fluxos que queden en la teva propietat. És el <Box component={Link} href="/servicios/automatizacion-gestion-productos" sx={linkSx}>sistema de catàleg</Box> aplicat a Shopify.</>, "agent-flow"],
+]
+
+const AREA: [string, string][] = [
+  ["base", "Premià de Mar, al Maresme (Barcelona)"],
+  ["en persona", "Barcelona i rodalia, quan la reunió s'ho val"],
+  ["en remot", "el dia a dia, i qualsevol botiga d'Espanya"],
+  ["accés", "un compte propi a la teva Shopify, sense demanar-te la contrasenya"],
+]
+
+const PASOS: [string, string][] = [
+  ["Analitzar amb les teves dades", "Search Console, analítica, els informes de Shopify i el mateix tema. Busco on es perden visites, vendes i hores de feina."],
+  ["Prioritzar per impacte", "Ordeno el que trobo per impacte i esforç. Et quedes amb un pla clar del que cal fer primer, tant si continuem treballant junts com si no."],
+  ["Implementar en una còpia del tema", "Faig jo els canvis en un tema duplicat sense publicar, els reviso en previsualització i es publiquen quan estan validats. El que ja ven no es toca a cegues."],
+  ["Mesurar abans i després", "Comprovo amb dades si cada canvi ha funcionat i ajusto el que no. Et dic què està mesurat i què continua sent un objectiu."],
 ]
 
 const FAQS = [
-  { q: "Es pot fer SEO avançat a Shopify o està limitat?", a: "Es pot. Shopify té límits coneguts (estructura d'URL fixa, robots parcialment editable), però el 90% del SEO que mou vendes (enllaçat intern, contingut de col·lecció, schema, velocitat, arquitectura) es treballa perfectament des del tema. La limitació real sol ser el tema, no la plataforma." },
-  { q: "Les apps estan frenant la meva botiga?", a: "Probablement alguna sí. Cada app afegeix pes i unes quantes deixen restes quan es desinstal·len. Al diagnòstic mesuro quant pesa cada script i què aporta cada app a la venda. El més habitual és poder eliminar-ne unes quantes sense perdre cap funció." },
+  { q: "Ets una agència Shopify o treballes sol?", a: "Treballo sol. La pàgina es diu agència Shopify perquè així es busca el servei, però qui analitza la teva botiga, prepara el pla i fa els canvis al tema soc jo, l'Óscar. Parles sempre amb qui fa la feina." },
+  { q: "Ens podem reunir en persona a Barcelona?", a: "Sí. Tinc la base a Premià de Mar i em desplaço a Barcelona i rodalia per a les reunions que s'ho valen: l'arrencada, la revisió del pla o una decisió important. La feina diària és en remot, i amb botigues de la resta d'Espanya tot va per videotrucada." },
+  { q: "He de migrar o canviar de tema?", a: "No. Treballo sobre la teva Shopify i el teu tema actuals. Una migració és cara, arriscada per al SEO i gairebé mai no és el coll d'ampolla; el més habitual és que hi hagi més marge en el que ja tens." },
+  { q: "Què necessites de la meva botiga per començar?", a: "Per al diagnòstic n'hi ha prou amb l'URL de la teva botiga i unes poques preguntes. Si continuem, necessito accés a Search Console i a l'analítica, i un compte propi a la teva Shopify per implementar els canvis." },
   { q: "Necessito Shopify Plus per millorar la conversió?", a: "Per a la majoria de botigues, no. Plus desbloqueja la personalització del checkout, però gairebé tot el marge de conversió és abans del checkout: fitxa, cistella, confiança i velocitat. Primer s'exprimeix això; Plus es planteja quan els números ho justifiquen." },
-  { q: "Pot ChatGPT recomanar la meva botiga Shopify?", a: "Sí, si la pot llegir i entendre. Shopify serveix HTML renderitzat, així que la base és bona. Falta garantir que cap firewall no bloquegi els bots d'IA, que les teves fitxes responguin preguntes reals i que la informació de la teva marca sigui consistent. Això és el que treballo a la part de GEO." },
-  { q: "He de migrar de plataforma per créixer?", a: "No. Una migració és cara, arriscada per al SEO i gairebé mai és el coll d'ampolla. La meva feina és exactament la contrària: treure més vendes de la plataforma i el trànsit que ja tens." },
+  { q: "Les apps estan frenant la meva botiga?", a: "Probablement alguna sí. Cada app afegeix pes i unes quantes deixen restes quan es desinstal·len. Al diagnòstic mesuro quant pesa cada script i què aporta cada app a la venda. El més habitual és poder eliminar-ne unes quantes sense perdre cap funció." },
+  { q: "Quant costa?", a: "Cada botiga és diferent, així que no hi ha tarifes de catàleg. El preu surt del diagnòstic, amb un pla prioritzat perquè sàpigues què pagues i per què." },
 ]
 
 /* ---------- seccions ---------- */
@@ -173,12 +191,12 @@ const FAQS = [
 function Hero() {
   return (
     <ServiceHero
-      title="Agència Shopify: més vendes sobre la botiga que ja tens."
-      sub="Treballo botigues Shopify que ja facturen i volen facturar més sense canviar de plataforma. Res de migracions ni de refer la botiga: SEO tècnic, IA, conversió i automatització sobre el teu tema actual."
+      title="Agència Shopify a Barcelona: més vendes amb la botiga que ja tens."
+      sub="Soc l'Óscar Álvarez i treballo sol: analitzo les dades de la teva botiga Shopify i faig jo els canvis al tema, al catàleg i al procés de compra, sense migrar. Des de Premià de Mar, amb reunions a Barcelona i en remot per a tot Espanya."
       specs={[
         ["plataforma", "Shopify i Shopify Plus"],
-        ["enfocament", "SEO tècnic · GEO · CRO"],
-        ["propietat", "el teu tema i els teus fluxos, teus"],
+        ["fronts", "SEO tècnic · CRO · catàleg"],
+        ["zona", "Barcelona en persona · Espanya en remot"],
       ]}
       note="El camí més curt no és migrar: és exprimir el que ja funciona."
       artifact={<SchemaSpeed />}
@@ -186,7 +204,7 @@ function Hero() {
   )
 }
 
-function Bloques({ title, intro, items, numbered, closing }: { title: string; intro?: string; items: readonly (readonly [string, string, GlyphName])[]; numbered?: boolean; closing?: React.ReactNode }) {
+function Bloques({ title, intro, items, numbered, closing }: { title: string; intro?: string; items: readonly (readonly [string, React.ReactNode, GlyphName])[]; numbered?: boolean; closing?: React.ReactNode }) {
   return (
     <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Container>
@@ -204,7 +222,7 @@ function Bloques({ title, intro, items, numbered, closing }: { title: string; in
                   <BlockGlyph name={g} />
                   {numbered && <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.petrol }}>{`0${i + 1}`}</Typography>}
                 </Stack>
-                <Typography sx={{ fontFamily: fonts.serif, fontSize: 21, fontWeight: 600, color: tokens.ink, mb: 1 }}>{t}</Typography>
+                <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: 21, fontWeight: 600, color: tokens.ink, mb: 1 }}>{t}</Typography>
                 <Typography variant="body1" sx={{ color: tokens.body, maxWidth: 480 }}>{d}</Typography>
               </Box>
             </Reveal>
@@ -222,15 +240,17 @@ function Bloques({ title, intro, items, numbered, closing }: { title: string; in
 
 function Relacionados() {
   const items = [
-    ["Agent de vendes IA", "/servicios/agente-ventas-ia"],
-    ["Automatització", "/servicios/automatizaciones"],
     ["Auditoria SEO/GEO", "/servicios/auditoria-seo-geo"],
+    ["CRO i creixement", "/servicios/crecimiento-ecommerce"],
+    ["Sistema de catàleg", "/servicios/automatizacion-gestion-productos"],
+    ["Agent de vendes IA", "/servicios/agente-ventas-ia"],
+    ["La teva botiga és WooCommerce?", "/agencia-woocommerce"],
   ]
   return (
     <Box component="section" sx={{ py: { xs: 4, md: 5 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Container>
         <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", gap: { xs: 1.5, md: 2.5 } }}>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted }}>També per separat:</Typography>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted }}>Cada front per separat:</Typography>
           {items.map(([label, href]) => (
             <Box key={href} component={Link} href={href} sx={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5, "&:hover .rel-arrow": { transform: "translate(2px,-2px)" } }}>
               <Typography sx={{ fontSize: 14, fontWeight: 600, color: tokens.ink }}>{label}</Typography>
@@ -243,24 +263,123 @@ function Relacionados() {
   )
 }
 
-function SinMigrar() {
+// Cas real de Shopify amb les xifres publicades a lib/casesEcom.ts.
+function Resultados() {
+  const caso = getCase("farmacia-garcia-del-cerro", "ca")
+  if (!caso) return null
+  const cifras = caso.metrics.filter((m) => m.value)
   return (
     <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Container>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.05fr 0.95fr" }, gap: { xs: 4, md: 7 }, alignItems: "center" }}>
+        <Reveal>
+          <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, mb: { xs: 4, md: 6 }, maxWidth: 560 }}>
+            Un cas real a Shopify.
+          </Typography>
+        </Reveal>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "0.85fr 1.15fr" }, gap: { xs: 4, md: 6 }, alignItems: "center" }}>
           <Reveal>
+            <BrandCaseCard name={caso.client} vertical={caseVertical(caso, "ca")} href={`/casos-de-exito/${caso.slug}`} photo={casePhoto(caso)} ratio="4 / 3" />
+          </Reveal>
+          <Reveal delay={0.08}>
             <Box>
-              <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, mb: 2 }}>
-                Sense migrar i amb el codi en propietat teva.
+              <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body, mb: { xs: 3.5, md: 4.5 }, maxWidth: 520 }}>
+                {caso.summary}
               </Typography>
-              <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body, maxWidth: 520 }}>
-                No et proposaré sortir de Shopify. Si la teva botiga hi factura, el camí més curt és optimitzar el que ja funciona. Tot el que toco queda documentat i és teu: el tema, els fluxos d&apos;automatització i les dades. Si demà deixem de treballar junts, no perds res.
-              </Typography>
+              <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: `repeat(${Math.min(cifras.length, 2)}, 1fr)` }, gap: { xs: 3, sm: 0 } }}>
+                {cifras.map((m, i) => (
+                  <Box key={m.label} sx={{ pl: { sm: i === 0 ? 0 : 3 }, borderLeft: { xs: "none", sm: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` } }}>
+                    <Typography sx={{ fontFamily: fonts.serif, fontSize: { xs: 38, md: 48 }, fontWeight: 600, lineHeight: 1, color: tokens.petrol }}>{m.value}</Typography>
+                    <Typography sx={{ fontSize: 14.5, fontWeight: 700, color: tokens.ink, mt: 1 }}>{m.label}</Typography>
+                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, mt: 0.4 }}>{m.note}</Typography>
+                  </Box>
+                ))}
+              </Box>
+              <Button component={Link} href={`/casos-de-exito/${caso.slug}`} sx={{ color: tokens.ink, fontWeight: 700, px: 0, mt: { xs: 3, md: 4 }, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
+                El detall és al cas complet <Box component="span" sx={{ color: tokens.petrol, ml: 0.5 }}>↗</Box>
+              </Button>
             </Box>
           </Reveal>
+        </Box>
+      </Container>
+    </Box>
+  )
+}
+
+function ComoTrabajo() {
+  return (
+    <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
+      <Container>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.05fr 0.95fr" }, gap: { xs: 5, md: 7 }, alignItems: "center" }}>
+          <Box>
+            <Reveal>
+              <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, mb: 2 }}>
+                Com treballo a la teva botiga Shopify.
+              </Typography>
+              <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body, maxWidth: 520, mb: { xs: 4, md: 5 } }}>
+                Un únic responsable de principi a fi i sense migrar. El tema, els fluxos i les dades són teus i queden documentats: si un dia deixem de treballar junts, no perds res.
+              </Typography>
+            </Reveal>
+            <Stack component="ol" spacing={2.5} sx={{ listStyle: "none", m: 0, p: 0, maxWidth: 540 }}>
+              {PASOS.map(([t, d], i) => (
+                <Reveal key={t} delay={i * 0.05}>
+                  <Box component="li" sx={{ display: "grid", gridTemplateColumns: "36px minmax(0, 1fr)", gap: 1.5, borderTop: `1px solid ${tokens.lineSoft}`, pt: 2 }}>
+                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.petrol, pt: 0.4 }}>{`0${i + 1}`}</Typography>
+                    <Box>
+                      <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: 19, fontWeight: 600, color: tokens.ink, mb: 0.5 }}>{t}</Typography>
+                      <Typography variant="body1" sx={{ color: tokens.body }}>{d}</Typography>
+                    </Box>
+                  </Box>
+                </Reveal>
+              ))}
+            </Stack>
+            <Reveal delay={0.2}>
+              <Button component={Link} href="/metodo" sx={{ color: tokens.ink, fontWeight: 700, px: 0, mt: 3, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
+                Veure el mètode complet <Box component="span" sx={{ color: tokens.petrol, ml: 0.5 }}>↗</Box>
+              </Button>
+            </Reveal>
+          </Box>
           <Reveal delay={0.1}>
             <Box sx={{ position: "relative", borderRadius: 3, overflow: "hidden", border: `1px solid ${tokens.line}`, aspectRatio: "16 / 11" }}>
               <Image src="/assets/gen/photo-shopify.png" alt="Optimitzant una botiga Shopify sobre el seu tema actual" fill sizes="(max-width: 900px) 100vw, 44vw" style={{ objectFit: "cover" }} />
+            </Box>
+          </Reveal>
+        </Box>
+      </Container>
+    </Box>
+  )
+}
+
+function Barcelona() {
+  return (
+    <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
+      <Container>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: { xs: 4, md: 8 }, alignItems: "start" }}>
+          <Reveal>
+            <Box>
+              <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, mb: 2 }}>
+                Agència Shopify a Barcelona: com treballo amb botigues de la zona.
+              </Typography>
+              <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body, mb: 2 }}>
+                Tinc la base a Premià de Mar, al Maresme. No tinc oficina a Barcelona ni equip comercial: si la teva botiga Shopify és a Barcelona o rodalia, ens podem veure en persona per arrencar, revisar el pla o prendre una decisió important, i qui ve a la reunió és qui després toca la teva botiga.
+              </Typography>
+              <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body }}>
+                La resta és en remot, també per a botigues de qualsevol altre punt d&apos;Espanya: videotrucada, accés propi a la teva Shopify i canvis que pots revisar en previsualització abans de publicar-los.
+              </Typography>
+            </Box>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <Box>
+              <Box component="dl" sx={{ m: 0, borderTop: `1px solid ${tokens.line}` }}>
+                {AREA.map(([k, v]) => (
+                  <Box key={k} sx={{ display: "grid", gridTemplateColumns: "100px minmax(0, 1fr)", gap: 2, py: 1.5, borderBottom: `1px solid ${tokens.lineSoft}` }}>
+                    <Typography component="dt" sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted, pt: 0.3 }}>{k}</Typography>
+                    <Typography component="dd" sx={{ m: 0, fontSize: 15.5, color: tokens.ink }}>{v}</Typography>
+                  </Box>
+                ))}
+              </Box>
+              <Typography variant="body2" sx={{ color: tokens.muted, mt: 2.5 }}>
+                Tens un negoci físic i el que busques és sortir a Google Maps? Això ho explico a la pàgina de <Box component={Link} href="/consultor-seo-barcelona" sx={linkSx}>consultor SEO a Barcelona</Box>.
+              </Typography>
             </Box>
           </Reveal>
         </Box>
@@ -297,74 +416,11 @@ function ParaQuien() {
                 <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, fontWeight: 700, color: tokens.muted }}>no és per a tu si</Typography>
               </Stack>
               <Typography variant="body1" sx={{ color: tokens.body }}>
-                Busques muntar la botiga des de zero, vols resultats en dues setmanes o el que necessites és més trànsit de pagament sense tocar la botiga. Per a això hi ha perfils millors que jo, i t&apos;ho diré al diagnòstic sense fer-te perdre el temps.
+                Només vols un canvi de disseny sense mesurar res, esperes resultats en dues setmanes o el que necessites és més trànsit de pagament sense tocar la botiga. Per a això hi ha perfils millors que jo, i t&apos;ho diré al diagnòstic sense fer-te perdre el temps.
               </Typography>
             </Box>
           </Reveal>
         </Box>
-      </Container>
-    </Box>
-  )
-}
-
-// Caso real de Shopify con sus cifras confirmadas. Antes eran dos cajas con
-// "[[ caso Shopify ]]" dentro.
-function Resultados() {
-  const caso = getCase("farmacia-garcia-del-cerro", "ca")
-  if (!caso) return null
-  const cifras = caso.metrics.filter((m) => m.value)
-  return (
-    <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
-      <Container>
-        <Reveal>
-          <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, mb: { xs: 4, md: 6 }, maxWidth: 560 }}>
-            Resultats en botigues com la teva.
-          </Typography>
-        </Reveal>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "0.85fr 1.15fr" }, gap: { xs: 4, md: 6 }, alignItems: "center" }}>
-          <Reveal>
-            <BrandCaseCard name={caso.client} vertical={caseVertical(caso, "ca")} href={`/casos-de-exito/${caso.slug}`} photo={casePhoto(caso)} ratio="4 / 3" />
-          </Reveal>
-          <Reveal delay={0.08}>
-            <Box>
-              <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body, mb: { xs: 3.5, md: 4.5 }, maxWidth: 520 }}>
-                {caso.summary}
-              </Typography>
-              <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: `repeat(${Math.min(cifras.length, 2)}, 1fr)` }, gap: { xs: 3, sm: 0 } }}>
-                {cifras.map((m, i) => (
-                  <Box key={m.label} sx={{ pl: { sm: i === 0 ? 0 : 3 }, borderLeft: { xs: "none", sm: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` } }}>
-                    <Typography sx={{ fontFamily: fonts.serif, fontSize: { xs: 38, md: 48 }, fontWeight: 600, lineHeight: 1, color: tokens.petrol }}>{m.value}</Typography>
-                    <Typography sx={{ fontSize: 14.5, fontWeight: 700, color: tokens.ink, mt: 1 }}>{m.label}</Typography>
-                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, mt: 0.4 }}>{m.note}</Typography>
-                  </Box>
-                ))}
-              </Box>
-              <Button component={Link} href={`/casos-de-exito/${caso.slug}`} sx={{ color: tokens.ink, fontWeight: 700, px: 0, mt: { xs: 3, md: 4 }, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
-                El detall és al cas complet <Box component="span" sx={{ color: tokens.petrol, ml: 0.5 }}>↗</Box>
-              </Button>
-            </Box>
-          </Reveal>
-        </Box>
-      </Container>
-    </Box>
-  )
-}
-
-function MetodoLink() {
-  return (
-    <Box component="section" sx={{ py: { xs: 7, md: 10 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
-      <Container sx={{ textAlign: "center", maxWidth: 680 }}>
-        <Reveal>
-          <Typography variant="h2" sx={{ fontSize: { xs: 24, md: 32 }, color: tokens.ink, mb: 2 }}>
-            Mateix mètode, mateix responsable.
-          </Typography>
-          <Typography variant="body1" sx={{ color: tokens.body, mb: 3 }}>
-            A cada projecte parles directament amb l&apos;expert en Shopify que implementa, no amb un gestor de compte. Diagnòstic amb les teves dades, pla prioritzat per impacte i execució sobre la teva botiga.
-          </Typography>
-          <Button component={Link} href="/metodo" sx={{ color: tokens.ink, fontWeight: 700, px: 0, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
-            Veure el mètode complet <Box component="span" sx={{ color: tokens.petrol, ml: 0.5 }}>↗</Box>
-          </Button>
-        </Reveal>
       </Container>
     </Box>
   )
@@ -376,7 +432,7 @@ function Faq() {
       <Container sx={{ maxWidth: 760 }}>
         <Reveal>
           <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, mb: { xs: 4, md: 6 } }}>
-            Preguntes freqüents sobre SEO i CRO a Shopify.
+            Preguntes freqüents abans de contractar.
           </Typography>
         </Reveal>
         {FAQS.map((f, i) => (
@@ -413,21 +469,21 @@ export default function ShopifyCa() {
         ]}
         closing={{ t: FRENOS[4][0], d: FRENOS[4][1] }}
       />
-      <Bloques title="Com optimitzo la teva botiga Shopify." intro="El Pack Creixement ecommerce aplicat a Shopify uneix quatre fronts. Cada peça funciona sola, juntes es multipliquen." items={TRABAJO} numbered
+      <Bloques title="Què faig en una botiga Shopify." intro="Tres fronts: que et trobin, que comprin i que el catàleg no es porti a mà. A Shopify cadascun té les seves pròpies regles." items={TRABAJO} numbered
         closing={
           <Box>
             <AuditFindings tag="auditoria Shopify · exemple" findings={AUDIT_FINDINGS} foot="troballes d'exemple · les teves surten del diagnòstic" />
             <Typography variant="body2" sx={{ color: tokens.muted, mt: 2.5, textAlign: "center" }}>
-              El mapa complet de la teva botiga surt d&apos;una <Box component={Link} href="/servicios/auditoria-seo-geo" sx={{ color: tokens.ink, fontWeight: 600, textDecoration: "underline", textDecorationColor: tokens.line, "&:hover": { textDecorationColor: tokens.petrol } }}>auditoria SEO</Box> i GEO completa.
+              El mapa complet de la teva botiga surt d&apos;una <Box component={Link} href="/servicios/auditoria-seo-geo" sx={linkSx}>auditoria SEO i GEO</Box>. Si abans vols veure què has d&apos;arreglar tu a Shopify, ho explico al blog (en castellà): <Box component={Link} href="/blog/seo-shopify" sx={linkSx}>SEO a Shopify</Box> i <Box component={Link} href="/blog/contenido-duplicado-ecommerce" sx={linkSx}>contingut duplicat en ecommerce</Box>.
             </Typography>
           </Box>
         } />
       <Relacionados />
-      <SinMigrar />
+      <Resultados />
+      <ComoTrabajo />
+      <Barcelona />
       <ParaQuien />
       <StatementBand title="La limitació real gairebé mai no és Shopify. És el tema, les apps i que ningú no ho treballa." photo="/assets/gen/photo-shopify.png" />
-      <Resultados />
-      <MetodoLink />
       <Faq />
       <DiagnosticoCTA />
       <SiteFooter />

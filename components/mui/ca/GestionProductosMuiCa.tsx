@@ -16,6 +16,7 @@ import { SiteHeader, SiteFooter, DiagnosticoCTA, ServiceHero, Reveal, ArtifactWi
 import { casosDeepCa } from "@/lib/casesDeepCa"
 import { GESTION_PRODUCTOS_FAQS_CA } from "@/lib/gestionProductosFaqsCa"
 import MareaFlowViewer from "@/components/mui/MareaFlowViewer"
+import { MAREA_FLOWS } from "@/lib/flujosMarea"
 import BrandCaseCard from "@/components/mui/BrandCaseCard"
 import { getCase, casePhoto, caseVertical } from "@/lib/casesEcom"
 
@@ -132,11 +133,13 @@ const MODULOS: [string, string][] = [
   ["SEO de cada fitxa", "Meta title i meta description de cada producte, EAN al seu camp natiu per a Google Shopping i assistents d'IA, i noms i URL sense duplicats."],
 ]
 
-const PASOS: [string, string, string][] = [
-  ["El proveïdor actualitza el seu full", "O el teu ERP. Productes nous, canvis d'estoc, una col·lecció que entra. El sistema ho detecta.", "origen"],
-  ["El sistema prepara", "Crea els productes en esborrany amb les seves fotos, categories, variants, estoc i SEO. Els canvis massius, primer en simulació.", "sistema"],
-  ["El teu equip revisa", "Una llista amb el que és nou i el que canvia, no fitxes una a una. Aprova, corregeix o descarta.", "el teu equip"],
-  ["Surt a la botiga", "Només es publica el que està aprovat i complet. El que no té fotos o dades es queda en esborrany.", "sistema"],
+// Cada pas diu on passa: d'on surten les dades, on es revisa i què arriba a
+// la botiga.
+const PASOS: [string, string, string, string][] = [
+  ["El proveïdor actualitza el seu full", "O el teu ERP. Productes nous, canvis d'estoc, una col·lecció que entra. El sistema ho detecta.", "origen", "Google Sheets, Excel o CSV, ERP"],
+  ["El sistema prepara", "Crea els productes en esborrany amb les seves fotos, categories, variants, estoc i SEO. Els canvis massius, primer en simulació.", "sistema", "fluxos d'n8n amb codi propi"],
+  ["El teu equip revisa", "Una llista amb el que és nou i el que canvia, no fitxes una a una. Aprova, corregeix o descarta.", "el teu equip", "esborranys a la botiga, ID i estat de tornada al full, llistat de cada canvi massiu"],
+  ["Surt a la botiga", "Només es publica el que està aprovat i complet. El que no té fotos o dades es queda en esborrany.", "sistema", "la teva botiga, limitat a la llista aprovada"],
 ]
 
 const GARANTIAS: [string, string][] = [
@@ -148,12 +151,75 @@ const GARANTIAS: [string, string][] = [
   ["Es pot tornar a llançar", "Cada circuit actua només sobre el que falta. Llançar-lo dues vegades no duplica productes ni fotos."],
 ]
 
+// Casos d'ús: situacions típiques d'una botiga. Cadascun diu què fa el
+// sistema i què decideix el teu equip, i s'ancora en un flux real del visor
+// (#flujo-...) o en un mòdul. Sense xifres noves: les úniques són les
+// publicades del catàleg de marea.es (lib/casesDeepCa.ts), amb enllaç al cas.
+type CasoUso = {
+  t: string
+  sistema: string
+  equipo: string
+  /** Fluxos reals del visor que el resolen: [id a lib/flujosMarea.ts, nom]. */
+  flujos: [string, string][]
+  /** Quan no hi ha flux propi: en què es recolza. */
+  base?: string
+  /** Prova publicada al cas marea.es. */
+  prueba?: string
+  leer?: [string, string][]
+}
+
+const USOS: CasoUso[] = [
+  {
+    t: "Arriba el full del proveïdor amb una col·lecció nova",
+    sistema: "Llegeix el full, descarta les referències que ja són a la botiga, escriu la descripció i la meta description, calcula les categories i crea cada producte amb les seves variacions en esborrany. Retorna l'ID al full.",
+    equipo: "Repassa la llista d'esborranys, corregeix el text o la categoria que no el convenç i decideix què entra a la col·lecció.",
+    flujos: [["alta", "Alta de producte"]],
+  },
+  {
+    t: "Les fotos arriben després, en una carpeta i per EAN",
+    sistema: "Creua cada EAN amb la carpeta, puja les imatges i les assigna en ordre només als productes que encara no en tenen. Després publica únicament els esborranys que ja tenen imatge, per lots.",
+    equipo: "Comprova que la foto principal és la bona i aprova la llista del que surt a la botiga.",
+    flujos: [["fotos", "Fotos per EAN"], ["publicar", "Publicació controlada"]],
+    prueba: "A marea.es, 23 rellotges nous publicats en un sol dia, amb fotos, categories i descripcions.",
+  },
+  {
+    t: "Canvi de preus de temporada",
+    sistema: "Agafa els preus nous del full, els compara amb els de la botiga i treu el llistat del que canviaria abans d'escriure res. Desa el preu anterior per poder tornar enrere i aplica per lots.",
+    equipo: "Decideix preus, marges i dates, revisa el llistat i dona el vistiplau. El sistema no fixa preus: aplica els que decideix el teu equip.",
+    flujos: [["nombres", "Noms des del full"]],
+    base: "Es munta amb el mateix patró que el flux de noms: comparar full i botiga, simular i aplicar per lots.",
+  },
+  {
+    t: "El proveïdor canvia de criteri i cal reclassificar una categoria sencera",
+    sistema: "Llegeix la classificació nova, crea les categories que falten, recalcula on va cada producte i reescriu els textos que esmentaven la categoria antiga. Primer en simulació, després per lots.",
+    equipo: "Valida l'estructura de categories nova i el llistat de canvis abans d'aplicar-lo.",
+    flujos: [["reclasificar", "Reclassificació"]],
+    prueba: "El flux del visor és el real de marea.es: referències d'acer que el proveïdor va passar de collaret a cadena.",
+  },
+  {
+    t: "Productes descatalogats o sense estoc",
+    sistema: "Sincronitza l'estoc des del full o l'ERP, amb reserva per a la botiga física, i deixa la llista de referències que s'han quedat a zero o que ja no surten al full. No esborra res pel seu compte.",
+    equipo: "Decideix què passa amb cada fitxa: continuar com a esgotada, redirigir a una alternativa o retirar-la.",
+    flujos: [],
+    base: "Mòdul d'estoc, amb el mateix mètode de simulació i còpia per desfer.",
+    leer: [["/blog/productos-agotados-seo", "Què fer amb els productes esgotats sense perdre SEO"]],
+  },
+  {
+    t: "Fitxes amb el mateix nom i sense SEO, en lot",
+    sistema: "Alinea el nom de cada producte amb el del full i corregeix només el que no quadra. Després genera el meta title i la meta description de cada fitxa, els valida i els escriu per lots. L'EAN va al seu camp natiu per a Google Shopping.",
+    equipo: "Fixa el criteri (què destacar, quines paraules no es toquen) i revisa una mostra abans de la passada completa.",
+    flujos: [["nombres", "Noms des del full"], ["seo", "SEO de fitxa"]],
+    prueba: "A marea.es, 2.144 noms alineats amb el full i 2.290 productes amb el seu EAN al camp natiu.",
+    leer: [["/blog/contenido-duplicado-ecommerce", "Contingut duplicat en ecommerce"], ["/blog/google-merchant-center-tienda", "Google Merchant Center per a la teva botiga"]],
+  },
+]
+
 /* ---------- secciones ---------- */
 
 function Hero() {
   return (
     <ServiceHero
-      title="Sistema per automatitzar tota la gestió de productes"
+      title="Automatització de catàleg per a tota la gestió de productes"
       sub="Alta, fotos, categories, variants, estoc i SEO surten sols del full del proveïdor i arriben a la teva botiga. El teu equip deixa de carregar fitxes: revisa el que prepara el sistema i dedica el temps a les decisions d'estratègia, comercials i de venda."
       specs={[
         ["automatitza", "alta · fotos · categories · variants · estoc · SEO"],
@@ -208,13 +274,14 @@ function Reparto() {
 
 function Modulos() {
   return (
-    <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
+    <Box component="section" id="modulos" sx={{ scrollMarginTop: 72,  py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Container>
         <Reveal>
           <Box sx={{ maxWidth: 640, mb: { xs: 5, md: 7 } }}>
             <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, mb: 2 }}>Què automatitza, del full del proveïdor a la fitxa publicada.</Typography>
             <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body }}>
-              Sis mòduls que cobreixen el cicle de vida complet d&apos;un producte. Es munten junts o començant pel que avui treu més hores al teu equip.
+              Sis mòduls que cobreixen el cicle de vida complet d&apos;un producte. Es munten junts o començant pel que avui treu més hores al teu equip, que és el primer que miro al{" "}
+              <Box component={Link} href="/diagnostico" sx={linkSx}>diagnòstic</Box>.
             </Typography>
           </Box>
         </Reveal>
@@ -234,9 +301,81 @@ function Modulos() {
   )
 }
 
+function CasosDeUso() {
+  const label = (t: string) => <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, fontWeight: 700, color: tokens.muted, mb: 0.5 }}>{t}</Typography>
+  const flowLink = ([id, name]: [string, string]) => (
+    <Box key={id} component="a" href={`#flujo-${id}`} sx={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5, border: `1px solid ${tokens.line}`, borderRadius: 999, px: 1.25, py: 0.4, bgcolor: tokens.win, "&:hover": { borderColor: tokens.petrol } }}>
+      <Typography component="span" sx={{ fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 600, color: tokens.ink }}>{name}</Typography>
+      <Box component="span" sx={{ color: tokens.petrol, fontFamily: fonts.mono, fontSize: 11 }}>↓</Box>
+    </Box>
+  )
+  return (
+    <Box component="section" id="casos-de-uso" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}`, bgcolor: tokens.surface }}>
+      <Container>
+        <Reveal>
+          <Box sx={{ maxWidth: 700, mb: { xs: 5, md: 7 } }}>
+            <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, mb: 2 }}>Sis situacions de qualsevol catàleg, i qui fa què.</Typography>
+            <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body }}>
+              El que passa cada setmana en una botiga amb proveïdors, i com es reparteix la feina. Quan existeix, cada cas enllaça amb el flux real d&apos;n8n de marea.es en què es recolza, perquè vegis els nodes i no una promesa.
+            </Typography>
+          </Box>
+        </Reveal>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: { xs: 3, md: 4 } }}>
+          {USOS.map((u, i) => (
+            <Reveal key={u.t} delay={(i % 2) * 0.06}>
+              <Box component="article" sx={{ height: "100%", display: "flex", flexDirection: "column", p: { xs: 3, md: 3.5 }, borderRadius: 3, border: `1px solid ${tokens.line}`, bgcolor: tokens.win }}>
+                <Typography variant="h3" sx={{ fontFamily: fonts.serif, fontSize: { xs: 20, md: 22 }, fontWeight: 600, color: tokens.ink, mb: 2.5 }}>{u.t}</Typography>
+                <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: { xs: 2, sm: 3 }, mb: 2.5 }}>
+                  <Box>
+                    {label("El sistema")}
+                    <Typography variant="body2" sx={{ color: tokens.body, fontSize: 15 }}>{u.sistema}</Typography>
+                  </Box>
+                  <Box sx={{ pl: { sm: 3 }, borderLeft: { sm: `1px solid ${tokens.lineSoft}` } }}>
+                    {label("El teu equip")}
+                    <Typography variant="body2" sx={{ color: tokens.body, fontSize: 15 }}>{u.equipo}</Typography>
+                  </Box>
+                </Box>
+                {u.prueba && (
+                  <Typography variant="body2" sx={{ color: tokens.ink, fontSize: 14.5, fontWeight: 600, mb: 2 }}>
+                    {u.prueba}{" "}
+                    <Box component={Link} href="/casos-de-exito/marea-es" sx={{ ...linkSx, fontWeight: 600 }}>Veure el cas</Box>
+                  </Typography>
+                )}
+                {u.leer && (
+                  <Typography variant="body2" sx={{ color: tokens.muted, fontSize: 14, mb: 2 }}>
+                    Per llegir:{" "}
+                    {u.leer.map(([href, txt], j) => (
+                      <Box component="span" key={href}>
+                        {j > 0 && " · "}
+                        <Box component={Link} href={href} sx={linkSx}>{txt}</Box>
+                      </Box>
+                    ))}
+                  </Typography>
+                )}
+                <Box sx={{ mt: "auto", pt: 2, borderTop: `1px dashed ${tokens.line}` }}>
+                  {u.flujos.length > 0 && (
+                    <Stack direction="row" sx={{ flexWrap: "wrap", alignItems: "center", gap: 1 }}>
+                      <Typography component="span" sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, mr: 0.5 }}>flux real</Typography>
+                      {u.flujos.map(flowLink)}
+                    </Stack>
+                  )}
+                  {u.base && <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mt: u.flujos.length ? 1.25 : 0 }}>{u.base}</Typography>}
+                </Box>
+              </Box>
+            </Reveal>
+          ))}
+        </Box>
+      </Container>
+    </Box>
+  )
+}
+
 function FlujosReales() {
   return (
-    <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
+    <Box component="section" id="flujos" sx={{ position: "relative", py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}`, scrollMarginTop: 72 }}>
+      {/* destinacions dels enllaços #flujo-... dels casos d'ús: el visor llegeix
+          el hash i obre aquell flux; aquestes àncores només fan l'scroll */}
+      {MAREA_FLOWS.map((f) => <Box key={f.id} id={`flujo-${f.id}`} aria-hidden sx={{ position: "absolute", top: 0, scrollMarginTop: 72 }} />)}
       <Container>
         <Reveal>
           <Box sx={{ maxWidth: 680, mb: { xs: 4, md: 6 } }}>
@@ -264,7 +403,7 @@ function ComoFunciona() {
           </Typography>
         </Reveal>
         <Box component="ol" sx={{ listStyle: "none", p: 0, m: 0, display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "repeat(4, 1fr)" }, gap: { xs: 3, md: 0 } }}>
-          {PASOS.map(([t, d, quien], i) => {
+          {PASOS.map(([t, d, quien, donde], i) => {
             const equipo = quien === "el teu equip"
             return (
               <Box component="li" key={t} sx={{ pr: { md: 3 }, pl: { md: i === 0 ? 0 : 3 }, borderLeft: { md: i === 0 ? "none" : `1px solid ${tokens.line}` } }}>
@@ -277,6 +416,7 @@ function ComoFunciona() {
                   </Stack>
                   <Typography variant="h3" sx={{ fontFamily: fonts.serif, fontSize: 19, fontWeight: 600, color: tokens.ink, mb: 0.75 }}>{t}</Typography>
                   <Typography variant="body1" sx={{ color: tokens.body, fontSize: 15 }}>{d}</Typography>
+                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mt: 1.25, pt: 1, borderTop: `1px dashed ${tokens.line}` }}>{donde}</Typography>
                 </Reveal>
               </Box>
             )
@@ -443,6 +583,7 @@ export default function GestionProductosMuiCa() {
       <Hero />
       <Reparto />
       <Modulos />
+      <CasosDeUso />
       <FlujosReales />
       <ComoFunciona />
       <Control />

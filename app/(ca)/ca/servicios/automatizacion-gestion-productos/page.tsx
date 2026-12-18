@@ -9,7 +9,7 @@ const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": `${SITE_URL}/ca/servicios/automatizacion-gestion-productos/#service`,
-  name: "Sistema per automatitzar la gestió de productes",
+  name: "Automatització de catàleg i gestió de productes",
   description:
     "Sistema a n8n amb codi propi que automatitza el cicle de vida del producte en un ecommerce: alta des del full del proveïdor, descripcions, fotos per EAN, categories i filtres, variants, estoc i SEO de fitxa. Els productes queden en esborrany perquè l'equip els revisi i els aprovi.",
   serviceType: "Automatització de la gestió de productes",

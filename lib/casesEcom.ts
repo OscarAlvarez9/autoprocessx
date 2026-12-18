@@ -309,7 +309,7 @@ export const CASE_TITLES: Record<string, string> = {
   "dimonte-homelift": "Caso Dimonte Homelift: SEO para ascensores | SEOscar",
   "growmybiss": "Caso GrowMyBiss: web y SEO para términos de IA | SEOscar",
   "opoai-plataforma-estudio-oposiciones": "Caso OpoAI: SaaS de oposiciones con IA y GEO | SEOscar",
-  "marea-es": "Caso marea.es: Pack Crecimiento ecommerce | SEOscar",
+  "marea-es": "Caso marea.es: catálogo de 2.293 referencias automatizado",
   "salvador-mendoza": "Caso Salvador Mendoza: SEO de marca personal | SEOscar",
   "regalalo-io": "Caso Regalalo.io: recomendador de regalos con IA | SEOscar",
   "seoscar-os-plataforma-propia": "Caso SEOscar OS: 8 herramientas SEO en una plataforma",
@@ -339,7 +339,7 @@ export function caseTitle(caso: Caso, locale: Locale = "es"): string {
  */
 export const CASE_DESCRIPTIONS: Record<string, string> = {
   "farmacia-garcia-del-cerro": "Tienda Shopify hecha desde cero que hoy vende de forma independiente gracias a la estrategia SEO, el calendario editorial y el seguimiento en Search Console.",
-  "marea-es": "Pack Crecimiento ecommerce sobre WooCommerce: estrategia SEO de venta y catálogo de 2.293 referencias que llegan solas del proveedor a la tienda.",
+  "marea-es": "WooCommerce de relojes y joyería: estrategia SEO de venta y un catálogo de 2.293 referencias que llega solo del proveedor a la tienda con n8n.",
   "opoai-plataforma-estudio-oposiciones": "SaaS de oposiciones de Justicia con tutor jurídico que cita el BOE, y la estrategia de contenido y GEO para que deje de depender de su propia marca.",
   "quad-studios": "SEO local para Quad Studios: creación y optimización avanzada de su ficha de Google Business Profile para captar clientes de su zona.",
   "growmybiss": "Web completa, arquitectura y estrategia SEO para posicionar a GrowMyBiss en búsquedas de IA y Growth Marketing.",

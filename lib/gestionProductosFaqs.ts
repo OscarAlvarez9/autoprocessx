@@ -25,6 +25,10 @@ export const GESTION_PRODUCTOS_FAQS: { q: string; a: string }[] = [
     a: "Ninguna escritura sobre el catálogo se hace a ciegas. Primero se simula y se genera un listado de lo que cambiaría, se revisa, se guarda una copia del estado anterior para poder deshacer y, después de escribir, se verifica contra la tienda. En marea.es fueron cerca de 9.500 escrituras con cero errores.",
   },
   {
+    q: "¿En qué se diferencia de la automatización de la operativa?",
+    a: "Este sistema se ocupa del catálogo: que cada producto llegue completo y correcto de la hoja del proveedor a la tienda, y que se mantenga así. La automatización de la operativa cubre el resto del día a día de la tienda, como pedidos, carritos abandonados o reporting. Se pueden montar juntas, pero son dos trabajos distintos.",
+  },
+  {
     q: "¿Quién lo mantiene?",
     a: "Yo, en retainer: vigilo los flujos, los ajusto cuando cambia el proveedor o tu catálogo y añado circuitos nuevos cuando hacen falta. El sistema corre en n8n con código propio, sin cuota por ejecución, y el código es tuyo.",
   },

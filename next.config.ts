@@ -138,6 +138,9 @@ const nextConfig: NextConfig = {
       ...Object.entries(retired.posts).map(([from, to]) => (
         { source: `/blog/${from}`, destination: `/blog/${to}`, permanent: true }
       )),
+      ...Object.entries(retired.pages).map(([from, to]) => (
+        { source: `/blog/${from}`, destination: to, permanent: true }
+      )),
       // Se generan desde lib/blogCategories.ts: cada alias que el código sabe
       // resolver tiene aquí su 301, sin listas paralelas que desincronizar.
       ...Object.entries(CATEGORY_ALIASES).map(([from, to]) => (
@@ -172,8 +175,9 @@ const nextConfig: NextConfig = {
       { source: "/blog/arquitectura-seo-por-que-tu-web-es-un-laberinto-sin-salida-y-como", destination: "/blog/arquitectura-seo-por-que-tu-web-es-un-laberinto-sin-salida-y-como-arreglarlo", permanent: true },
       { source: "/blog/google-maps-no-es-un-desierto-por-que-tu-web-es-el-mando-a-distancia-de-tu", destination: "/blog", permanent: true },
       { source: "/blog/yoast-seo-por-que-obsesionarte-con-el-semaforo-verde-te-esta-haciendo-perder-dinero", destination: "/blog", permanent: true },
-      // Post antiguo sobre Make: el nuevo n8n-vs-make-vs-zapier es equivalente directo.
-      { source: "/blog/automatiza-o-muere-como-conectar-tus-formularios-a-make-para-no-perder-ni-un", destination: "/blog/n8n-vs-zapier-make-comparativa-real", permanent: true },
+      // Post antiguo sobre Make: el n8n-vs-make-vs-zapier publicado es su equivalente
+      // directo (antes apuntaba a un slug que no existía y acababa en 404).
+      { source: "/blog/automatiza-o-muere-como-conectar-tus-formularios-a-make-para-no-perder-ni-un", destination: "/blog/n8n-vs-make-vs-zapier", permanent: true },
     ];
   },
 };

@@ -237,7 +237,18 @@ const normalizeCategory = (raw: unknown): CategorySlug => {
     return CATEGORY_FALLBACK
 }
 
-const cleanSlug = (raw?: string) => slugify(raw)
+// Slugs de Contentful que se publican con otro nombre (el de Contentful está
+// mal y no se puede editar desde aquí). El viejo redirige al nuevo desde
+// lib/blog-retired.json, y la búsqueda del post traduce el nuevo al viejo.
+const SLUG_RENAMES: Record<string, string> = {
+    "slug-segun-noticia": "chatgpt-shopping-tienda-online",
+}
+const cleanSlug = (raw?: string) => {
+    const s = slugify(raw)
+    return SLUG_RENAMES[s] ?? s
+}
+const contentfulSlugFor = (publicSlug: string) =>
+    Object.entries(SLUG_RENAMES).find(([, to]) => to === publicSlug)?.[0] ?? publicSlug
 
 const mapEntry = (entry: RawEntry): BlogPost => {
     const f = entry.fields
@@ -249,7 +260,13 @@ const mapEntry = (entry: RawEntry): BlogPost => {
         // " | AutoProcessX" al final del título sobra: la plantilla ya añade la marca.
         // Y sin espacio delante de los signos ("agente de IA : explicado"), que
         // en castellano y en catalán no lleva.
-        title: rebrand((f.titulo ?? "").replace(/\s*\|\s*AutoProcessX\s*$/i, "")).replace(/\s+([:;,.!?])/g, "$1"),
+        // El H1 puede corregirse desde lib/postSeo.ts (h1); si no, se limpia el
+        // de Contentful: sin " | AutoProcessX", sin espacio delante de los signos
+        // y sin las erratas de puntuación vistas (",:" y "2026_ ").
+        title: POST_SEO[cleanSlug(f.slug)]?.h1 ?? rebrand((f.titulo ?? "").replace(/\s*\|\s*AutoProcessX\s*$/i, ""))
+            .replace(/\s+([:;,.!?])/g, "$1")
+            .replace(/,:/g, ":")
+            .replace(/(\d)_\s/g, "$1: "),
         excerpt: rebrand(POST_SEO[cleanSlug(f.slug)]?.description ?? f.metadescripcion ?? ""),
         category: normalizeCategory(f.categoria),
         date:
@@ -322,7 +339,7 @@ export async function fetchPostBySlug(
     try {
         const res = (await client.getEntries({
             content_type: CONTENT_TYPE,
-            "fields.slug": slug,
+            "fields.slug": contentfulSlugFor(slug),
             limit: 1,
         } as never)) as unknown as RawCollection
         let entry = res.items[0]

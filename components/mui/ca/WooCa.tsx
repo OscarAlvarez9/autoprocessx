@@ -159,27 +159,46 @@ const AUDIT_FINDINGS: { t: string; tag: string; red?: boolean }[] = [
 
 /* ---------- dades ---------- */
 
+const linkSx = { color: tokens.ink, fontWeight: 600, textDecoration: "underline", textDecorationColor: tokens.line, "&:hover": { textDecorationColor: tokens.petrol } } as const
+
 const FRENOS: readonly (readonly [string, string, GlyphName])[] = [
   ["Plugins acumulats que ningú no revisa", "Cada funció resolta amb un plugin suma consultes a la base de dades, scripts i risc de conflicte. Amb els anys se n'acumulen vint, trenta, quaranta. La botiga no en necessita la meitat, però ningú no s'atreveix a tocar-los. Jo sí, amb inventari, staging i mesura abans i després.", "apps-weight"],
-  ["Maquetadors que castiguen el mòbil", "Els page builders generen un DOM enorme i fulls d'estil que el mòbil paga cars. No sempre cal treure'ls: cal saber què costa cada secció en velocitat i decidir amb dades.", "builder-mobile"],
-  ["Navegació per filtres que multiplica URL", "Els filtres per atribut generen combinacions infinites d'URL amb paràmetres que Google rastreja i de vegades indexa. Sense una estratègia de facetes (què s'indexa, què es canonicalitza, què es bloqueja), el rastreig se'n va a les escombraries i les categories importants perden força.", "facets"],
-  ["Un hosting que s'ha quedat petit", "A WooCommerce el servidor és part del producte. Un TTFB alt enfonsa alhora el teu SEO i la teva conversió, i cap plugin de memòria cau no ho arregla del tot. Reviso hosting, memòria cau i base de dades (opcions autocarregades incloses) perquè sol ser aquí on hi ha el segon que sobra.", "server-ttfb"],
-  ["Un CDN que t'amaga de la IA", "Cada vegada veig més botigues amb Cloudflare o un altre firewall que bloqueja per defecte els bots de ChatGPT, Claude o Perplexity. La botiga existeix per a Google i és invisible per a la IA. Es comprova en minuts i s'arregla en una tarda.", "bot-block"],
+  ["Un CDN que t'amaga de la IA", "Cada vegada veig més botigues amb Cloudflare o un altre firewall que bloqueja per defecte els bots de ChatGPT, Claude o Perplexity. La botiga existeix per a Google i és invisible per a la IA. Es comprova en minuts i es corregeix sense abaixar la guàrdia davant l'scraping maliciós.", "bot-block"],
+  ["Atributs locals i filtres que no filtren", "Els filtres de WooCommerce treballen amb atributs globals. Si el catàleg es va donar d'alta amb atributs locals, producte a producte, la barra lateral no filtra i cada fitxa fa servir el seu propi vocabulari. S'arregla passant a atributs globals i normalitzant valors, una cosa que en un catàleg gran només és viable automatitzada.", "facets"],
+  ["Navegació per filtres que multiplica URL", "Els filtres per atribut generen combinacions d'URL amb paràmetres que Google rastreja i de vegades indexa. Sense una estratègia de facetes (què s'indexa, què es canonicalitza, què es bloqueja), el rastreig se'n va a les escombraries i les categories importants perden força.", "fork-urls"],
+  ["Un hosting i un maquetador que pesen més del que venen", "A WooCommerce el servidor és part del producte. Un TTFB alt enfonsa alhora el teu SEO i la teva conversió, i cap plugin de memòria cau no ho arregla del tot. Reviso hosting, memòria cau, base de dades (opcions autocarregades incloses) i el que costa al mòbil cada secció del maquetador, perquè sol ser aquí on hi ha el segon que sobra.", "server-ttfb"],
 ]
 
-const TRABAJO: readonly (readonly [string, string, GlyphName])[] = [
-  ["SEO a WooCommerce de debò, no un altre plugin", "L'auditoria entra on els plugins de SEO no arriben: arquitectura de categories i facetes, enllaçat intern, schema de producte complet i validat, neteja de base de dades, Core Web Vitals i estratègia de rastreig. Cada canvi va al child theme o a codi propi documentat, no a un plugin més.", "code-theme"],
-  ["Que la IA et citi (GEO)", "Verifico que GPTBot, ClaudeBot i PerplexityBot reben un 200 del teu servidor (amb Cloudflare això falla més del que et penses), publico el teu llms.txt, i estructuro fitxes, categories i FAQ perquè responguin preguntes de compra reals. L'objectiu és que quan algú pregunti a una IA on comprar el que tu vens, la teva botiga sigui a la resposta.", "ai-cite"],
-  ["CRO amb llibertat total", "A WooCommerce no hi ha checkout intocable: es pot optimitzar tot l'embut, del llistat al pagament. Fricció de formularis, passarel·les, confiança, fitxa de producte i cistella. Hipòtesis mesurables sobre les teves dades d'analítica, canvis en propietat teva.", "cro-funnel"],
-  ["Agent de vendes IA i automatització", "L'agent es connecta al teu catàleg real, respon dubtes, recomana producte i acompanya fins al pagament. Els processos repetitius (factures, avisos d'estoc, cistelles abandonades, sincronització amb el teu email marketing) passen a fluxos automatitzats que funcionen sols i queden al teu servidor, no al meu.", "agent-flow"],
+const TRABAJO: readonly (readonly [string, React.ReactNode, GlyphName])[] = [
+  ["SEO tècnic al codi, no en un altre plugin", "Arquitectura de categories i estratègia de facetes, enllaçat intern, schema de producte complet i validat, slugs sanejats i control del rastreig, inclòs l'accés dels bots d'IA. Cada canvi va al child theme o a codi propi documentat, no a un plugin més.", "code-theme"],
+  ["Rendiment (WPO) mesurat, no suposat", "Inventari de plugins amb el seu cost real, hosting, memòria cau, base de dades i Core Web Vitals. Tot es prova abans en staging i es mesura abans i després, per treure el que pesa sense trencar el que ven.", "builder-mobile"],
+  ["CRO amb tot l'embut obert", "A WooCommerce no hi ha checkout intocable: es pot optimitzar del llistat al pagament. Fricció de formularis, passarel·les, confiança, fitxa de producte i cistella. Hipòtesis mesurables sobre les teves dades d'analítica, canvis en la teva propietat.", "cro-funnel"],
+  ["Catàleg i integració amb el teu ERP", <>Altes, fotos, variants, atributs, estoc i preus que arriben sols des de l&apos;ERP, el proveïdor o un full de càlcul, a través de l&apos;API de WooCommerce i fluxos a n8n que queden en la teva propietat. És el <Box component={Link} href="/servicios/automatizacion-gestion-productos" sx={linkSx}>sistema de catàleg</Box> aplicat a WooCommerce.</>, "agent-flow"],
+]
+
+// Xifres verificades del cas marea.es (vegeu /casos-de-exito/marea-es).
+const MAREA_CIFRAS: [string, string, string][] = [
+  ["2.293", "referències al catàleg", "rellotges i joieria a WooCommerce"],
+  ["25", "automatitzacions a n8n", "del proveïdor a la botiga"],
+  ["9.500", "escriptures amb zero errors", "prop de 9.500 · simulades, amb còpia i verificades"],
+]
+
+const PASOS: [string, string][] = [
+  ["Analitzar cada capa", "Search Console, analítica, servidor, plugins i base de dades. A WooCommerce el problema pot ser a qualsevol capa, així que mesuro cadascuna per separat."],
+  ["Prioritzar per impacte", "Un pla ordenat per impacte i esforç: què toca primer en SEO, rendiment, conversió o catàleg. Te'l quedes, tant si continuem treballant junts com si no."],
+  ["Implementar en staging", "Còpia de seguretat, canvis en un entorn de proves i codi al child theme o en plugins propis, versionat. A producció només hi passa el que està validat."],
+  ["Mesurar abans i després", "Amb les mateixes dades abans i després de cada canvi. Et dic què està mesurat i què continua sent un objectiu."],
 ]
 
 const FAQS = [
-  { q: "WooCommerce és pitjor per al SEO que Shopify?", a: "No. Ben configurat, WooCommerce dona més control SEO que cap altra plataforma: URL, schema, rastreig, tot és editable. La fama de pitjor ve d'instal·lacions descuidades, no de la plataforma. La contrapartida és que aquest control s'ha d'exercir amb criteri." },
+  { q: "Agència WooCommerce o consultor?", a: "Consultor: treballo sol. Analitzo la teva botiga, preparo el pla i implemento jo els canvis al teu WordPress, així que parles sempre amb qui toca el codi. Si tens un desenvolupador de confiança, treballo amb ell i li deixo cada canvi documentat." },
+  { q: "Pots integrar WooCommerce amb el meu ERP o amb el meu proveïdor?", a: "Sí, sempre que l'ERP o el proveïdor donin les dades per API, per exportació programada o en un full de càlcul. Els fluxos llegeixen aquesta font i escriuen a WooCommerce per la seva API, amb simulació prèvia i còpia de l'estat anterior. A marea.es la font eren els fulls del proveïdor: 2.293 referències que ara arriben soles a la botiga." },
+  { q: "Implementes tu o només dones recomanacions?", a: "Implemento. Els canvis es fan primer en staging, el codi va al child theme o a plugins propis i queda versionat i documentat. Les recomanacions sense executar es queden en un PDF; el que ven és el que arriba a producció." },
   { q: "Per què la meva botiga WooCommerce va lenta?", a: "Gairebé sempre per una combinació de hosting just, plugins acumulats, un tema o maquetador pesat i una base de dades sense manteniment. Al diagnòstic mesuro cada capa per separat i et dic quina pesa més en el teu cas concret, amb números." },
-  { q: "Quants plugins són massa?", a: "No és qüestió de nombre sinó de cost: hi ha plugins lleugers i plugins que enfonsen la botiga ells sols. La pregunta correcta és què aporta cadascun a la venda i quant costa en rendiment. Aquesta taula surt de l'auditoria." },
   { q: "Faig servir Cloudflare. Pot estar bloquejant ChatGPT?", a: "Pot ser, i passa sovint: les proteccions anti-bot bloquegen per defecte els rastrejadors d'IA. Ho verifico contra el teu domini real i, si estan bloquejats, es deixa passar els bots legítims d'IA sense abaixar la guàrdia davant l'scraping maliciós." },
-  { q: "He de migrar de WooCommerce per créixer?", a: "No. Si la teva botiga ja factura amb Woo, migrar és el camí llarg i car. El curt és afinar el que tens: velocitat, rastreig, conversió i visibilitat en IA sobre la teva instal·lació actual." },
+  { q: "Treballes amb botigues WooCommerce de Barcelona?", a: "Sí. Visc a Premià de Mar, al Maresme, així que amb botigues de Barcelona i rodalia les reunions clau poden ser en persona. La part tècnica és en remot, i per a la resta d'Espanya funciona igual per videotrucada." },
+  { q: "He de migrar de WooCommerce per créixer?", a: "No. Si la teva botiga ja factura amb WooCommerce, migrar és el camí llarg i car. El curt és afinar el que tens: velocitat, rastreig, conversió i catàleg sobre la teva instal·lació actual." },
+  { q: "Quant costa?", a: "No hi ha tarifa pública perquè cada instal·lació és diferent: no és el mateix netejar plugins que connectar un ERP. Treballo amb preu tancat després del diagnòstic, així saps què pagues abans de començar." },
 ]
 
 /* ---------- seccions ---------- */
@@ -187,20 +206,20 @@ const FAQS = [
 function Hero() {
   return (
     <ServiceHero
-      title="Consultor SEO per a WordPress i WooCommerce. Més vendes sense tocar la teva web."
-      sub="Treballo botigues WooCommerce que ja facturen i en volen més, sobre la teva instal·lació actual. Sense migrar ni refer la web, i amb un avantatge que cap altra plataforma no et dona: el codi ja és 100% teu."
+      title="Agència WooCommerce: un consultor que analitza i implementa al teu WordPress."
+      sub="Soc l'Óscar Álvarez i treballo sol. A WooCommerce el codi, el servidor i les dades són teus, i això permet arribar on altres plataformes no deixen: plugins, rendiment, integració amb el teu ERP i catàlegs grans. Ho analitzo amb dades i ho implemento jo, sense migrar."
       specs={[
         ["plataforma", "WooCommerce sobre el teu WordPress"],
-        ["enfocament", "SEO tècnic · GEO · CRO"],
-        ["propietat", "el teu codi, el teu servidor, teu"],
+        ["fronts", "SEO tècnic · rendiment · catàleg"],
+        ["zona", "Premià de Mar (Barcelona) · tot Espanya"],
       ]}
-      note="La plataforma més flexible que existeix, i també la més fàcil d'espatllar."
+      note="La plataforma més flexible, i també la més fàcil d'espatllar."
       artifact={<PluginWeight />}
     />
   )
 }
 
-function Bloques({ title, intro, items, numbered, closing }: { title: string; intro?: string; items: readonly (readonly [string, string, GlyphName])[]; numbered?: boolean; closing?: React.ReactNode }) {
+function Bloques({ title, intro, items, numbered, closing }: { title: string; intro?: string; items: readonly (readonly [string, React.ReactNode, GlyphName])[]; numbered?: boolean; closing?: React.ReactNode }) {
   return (
     <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Container>
@@ -218,7 +237,7 @@ function Bloques({ title, intro, items, numbered, closing }: { title: string; in
                   <BlockGlyph name={g} />
                   {numbered && <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.petrol }}>{`0${i + 1}`}</Typography>}
                 </Stack>
-                <Typography sx={{ fontFamily: fonts.serif, fontSize: 21, fontWeight: 600, color: tokens.ink, mb: 1 }}>{t}</Typography>
+                <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: 21, fontWeight: 600, color: tokens.ink, mb: 1 }}>{t}</Typography>
                 <Typography variant="body1" sx={{ color: tokens.body, maxWidth: 480 }}>{d}</Typography>
               </Box>
             </Reveal>
@@ -236,15 +255,17 @@ function Bloques({ title, intro, items, numbered, closing }: { title: string; in
 
 function Relacionados() {
   const items = [
-    ["Automatització", "/servicios/automatizaciones"],
-    ["Agent de vendes IA", "/servicios/agente-ventas-ia"],
     ["Auditoria SEO/GEO", "/servicios/auditoria-seo-geo"],
+    ["CRO i creixement", "/servicios/crecimiento-ecommerce"],
+    ["Sistema de catàleg", "/servicios/automatizacion-gestion-productos"],
+    ["Automatitzacions", "/servicios/automatizaciones"],
+    ["La teva botiga és Shopify?", "/agencia-shopify"],
   ]
   return (
     <Box component="section" sx={{ py: { xs: 4, md: 5 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Container>
         <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", gap: { xs: 1.5, md: 2.5 } }}>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted }}>També per separat:</Typography>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted }}>Cada front per separat:</Typography>
           {items.map(([label, href]) => (
             <Box key={href} component={Link} href={href} sx={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5, "&:hover .rel-arrow": { transform: "translate(2px,-2px)" } }}>
               <Typography sx={{ fontSize: 14, fontWeight: 600, color: tokens.ink }}>{label}</Typography>
@@ -257,21 +278,84 @@ function Relacionados() {
   )
 }
 
-function SinMigrar() {
+// Cas fort de WooCommerce: marea.es, amb les xifres verificades del sistema
+// de catàleg (no les de lib/casesEcom.ts, que són de SEO).
+function CasoMarea() {
+  const caso = getCase("marea-es", "ca")
+  if (!caso) return null
   return (
     <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Container>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.05fr 0.95fr" }, gap: { xs: 4, md: 7 }, alignItems: "center" }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "0.85fr 1.15fr" }, gap: { xs: 4, md: 6 }, alignItems: "center" }}>
           <Reveal>
+            <BrandCaseCard name={caso.client} vertical={caseVertical(caso, "ca")} href={`/casos-de-exito/${caso.slug}`} photo={casePhoto(caso)} ratio="4 / 3" />
+          </Reveal>
+          <Reveal delay={0.08}>
             <Box>
               <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, mb: 2 }}>
-                Sense migrar i amb el codi en propietat teva.
+                Un catàleg gran a WooCommerce: marea.es.
               </Typography>
-              <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body, maxWidth: 520 }}>
-                WooCommerce ja et dona la propietat del codi; la meva feina la respecta. Tot es versiona, tot es documenta, i no depens de mi per a res del que construeixo. Si un dia vols continuar pel teu compte, t&apos;emportes la casa sencera.
+              <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body, mb: { xs: 3.5, md: 4.5 }, maxWidth: 540 }}>
+                marea.es ven rellotges i joieria a WooCommerce. El catàleg es portava a mà des dels fulls del proveïdor i els filtres no funcionaven perquè els atributs eren locals. Vaig muntar el sistema de catàleg: automatitzacions que porten cada producte del proveïdor a la botiga i la migració a atributs globals que va deixar els filtres operatius.
               </Typography>
+              <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" }, gap: { xs: 3, sm: 0 } }}>
+                {MAREA_CIFRAS.map(([v, l, n], i) => (
+                  <Box key={l} sx={{ pl: { sm: i === 0 ? 0 : 2.5 }, pr: { sm: 1 }, borderLeft: { xs: "none", sm: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` } }}>
+                    <Typography sx={{ fontFamily: fonts.serif, fontSize: { xs: 38, md: 44 }, fontWeight: 600, lineHeight: 1, color: tokens.petrol }}>{v}</Typography>
+                    <Typography sx={{ fontSize: 14.5, fontWeight: 700, color: tokens.ink, mt: 1 }}>{l}</Typography>
+                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, mt: 0.4 }}>{n}</Typography>
+                  </Box>
+                ))}
+              </Box>
+              <Stack direction={{ xs: "column", sm: "row" }} spacing={{ xs: 0.5, sm: 3 }} sx={{ mt: { xs: 3, md: 4 } }}>
+                <Button component={Link} href={`/casos-de-exito/${caso.slug}`} sx={{ color: tokens.ink, fontWeight: 700, px: 0, justifyContent: "flex-start", "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
+                  Veure el cas complet <Box component="span" sx={{ color: tokens.petrol, ml: 0.5 }}>↗</Box>
+                </Button>
+                <Button component={Link} href="/servicios/automatizacion-gestion-productos" sx={{ color: tokens.ink, fontWeight: 700, px: 0, justifyContent: "flex-start", "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
+                  Com funciona el sistema de catàleg <Box component="span" sx={{ color: tokens.petrol, ml: 0.5 }}>↗</Box>
+                </Button>
+              </Stack>
             </Box>
           </Reveal>
+        </Box>
+      </Container>
+    </Box>
+  )
+}
+
+function ComoTrabajo() {
+  return (
+    <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
+      <Container>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.05fr 0.95fr" }, gap: { xs: 5, md: 7 }, alignItems: "center" }}>
+          <Box>
+            <Reveal>
+              <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, mb: 2 }}>
+                Com treballo al teu WooCommerce.
+              </Typography>
+              <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body, maxWidth: 520, mb: { xs: 4, md: 5 } }}>
+                WooCommerce ja et dona la propietat del codi i la meva feina la respecta. Tot es versiona i es documenta, i no depens de mi per a res del que construeixo: si un dia vols continuar pel teu compte, t&apos;ho emportes tot.
+              </Typography>
+            </Reveal>
+            <Stack component="ol" spacing={2.5} sx={{ listStyle: "none", m: 0, p: 0, maxWidth: 540 }}>
+              {PASOS.map(([t, d], i) => (
+                <Reveal key={t} delay={i * 0.05}>
+                  <Box component="li" sx={{ display: "grid", gridTemplateColumns: "36px minmax(0, 1fr)", gap: 1.5, borderTop: `1px solid ${tokens.lineSoft}`, pt: 2 }}>
+                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.petrol, pt: 0.4 }}>{`0${i + 1}`}</Typography>
+                    <Box>
+                      <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: 19, fontWeight: 600, color: tokens.ink, mb: 0.5 }}>{t}</Typography>
+                      <Typography variant="body1" sx={{ color: tokens.body }}>{d}</Typography>
+                    </Box>
+                  </Box>
+                </Reveal>
+              ))}
+            </Stack>
+            <Reveal delay={0.2}>
+              <Button component={Link} href="/metodo" sx={{ color: tokens.ink, fontWeight: 700, px: 0, mt: 3, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
+                Veure el mètode complet <Box component="span" sx={{ color: tokens.petrol, ml: 0.5 }}>↗</Box>
+              </Button>
+            </Reveal>
+          </Box>
           <Reveal delay={0.1}>
             <Box sx={{ position: "relative", borderRadius: 3, overflow: "hidden", border: `1px solid ${tokens.line}`, aspectRatio: "16 / 11" }}>
               <Image src="/assets/gen/photo-codigo.png" alt="Treballant el codi d'una botiga WooCommerce sobre el seu propi WordPress" fill sizes="(max-width: 900px) 100vw, 44vw" style={{ objectFit: "cover" }} />
@@ -300,7 +384,7 @@ function ParaQuien() {
                 <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, fontWeight: 700, color: tokens.teal }}>és per a tu si</Typography>
               </Stack>
               <Typography variant="body1" sx={{ color: tokens.body }}>
-                El teu WooCommerce ja factura però la botiga va lenta, el WordPress acumula anys de pedaços i sospites que estàs perdent vendes per coses que ningú no ha mesurat. També si el teu desenvolupador de confiança manté la web però el SEO, la conversió i la IA se li escapen.
+                El teu WooCommerce ja factura però la botiga va lenta, el WordPress acumula anys de pedaços o el catàleg s&apos;ha fet massa gran per portar-lo a mà. També si el teu desenvolupador de confiança manté la web però el SEO, la conversió i la integració amb l&apos;ERP se li escapen.
               </Typography>
             </Box>
           </Reveal>
@@ -311,74 +395,11 @@ function ParaQuien() {
                 <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, fontWeight: 700, color: tokens.muted }}>no és per a tu si</Typography>
               </Stack>
               <Typography variant="body1" sx={{ color: tokens.body }}>
-                La botiga està per muntar, busques el plugin màgic que ho arregli tot o no estàs disposat a tocar hosting i plugins quan les dades diguin que el problema és allà. Prefereixo dir-t&apos;ho aquí que a la tercera reunió.
+                La botiga està per muntar, busques el plugin màgic que ho arregli tot o no estàs disposat a tocar hosting i plugins quan les dades diguin que el problema és aquí. Prefereixo dir-t&apos;ho aquí que a la tercera reunió.
               </Typography>
             </Box>
           </Reveal>
         </Box>
-      </Container>
-    </Box>
-  )
-}
-
-// Caso real de WooCommerce con sus cifras confirmadas. Antes había dos cajas
-// de marcador de posición con "[[ caso WooCommerce ]]" dentro.
-function Resultados() {
-  const caso = getCase("marea-es", "ca")
-  if (!caso) return null
-  const cifras = caso.metrics.filter((m) => m.value)
-  return (
-    <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
-      <Container>
-        <Reveal>
-          <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, mb: { xs: 4, md: 6 }, maxWidth: 560 }}>
-            Resultats en botigues com la teva.
-          </Typography>
-        </Reveal>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "0.85fr 1.15fr" }, gap: { xs: 4, md: 6 }, alignItems: "center" }}>
-          <Reveal>
-            <BrandCaseCard name={caso.client} vertical={caseVertical(caso, "ca")} href={`/casos-de-exito/${caso.slug}`} photo={casePhoto(caso)} ratio="4 / 3" />
-          </Reveal>
-          <Reveal delay={0.08}>
-            <Box>
-              <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body, mb: { xs: 3.5, md: 4.5 }, maxWidth: 520 }}>
-                {caso.summary}
-              </Typography>
-              <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: `repeat(${Math.min(cifras.length, 2)}, 1fr)` }, gap: { xs: 3, sm: 0 } }}>
-                {cifras.map((m, i) => (
-                  <Box key={m.label} sx={{ pl: { sm: i === 0 ? 0 : 3 }, borderLeft: { xs: "none", sm: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` } }}>
-                    <Typography sx={{ fontFamily: fonts.serif, fontSize: { xs: 38, md: 48 }, fontWeight: 600, lineHeight: 1, color: tokens.petrol }}>{m.value}</Typography>
-                    <Typography sx={{ fontSize: 14.5, fontWeight: 700, color: tokens.ink, mt: 1 }}>{m.label}</Typography>
-                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, mt: 0.4 }}>{m.note}</Typography>
-                  </Box>
-                ))}
-              </Box>
-              <Button component={Link} href={`/casos-de-exito/${caso.slug}`} sx={{ color: tokens.ink, fontWeight: 700, px: 0, mt: { xs: 3, md: 4 }, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
-                El detall és al cas complet <Box component="span" sx={{ color: tokens.petrol, ml: 0.5 }}>↗</Box>
-              </Button>
-            </Box>
-          </Reveal>
-        </Box>
-      </Container>
-    </Box>
-  )
-}
-
-function MetodoLink() {
-  return (
-    <Box component="section" sx={{ py: { xs: 7, md: 10 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
-      <Container sx={{ textAlign: "center", maxWidth: 680 }}>
-        <Reveal>
-          <Typography variant="h2" sx={{ fontSize: { xs: 24, md: 32 }, color: tokens.ink, mb: 2 }}>
-            Mateix mètode, mateix responsable.
-          </Typography>
-          <Typography variant="body1" sx={{ color: tokens.body, mb: 3 }}>
-            A cada projecte parles directament amb l&apos;expert en WooCommerce que implementa, no amb un gestor de compte. Diagnòstic amb les teves dades reals, pla prioritzat per impacte i execució sobre el teu WordPress.
-          </Typography>
-          <Button component={Link} href="/metodo" sx={{ color: tokens.ink, fontWeight: 700, px: 0, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
-            Veure el mètode complet <Box component="span" sx={{ color: tokens.petrol, ml: 0.5 }}>↗</Box>
-          </Button>
-        </Reveal>
       </Container>
     </Box>
   )
@@ -390,7 +411,7 @@ function Faq() {
       <Container sx={{ maxWidth: 760 }}>
         <Reveal>
           <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, mb: { xs: 4, md: 6 } }}>
-            Preguntes freqüents sobre SEO i CRO a WooCommerce.
+            Preguntes freqüents sobre treballar al teu WooCommerce.
           </Typography>
         </Reveal>
         {FAQS.map((f, i) => (
@@ -418,30 +439,29 @@ export default function WooCa() {
         title="El que sol frenar les vendes a WooCommerce."
         intro="WooCommerce no és lent ni dolent per al SEO. El que hi ha a sobre de moltes instal·lacions, sí. Aquests són els patrons que més es repeteixen."
         rows={[
-          { t: FRENOS[4][0], d: FRENOS[4][1], artifact: <BotAccessArt /> },
           { t: FRENOS[0][0], d: FRENOS[0][1], artifact: <PluginsArtifact /> },
+          { t: FRENOS[1][0], d: FRENOS[1][1], artifact: <BotAccessArt /> },
         ]}
         pair={[
-          { t: FRENOS[1][0], d: FRENOS[1][1], g: FRENOS[1][2] },
           { t: FRENOS[2][0], d: FRENOS[2][1], g: FRENOS[2][2] },
+          { t: FRENOS[3][0], d: FRENOS[3][1], g: FRENOS[3][2] },
         ]}
-        closing={{ t: FRENOS[3][0], d: FRENOS[3][1] }}
+        closing={{ t: FRENOS[4][0], d: FRENOS[4][1] }}
       />
-      <Bloques title="Com optimitzo la teva botiga WooCommerce." intro="El Pack Creixement ecommerce aplicat a Woo aprofita el millor de la plataforma: control total." items={TRABAJO} numbered
+      <Bloques title="Què faig en una botiga WooCommerce." intro="WooCommerce és WordPress: tot és editable, per bé i per mal. Ho aprofito en quatre fronts, sempre amb codi propi i documentat." items={TRABAJO} numbered
         closing={
           <Box>
             <AuditFindings tag="auditoria WooCommerce · exemple" findings={AUDIT_FINDINGS} foot="troballes d'exemple · TTFB il·lustratiu · les teves surten del diagnòstic" />
             <Typography variant="body2" sx={{ color: tokens.muted, mt: 2.5, textAlign: "center" }}>
-              El mapa complet de la teva botiga surt d&apos;una <Box component={Link} href="/servicios/auditoria-seo-geo" sx={{ color: tokens.ink, fontWeight: 600, textDecoration: "underline", textDecorationColor: tokens.line, "&:hover": { textDecorationColor: tokens.petrol } }}>auditoria SEO</Box> i GEO completa.
+              El mapa complet de la teva botiga surt d&apos;una <Box component={Link} href="/servicios/auditoria-seo-geo" sx={linkSx}>auditoria SEO i GEO</Box>.
             </Typography>
           </Box>
         } />
       <Relacionados />
-      <SinMigrar />
+      <CasoMarea />
+      <ComoTrabajo />
       <ParaQuien />
-      <StatementBand title="WooCommerce no és pitjor per al SEO. Dona més control que cap altra plataforma, si s'exerceix amb criteri." photo="/assets/gen/photo-pizarra.png" />
-      <Resultados />
-      <MetodoLink />
+      <StatementBand title="WooCommerce no és pitjor per al SEO. Dona un control enorme, si s'exerceix amb criteri." photo="/assets/gen/photo-pizarra.png" />
       <Faq />
       <DiagnosticoCTA />
       <SiteFooter />

@@ -25,6 +25,10 @@ export const GESTION_PRODUCTOS_FAQS_CA: { q: string; a: string }[] = [
     a: "Cap escriptura sobre el catàleg es fa a cegues. Primer se simula i es genera un llistat del que canviaria, es revisa, es desa una còpia de l'estat anterior per poder desfer i, després d'escriure, es verifica contra la botiga. A marea.es van ser prop de 9.500 escriptures amb zero errors.",
   },
   {
+    q: "En què es diferencia de l'automatització de l'operativa?",
+    a: "Aquest sistema s'ocupa del catàleg: que cada producte arribi complet i correcte del full del proveïdor a la botiga, i que s'hi mantingui. L'automatització de l'operativa cobreix la resta del dia a dia de la botiga, com ara comandes, cistelles abandonades o reporting. Es poden muntar juntes, però són dues feines diferents.",
+  },
+  {
     q: "Qui el manté?",
     a: "Jo, en retainer: vigilo els fluxos, els ajusto quan canvia el proveïdor o el teu catàleg i hi afegeixo circuits nous quan cal. El sistema funciona a n8n amb codi propi, sense quota per execució, i el codi és teu.",
   },

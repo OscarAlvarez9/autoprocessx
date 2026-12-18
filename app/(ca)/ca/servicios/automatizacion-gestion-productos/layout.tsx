@@ -1,14 +1,16 @@
 import type { Metadata } from "next"
 import { SITE_URL, i18nAlternates } from "@/lib/i18n"
 
-const TITLE = "Sistema de gestió de catàleg per a WooCommerce | SEOscar"
+const TITLE = "Automatització i gestió de catàleg WooCommerce | SEOscar"
 const DESCRIPTION =
-  "Gestor de catàleg per xat que llança automatitzacions al teu WooCommerce: altes, fotos, variants i categories. Ja l'utilitza una empresa de 2.300 referències."
+  "Automatització de catàleg a WooCommerce: alta des del full del proveïdor, fotos per EAN, categories, estoc i SEO. El teu equip només revisa i aprova."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
+    "automatització de catàleg",
+    "gestió de catàleg WooCommerce",
     "automatitzar gestió de productes",
     "automatització gestió de productes",
     "automatitzar catàleg ecommerce",

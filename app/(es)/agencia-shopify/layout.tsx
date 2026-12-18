@@ -1,14 +1,17 @@
 import type { Metadata } from "next"
 import { i18nAlternates } from "@/lib/i18n"
 
+const TITLE = "Agencia Shopify en Barcelona: SEO, CRO y catálogo | SEOscar"
+const DESCRIPTION = "Agencia Shopify en Barcelona: SEO técnico, CRO y catálogo automatizado sobre tu tienda, sin migrar. Reuniones en persona y remoto en toda España."
+
 export const metadata: Metadata = {
-  title: { absolute: "Agencia Shopify: SEO, GEO y CRO sin migrar | SEOscar" },
-  description: "Haz que tu Shopify venda más con el tráfico que ya tienes: SEO técnico, visibilidad en ChatGPT y Google, CRO y automatización. Diagnóstico gratis 24-48 h.",
-  keywords: ["agencia Shopify", "SEO Shopify", "CRO Shopify", "optimizar tienda Shopify", "experto Shopify España", "Shopify Plus SEO", "GEO Shopify"],
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  keywords: ["agencia Shopify Barcelona", "agencia Shopify", "agencia ecommerce Shopify", "SEO Shopify", "CRO Shopify", "experto Shopify Barcelona", "Shopify Plus"],
   openGraph: {
-            images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SEOscar, agencia de ecommerce en Barcelona" }],
-    title: "Agencia Shopify: SEO, GEO y CRO sin migrar | SEOscar",
-    description: "Haz que tu Shopify venda más con el tráfico que ya tienes: SEO técnico, visibilidad en ChatGPT y Google, CRO y automatización. Diagnóstico gratis 24-48 h.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SEOscar, agencia Shopify en Barcelona" }],
+    title: TITLE,
+    description: DESCRIPTION,
     type: "website",
     locale: "es_ES",
     url: "https://www.seoscar.com/agencia-shopify",

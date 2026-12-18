@@ -158,10 +158,10 @@ export const casosDeepCa: Record<string, CasoDeep> = {
       ],
     },
     cta: {
-      title: "Això és creixement ecommerce fet per dins.",
-      body: "Catàleg que arriba sol del proveïdor a la botiga, filtres que funcionen i fitxes que Google entén. Sobre la teva plataforma actual, sense migrar res.",
-      label: "Veure el pack Creixement",
-      href: "/servicios/crecimiento-ecommerce",
+      title: "Aquest és el sistema de catàleg, en producció.",
+      body: "Del proveïdor a la fitxa publicada sense carregar productes a mà, amb cada escriptura simulada, amb còpia i verificada. Sobre el teu WooCommerce actual, sense migrar res.",
+      label: "Veure el sistema de catàleg",
+      href: "/servicios/automatizacion-gestion-productos",
     },
     metodo: {
       title: "Com es va treballar",

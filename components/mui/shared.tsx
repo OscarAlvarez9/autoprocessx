@@ -35,7 +35,7 @@ const T = {
     cta: "Reserva tu diagnóstico", services: "Servicios", servicesMobile: "// servicios",
     navAria: "Navegación principal", openMenu: "Abrir menú de navegación", closeMenu: "Cerrar menú de navegación",
     packs: [
-      { label: "Crecimiento ecommerce", href: "/servicios/crecimiento-ecommerce", tag: "el pack que lo une todo" },
+      { label: "Consultoría ecommerce", href: "/servicios/crecimiento-ecommerce", tag: "SEO, CRO y catálogo, mes a mes" },
       { label: "Posicionamiento GEO", href: "/posicionamiento-geo", tag: "que ChatGPT y Google AI te citen" },
       { label: "Agente de ventas IA", href: "/servicios/agente-ventas-ia", tag: "anclado a tu catálogo, también suelto" },
       { label: "Automatización", href: "/servicios/automatizaciones", tag: "n8n y código propio, también suelta" },
@@ -66,7 +66,7 @@ const T = {
     ctaTitle: "Hagamos que tu tienda facture más.",
     ctaBody: "Cuatro respuestas rápidas y te digo dónde se te escapan las ventas, con un plan claro de tráfico, conversión y automatización. Sin rellenar formularios eternos y sin promesas de precio por email.",
     footServices: [
-      ["Crecimiento ecommerce", "/servicios/crecimiento-ecommerce"],
+      ["Consultoría ecommerce", "/servicios/crecimiento-ecommerce"],
       ["Agente de ventas IA", "/servicios/agente-ventas-ia"],
       ["Automatización", "/servicios/automatizaciones"],
       ["Sistema de catálogo e-commerce", "/servicios/automatizacion-gestion-productos"],
@@ -100,7 +100,7 @@ const T = {
     cta: "Reserva el teu diagnòstic", services: "Serveis", servicesMobile: "// serveis",
     navAria: "Navegació principal", openMenu: "Obre el menú de navegació", closeMenu: "Tanca el menú de navegació",
     packs: [
-      { label: "Creixement ecommerce", href: "/servicios/crecimiento-ecommerce", tag: "el pack que ho uneix tot" },
+      { label: "Consultoria ecommerce", href: "/servicios/crecimiento-ecommerce", tag: "SEO, CRO i catàleg, mes a mes" },
       { label: "Posicionament GEO", href: "/posicionamiento-geo", tag: "que ChatGPT i Google AI et citin" },
       { label: "Agent de vendes IA", href: "/servicios/agente-ventas-ia", tag: "ancorat al teu catàleg, també per separat" },
       { label: "Automatització", href: "/servicios/automatizaciones", tag: "n8n i codi propi, també per separat" },
@@ -131,7 +131,7 @@ const T = {
     ctaTitle: "Fem que la teva botiga facturi més.",
     ctaBody: "Quatre respostes ràpides i et dic on se t'escapen les vendes, amb un pla clar de trànsit, conversió i automatització. Sense formularis eterns i sense promeses de preu per correu.",
     footServices: [
-      ["Creixement ecommerce", "/servicios/crecimiento-ecommerce"],
+      ["Consultoria ecommerce", "/servicios/crecimiento-ecommerce"],
       ["Agent de vendes IA", "/servicios/agente-ventas-ia"],
       ["Automatització", "/servicios/automatizaciones"],
       ["Sistema de catàleg e-commerce", "/servicios/automatizacion-gestion-productos"],

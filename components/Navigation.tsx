@@ -13,7 +13,7 @@ const navLinks = [
   {
     label: "Servicios",
     children: [
-      { href: "/servicios/crecimiento-ecommerce", label: "Crecimiento ecommerce", sub: "SEO, AI Search y conversión: más tráfico que compra y más visitas que convierten.", featured: true },
+      { href: "/servicios/crecimiento-ecommerce", label: "Consultoría ecommerce", sub: "SEO, CRO y catálogo, mes a mes, sobre tu Shopify o WooCommerce.", featured: true },
       { href: "/servicios/agente-ventas-ia", label: "↳ Agente de ventas IA", sub: "La palanca de conversión: convierte tu tráfico en pedidos, anclado a tu catálogo." },
       { href: "/servicios/automatizaciones", label: "Automatización", sub: "Menos trabajo manual: pedidos, stock y carritos en automático." },
     ],

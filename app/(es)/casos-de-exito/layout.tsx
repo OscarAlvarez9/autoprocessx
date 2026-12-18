@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import { i18nAlternates } from "@/lib/i18n"
 
-
+const TITLE = "Casos de éxito ecommerce: SEO, CRO y catálogo | SEOscar"
+const DESCRIPTION =
+  "Casos de éxito ecommerce en WooCommerce y Shopify: el problema de partida, lo que hice y el resultado. Además, automatización, IA y SEO local y B2B."
 
 export const metadata: Metadata = {
-  title: { absolute: "Casos de éxito SEO y ecommerce: resultados reales" },
-  description: "Casos reales en Shopify, WooCommerce y web a medida: SEO que trae tráfico que compra, CRO, automatización y chatbot de ventas. El código, del cliente.",
-  keywords: ["casos de éxito ecommerce", "crecimiento tienda online", "agente de ventas IA caso", "SEO ecommerce resultados", "CRO tienda online", "casos IA ecommerce Barcelona"],
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  keywords: ["casos de éxito ecommerce", "casos ecommerce", "casos de éxito WooCommerce", "casos de éxito Shopify", "SEO ecommerce resultados", "automatización de catálogo caso", "CRO tienda online"],
   openGraph: {
-            images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SEOscar, agencia de ecommerce en Barcelona" }],
-    title: "Casos de éxito SEO y ecommerce: resultados reales",
-    description: "Casos reales en Shopify, WooCommerce y web a medida: SEO que trae tráfico que compra, CRO, automatización y chatbot de ventas. El código, del cliente.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SEOscar, agencia de ecommerce en Barcelona" }],
+    title: TITLE,
+    description: DESCRIPTION,
     type: "website",
     locale: "es_ES",
     url: "https://www.seoscar.com/casos-de-exito",

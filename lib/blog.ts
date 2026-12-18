@@ -27,7 +27,7 @@ export interface BlogCategory {
 export const blogCategories: BlogCategory[] = [
     {
         slug: "seo",
-        seoTitle: "SEO para ecommerce: guías y casos reales | Blog SEOscar",
+        seoTitle: "Guías de SEO para tiendas online | Blog SEOscar",
         seoDescription: "Guías de SEO para tiendas online: arquitectura de categorías, fichas de producto que venden, migraciones sin perder tráfico y SEO local, con casos reales.",
         name: "SEO y Ecommerce",
         shortName: "SEO",
@@ -41,7 +41,7 @@ export const blogCategories: BlogCategory[] = [
     },
     {
         slug: "geo",
-        seoTitle: "GEO: cómo aparecer en ChatGPT y Google AI | Blog SEOscar",
+        seoTitle: "Guías de GEO y búsqueda con IA para tiendas | Blog SEOscar",
         seoDescription: "Generative Engine Optimization para tiendas online: qué hacer para que ChatGPT, Perplexity y los AI Overviews de Google citen tu marca y tus productos.",
         name: "GEO",
         shortName: "GEO",
@@ -55,7 +55,7 @@ export const blogCategories: BlogCategory[] = [
     },
     {
         slug: "automatizaciones",
-        seoTitle: "Automatizaciones para ecommerce con n8n | Blog SEOscar",
+        seoTitle: "Guías de automatización con n8n para tiendas | Blog SEOscar",
         seoDescription: "Workflows reales con n8n para tiendas online: pedidos, stock, facturas, carritos abandonados, CRM y reporting: lo que hoy se hace a mano, automatizado.",
         name: "Automatizaciones",
         shortName: "Automation",
@@ -69,7 +69,7 @@ export const blogCategories: BlogCategory[] = [
     },
     {
         slug: "agentes-ia",
-        seoTitle: "Chatbots de ventas para ecommerce y WhatsApp | Blog SEOscar",
+        seoTitle: "Guías de chatbots y agentes IA para tiendas | Blog SEOscar",
         seoDescription: "Chatbots y agentes que atienden, cualifican y venden en tu tienda online y en WhatsApp: cómo funcionan, cuánto cuestan y qué exige el AI Act.",
         name: "Agentes y chatbots IA",
         shortName: "Agentes",
@@ -101,7 +101,7 @@ export const blogCategories: BlogCategory[] = [
 // reorganización del 2026-09-21. Viven en JSON para que next.config.ts genere los 301
 // desde la misma lista; el blog y el sitemap excluyen esos posts aunque la entrada
 // siga publicada en Contentful. Posts: canibalización detectada en GSC (2026-08-25).
-export const retiredPostSlugs: Record<string, string> = retired.posts
+export const retiredPostSlugs: Record<string, string> = { ...retired.posts, ...retired.pages }
 export const retiredCategorySlugs = retired.categories as Record<string, CategorySlug>
 
 export const getCategory = (slug: CategorySlug): BlogCategory | undefined =>

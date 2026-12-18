@@ -7,7 +7,9 @@
 // Los title van sin " | SEOscar": en un artículo la marca resta caracteres a
 // la keyword y no aporta.
 
-export const POST_SEO: Record<string, { title?: string; description?: string }> = {
+// h1 (opcional) sustituye el título visible que viene de Contentful: solo para
+// erratas o para separar la intención de dos artículos que se pisan.
+export const POST_SEO: Record<string, { title?: string; description?: string; h1?: string }> = {
   // Lote de 9 artículos SEO ecommerce (2026-11), servidos desde el repo (lib/localPosts.ts).
   "categorias-ecommerce-seo": { title: "SEO de categorías en ecommerce: cómo optimizarlas bien" },
   "checklist-auditoria-seo-ecommerce": { title: "Cómo hacer una auditoría SEO de tu tienda online: checklist" },
@@ -18,6 +20,18 @@ export const POST_SEO: Record<string, { title?: string; description?: string }> 
   "link-building-ecommerce": { title: "Link building ecommerce: cómo conseguir enlaces de calidad" },
   "paginacion-seo-ecommerce": { title: "Paginación SEO en ecommerce: scroll infinito y cargar más" },
   "productos-agotados-seo": { title: "Productos agotados y SEO: qué hacer con cada ficha y URL" },
+  // n8n: precio y self-hosted atienden búsquedas distintas. El de precio ya no
+  // dice "self-hosted" en el title, y el de self-hosted lleva su keyword.
+  "n8n-precio": { title: "Cuánto cuesta n8n: precios de la nube y coste real" },
+  "n8n-self-hosted-vps": {
+    title: "n8n self-hosted: instálalo en tu servidor con Docker",
+    h1: "n8n self-hosted en tu propio servidor: guía con Docker, backups y seguridad",
+  },
+  "chatbot-whatsapp-gratis": {
+    title: "Chatbot de WhatsApp gratis de Meta: qué hace y qué no",
+    h1: "Chatbot de WhatsApp gratis de Meta: qué hace y dónde te limita",
+  },
+  "chatgpt-shopping-tienda-online": { title: "ChatGPT Shopping: qué cambia para tu tienda online" },
   "seo-ecommerce": { title: "SEO para ecommerce: la guía para tiendas que ya venden" },
   "que-es-geo": {
     title: "Qué es GEO (Generative Engine Optimization) y cómo aplicarlo",

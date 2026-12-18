@@ -5,14 +5,17 @@ import JsonLd from "@/components/JsonLd"
 import { ORG_ID, SITE_URL } from "@/lib/seo"
 import { i18nAlternates } from "@/lib/i18n"
 
+const TITLE = "Agència Shopify a Barcelona: SEO, CRO i catàleg | SEOscar"
+const DESCRIPTION = "Agència Shopify a Barcelona: SEO tècnic, CRO i catàleg automatitzat sobre la teva botiga, sense migrar. Reunions en persona i en remot a tot Espanya."
+
 export const metadata: Metadata = {
-  title: { absolute: "Agència Shopify: SEO, GEO i CRO sense migrar | SEOscar" },
-  description: "Fes que el teu Shopify vengui més amb el trànsit que ja tens: SEO tècnic, visibilitat a ChatGPT i Google, CRO i automatització. Diagnòstic gratuït 24-48 h.",
-  keywords: ["agència Shopify", "SEO Shopify", "CRO Shopify", "optimitzar botiga Shopify", "expert Shopify Espanya", "Shopify Plus SEO", "GEO Shopify"],
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  keywords: ["agència Shopify Barcelona", "agència Shopify", "agència ecommerce Shopify", "SEO Shopify", "CRO Shopify", "expert Shopify Barcelona", "Shopify Plus"],
   openGraph: {
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SEOscar, agència d'ecommerce a Barcelona" }],
-    title: "Agència Shopify: SEO, GEO i CRO sense migrar | SEOscar",
-    description: "Fes que el teu Shopify vengui més amb el trànsit que ja tens: SEO tècnic, visibilitat a ChatGPT i Google, CRO i automatització. Diagnòstic gratuït 24-48 h.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SEOscar, agència Shopify a Barcelona" }],
+    title: TITLE,
+    description: DESCRIPTION,
     type: "website",
     locale: "ca_ES",
     url: `${SITE_URL}/ca/agencia-shopify`,
@@ -24,59 +27,36 @@ const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": `${SITE_URL}/ca/agencia-shopify/#service`,
-  name: "Agència Shopify: SEO, GEO i CRO per a botigues Shopify",
+  name: "Agència Shopify a Barcelona: SEO, CRO i catàleg per a botigues Shopify",
   description:
-    "Optimització de botigues Shopify i Shopify Plus: SEO tècnic sobre el tema, visibilitat en cercadors d'IA (GEO), optimització de conversió i automatització, sobre la plataforma actual i sense migrar.",
+    "SEO tècnic sobre el tema, CRO i automatització del catàleg per a botigues Shopify i Shopify Plus, sobre la botiga actual i sense migrar. Reunions en persona a Barcelona i rodalia i feina en remot per a tot Espanya.",
   serviceType: "Optimització de botigues Shopify",
   provider: { "@id": ORG_ID },
-  areaServed: [{ "@type": "Country", name: "Espanya" }],
+  areaServed: [
+    { "@type": "City", name: "Barcelona" },
+    { "@type": "Country", name: "Espanya" },
+  ],
 }
+
+// Les mateixes preguntes i respostes que es veuen a la pàgina (FAQS de ShopifyCa).
+const FAQS = [
+  { q: "Ets una agència Shopify o treballes sol?", a: "Treballo sol. La pàgina es diu agència Shopify perquè així es busca el servei, però qui analitza la teva botiga, prepara el pla i fa els canvis al tema soc jo, l'Óscar. Parles sempre amb qui fa la feina." },
+  { q: "Ens podem reunir en persona a Barcelona?", a: "Sí. Tinc la base a Premià de Mar i em desplaço a Barcelona i rodalia per a les reunions que s'ho valen: l'arrencada, la revisió del pla o una decisió important. La feina diària és en remot, i amb botigues de la resta d'Espanya tot va per videotrucada." },
+  { q: "He de migrar o canviar de tema?", a: "No. Treballo sobre la teva Shopify i el teu tema actuals. Una migració és cara, arriscada per al SEO i gairebé mai no és el coll d'ampolla; el més habitual és que hi hagi més marge en el que ja tens." },
+  { q: "Què necessites de la meva botiga per començar?", a: "Per al diagnòstic n'hi ha prou amb l'URL de la teva botiga i unes poques preguntes. Si continuem, necessito accés a Search Console i a l'analítica, i un compte propi a la teva Shopify per implementar els canvis." },
+  { q: "Necessito Shopify Plus per millorar la conversió?", a: "Per a la majoria de botigues, no. Plus desbloqueja la personalització del checkout, però gairebé tot el marge de conversió és abans del checkout: fitxa, cistella, confiança i velocitat. Primer s'exprimeix això; Plus es planteja quan els números ho justifiquen." },
+  { q: "Les apps estan frenant la meva botiga?", a: "Probablement alguna sí. Cada app afegeix pes i unes quantes deixen restes quan es desinstal·len. Al diagnòstic mesuro quant pesa cada script i què aporta cada app a la venda. El més habitual és poder eliminar-ne unes quantes sense perdre cap funció." },
+  { q: "Quant costa?", a: "Cada botiga és diferent, així que no hi ha tarifes de catàleg. El preu surt del diagnòstic, amb un pla prioritzat perquè sàpigues què pagues i per què." },
+]
 
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Es pot fer SEO avançat a Shopify o està limitat?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Es pot. Shopify té límits coneguts (estructura d'URL fixa, robots parcialment editable), però el 90% del SEO que mou vendes (enllaçat intern, contingut de col·lecció, schema, velocitat, arquitectura) es treballa perfectament des del tema. La limitació real sol ser el tema, no la plataforma.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Les apps estan frenant la meva botiga?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Probablement alguna sí. Cada app afegeix pes i unes quantes deixen restes quan es desinstal·len. Al diagnòstic mesuro quant pesa cada script i què aporta cada app a la venda. El més habitual és poder eliminar-ne unes quantes sense perdre cap funció.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Necessito Shopify Plus per millorar la conversió?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Per a la majoria de botigues, no. Plus desbloqueja la personalització del checkout, però gairebé tot el marge de conversió és abans del checkout: fitxa, cistella, confiança i velocitat. Primer s'exprimeix això; Plus es planteja quan els números ho justifiquen.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Pot ChatGPT recomanar la meva botiga Shopify?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Sí, si la pot llegir i entendre. Shopify serveix HTML renderitzat, així que la base és bona. Falta garantir que cap firewall no bloquegi els bots d'IA, que les teves fitxes responguin preguntes reals i que la informació de la teva marca sigui consistent. Això és el que treballo a la part de GEO.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "He de migrar de plataforma per créixer?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "No. Una migració és cara, arriscada per al SEO i gairebé mai és el coll d'ampolla. La meva feina és exactament la contrària: treure més vendes de la plataforma i el trànsit que ja tens.",
-      },
-    },
-  ],
+  mainEntity: FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
 }
 
 export default function AgenciaShopifyPageCa() {

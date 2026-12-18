@@ -287,7 +287,7 @@ export const CASE_TITLES_CA: Record<string, string> = {
   "dimonte-homelift": "Cas Dimonte Homelift: SEO per a ascensors | SEOscar",
   "growmybiss": "Cas GrowMyBiss: web i SEO per a termes d'IA | SEOscar",
   "opoai-plataforma-estudio-oposiciones": "Cas OpoAI: SaaS d'oposicions amb IA i GEO | SEOscar",
-  "marea-es": "Cas marea.es: Pack Creixement ecommerce | SEOscar",
+  "marea-es": "Cas marea.es: catàleg de 2.293 referències automatitzat",
   "salvador-mendoza": "Cas Salvador Mendoza: SEO de marca personal | SEOscar",
   "regalalo-io": "Cas Regalalo.io: recomanador de regals amb IA | SEOscar",
   "seoscar-os-plataforma-propia": "Cas SEOscar OS: 8 eines SEO en una plataforma",
@@ -302,7 +302,7 @@ export const CASE_TITLES_CA: Record<string, string> = {
 /** Meta description de cada ficha en catalán (≤ 155 caracteres). */
 export const CASE_DESCRIPTIONS_CA: Record<string, string> = {
   "farmacia-garcia-del-cerro": "Botiga Shopify feta des de zero que avui ven de manera independent gràcies a l'estratègia SEO, el calendari editorial i el seguiment a Search Console.",
-  "marea-es": "Pack Creixement ecommerce sobre WooCommerce: estratègia SEO de venda i catàleg de 2.293 referències que arriben soles del proveïdor a la botiga.",
+  "marea-es": "WooCommerce de rellotges i joieria: estratègia SEO de venda i un catàleg de 2.293 referències que arriba sol del proveïdor a la botiga amb n8n.",
   "opoai-plataforma-estudio-oposiciones": "SaaS d'oposicions de Justícia amb tutor jurídic que cita el BOE, i l'estratègia de contingut i GEO perquè deixi de dependre de la seva marca.",
   "quad-studios": "SEO local per a Quad Studios: creació i optimització avançada de la fitxa de Google Business Profile per captar clients de la seva zona.",
   "growmybiss": "Web completa, arquitectura i estratègia SEO per posicionar GrowMyBiss en cerques d'IA i Growth Marketing.",

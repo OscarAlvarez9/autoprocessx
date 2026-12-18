@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { SITE_URL, i18nAlternates } from "@/lib/i18n"
 
-const TITLE = "Posicionament GEO: apareix a ChatGPT i Google AI"
+const TITLE = "Posicionament GEO per a ecommerce: que la IA et citi"
 const DESCRIPTION =
   "Que ChatGPT, Perplexity i els AI Overviews de Google citin la teva marca: accés de bots, schema, llms.txt i contingut citable. Diagnòstic gratuït, 24-48 h."
 

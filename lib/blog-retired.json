@@ -1,7 +1,8 @@
 {
-  "_comment": "Slugs retirados del blog. next.config.ts genera los 301 desde aquí y el blog/sitemap excluyen los posts aunque sigan publicados en Contentful. Es JSON (no TS) porque next.config.ts no puede importar módulos .ts.",
+  "_comment": "Slugs retirados del blog. next.config.ts genera los 301 desde aquí y el blog/sitemap excluyen los posts aunque sigan publicados en Contentful. Es JSON (no TS) porque next.config.ts no puede importar módulos .ts. 'pages': posts retirados cuyo destino es una página que no es del blog (ruta completa).",
   "posts": {
-    "automatizaciones-ia-empresas-automatizacion": "automatizaciones-ia-empresas"
+    "automatizaciones-ia-empresas-automatizacion": "automatizaciones-ia-empresas",
+    "slug-segun-noticia": "chatgpt-shopping-tienda-online"
   },
   "categories": {
     "ia-news": "ia-empresas",
@@ -17,5 +18,8 @@
     "ecommerce": "seo",
     "automatizacion": "automatizaciones",
     "automation": "automatizaciones"
+  },
+  "pages": {
+    "consultor-seo-ecommerce": "/"
   }
 }

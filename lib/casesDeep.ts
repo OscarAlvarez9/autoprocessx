@@ -259,10 +259,10 @@ export const casosDeep: Record<string, CasoDeep> = {
       ],
     },
     cta: {
-      title: "Esto es crecimiento ecommerce hecho por dentro.",
-      body: "Catálogo que llega solo del proveedor a la tienda, filtros que funcionan y fichas que Google entiende. Sobre tu plataforma actual, sin migrar nada.",
-      label: "Ver el pack Crecimiento",
-      href: "/servicios/crecimiento-ecommerce",
+      title: "Este es el sistema de catálogo, en producción.",
+      body: "Del proveedor a la ficha publicada sin cargar productos a mano, con cada escritura simulada, respaldada y verificada. Sobre tu WooCommerce actual, sin migrar nada.",
+      label: "Ver el sistema de catálogo",
+      href: "/servicios/automatizacion-gestion-productos",
     },
     metodo: {
       title: "Cómo se trabajó",
