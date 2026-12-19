@@ -172,7 +172,7 @@ const AREA: [string, string][] = [
 const PASOS: [string, string][] = [
   ["Analizar con tus datos", "Search Console, analítica, los informes de Shopify y el propio tema. Busco dónde se pierden visitas, ventas y horas de trabajo."],
   ["Priorizar por impacto", "Ordeno lo que encuentro por impacto y esfuerzo. Te quedas con un plan claro de qué hacer primero, sigamos trabajando juntos o no."],
-  ["Implementar en una copia del tema", "Hago yo los cambios en un tema duplicado sin publicar, los reviso en vista previa y se publican cuando están validados. Lo que ya vende no se toca a ciegas."],
+  ["Implementar en una copia del tema", "Hago yo los cambios en un tema duplicado sin publicar, los reviso en vista previa y, cuando está todo remodelado y lo has confirmado, lo publicamos. Lo que ya vende no se toca a ciegas."],
   ["Medir antes y después", "Compruebo con datos si cada cambio ha funcionado y ajusto lo que no. Te digo qué está medido y qué sigue siendo un objetivo."],
 ]
 

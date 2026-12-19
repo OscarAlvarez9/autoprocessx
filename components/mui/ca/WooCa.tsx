@@ -186,14 +186,14 @@ const MAREA_CIFRAS: [string, string, string][] = [
 const PASOS: [string, string][] = [
   ["Analitzar cada capa", "Search Console, analítica, servidor, plugins i base de dades. A WooCommerce el problema pot ser a qualsevol capa, així que mesuro cadascuna per separat."],
   ["Prioritzar per impacte", "Un pla ordenat per impacte i esforç: què toca primer en SEO, rendiment, conversió o catàleg. Te'l quedes, tant si continuem treballant junts com si no."],
-  ["Implementar en staging", "Còpia de seguretat, canvis en un entorn de proves i codi al child theme o en plugins propis, versionat. A producció només hi passa el que està validat."],
+  ["Implementar en una còpia", "Còpia de seguretat i canvis en una còpia de la botiga (staging), sense tocar la que ven. Quan tot està revisat i ho has confirmat, ho pugem a la botiga real."],
   ["Mesurar abans i després", "Amb les mateixes dades abans i després de cada canvi. Et dic què està mesurat i què continua sent un objectiu."],
 ]
 
 const FAQS = [
   { q: "Agència WooCommerce o consultor?", a: "Consultor: treballo sol. Analitzo la teva botiga, preparo el pla i implemento jo els canvis al teu WordPress, així que parles sempre amb qui toca el codi. Si tens un desenvolupador de confiança, treballo amb ell i li deixo cada canvi documentat." },
   { q: "Pots integrar WooCommerce amb el meu ERP o amb el meu proveïdor?", a: "Sí, sempre que l'ERP o el proveïdor donin les dades per API, per exportació programada o en un full de càlcul. Els fluxos llegeixen aquesta font i escriuen a WooCommerce per la seva API, amb simulació prèvia i còpia de l'estat anterior. A marea.es la font eren els fulls del proveïdor: 2.293 referències que ara arriben soles a la botiga." },
-  { q: "Implementes tu o només dones recomanacions?", a: "Implemento. Els canvis es fan primer en staging, el codi va al child theme o a plugins propis i queda versionat i documentat. Les recomanacions sense executar es queden en un PDF; el que ven és el que arriba a producció." },
+  { q: "Implementes tu o només dones recomanacions?", a: "Implemento. Treballo sobre una còpia de la botiga (staging) i, quan tot està revisat i ho has confirmat, ho pugem a la botiga real. Les recomanacions sense executar es queden en un PDF; el que ven és el que arriba a producció." },
   { q: "Per què la meva botiga WooCommerce va lenta?", a: "Gairebé sempre per una combinació de hosting just, plugins acumulats, un tema o maquetador pesat i una base de dades sense manteniment. Al diagnòstic mesuro cada capa per separat i et dic quina pesa més en el teu cas concret, amb números." },
   { q: "Faig servir Cloudflare. Pot estar bloquejant ChatGPT?", a: "Pot ser, i passa sovint: les proteccions anti-bot bloquegen per defecte els rastrejadors d'IA. Ho verifico contra el teu domini real i, si estan bloquejats, es deixa passar els bots legítims d'IA sense abaixar la guàrdia davant l'scraping maliciós." },
   { q: "Treballes amb botigues WooCommerce de Barcelona?", a: "Sí. Visc a Premià de Mar, al Maresme, així que amb botigues de Barcelona i rodalia les reunions clau poden ser en persona. La part tècnica és en remot, i per a la resta d'Espanya funciona igual per videotrucada." },

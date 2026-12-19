@@ -34,7 +34,7 @@ const FAQS: CrecimientoFaqCa[] = [
   },
   {
     q: "Hi ha permanència?",
-    a: "No. És un servei mes a mes i el pots deixar quan vulguis. El que s'ha implementat es queda a la teva botiga i és teu.",
+    a: "No. És un servei mes a mes i el pots deixar quan vulguis. El que s'ha implementat es queda a la teva botiga i és teu. Quan acabem, si vols, hi ha un manteniment opcional a part; no és obligatori.",
   },
   {
     q: "Quant triga a notar-se?",
@@ -47,6 +47,10 @@ const FAQS: CrecimientoFaqCa[] = [
   {
     q: "En quines plataformes treballes?",
     a: "Shopify i WooCommerce, sobre la botiga que ja tens i sense migrar. Si la teva botiga és en una altra plataforma, ho mirem al diagnòstic i et dic amb sinceritat si encaixa.",
+  },
+  {
+    q: "Gestiones també campanyes de pagament?",
+    a: "Sí, també porto campanyes de Google Ads i Meta Ads. Si en el teu cas té sentit, ho mirem al diagnòstic: primer m'asseguro que la mesura i els píxels siguin fiables i que la botiga converteixi aquest trànsit, i després treballo les campanyes.",
   },
   {
     q: "En què es diferencia de l'auditoria?",

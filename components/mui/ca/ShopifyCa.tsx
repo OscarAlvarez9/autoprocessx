@@ -172,7 +172,7 @@ const AREA: [string, string][] = [
 const PASOS: [string, string][] = [
   ["Analitzar amb les teves dades", "Search Console, analítica, els informes de Shopify i el mateix tema. Busco on es perden visites, vendes i hores de feina."],
   ["Prioritzar per impacte", "Ordeno el que trobo per impacte i esforç. Et quedes amb un pla clar del que cal fer primer, tant si continuem treballant junts com si no."],
-  ["Implementar en una còpia del tema", "Faig jo els canvis en un tema duplicat sense publicar, els reviso en previsualització i es publiquen quan estan validats. El que ja ven no es toca a cegues."],
+  ["Implementar en una còpia del tema", "Faig jo els canvis en un tema duplicat sense publicar, els reviso en previsualització i, quan tot està remodelat i ho has confirmat, ho publiquem. El que ja ven no es toca a cegues."],
   ["Mesurar abans i després", "Comprovo amb dades si cada canvi ha funcionat i ajusto el que no. Et dic què està mesurat i què continua sent un objectiu."],
 ]
 

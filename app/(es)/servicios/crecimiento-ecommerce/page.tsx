@@ -12,7 +12,7 @@ const FAQS: CrecimientoFaq[] = [
   },
   {
     q: "¿Hay permanencia?",
-    a: "No. Es un servicio mes a mes y puedes dejarlo cuando quieras. Lo que se ha implementado se queda en tu tienda y es tuyo.",
+    a: "No. Es un servicio mes a mes y puedes dejarlo cuando quieras. Lo que se ha implementado se queda en tu tienda y es tuyo. Cuando acabamos, si quieres, hay un mantenimiento opcional aparte; no es obligatorio.",
   },
   {
     q: "¿Cuánto tarda en notarse?",
@@ -25,6 +25,10 @@ const FAQS: CrecimientoFaq[] = [
   {
     q: "¿En qué plataformas trabajas?",
     a: "Shopify y WooCommerce, sobre la tienda que ya tienes y sin migrar. Si tu tienda está en otra plataforma, lo vemos en el diagnóstico y te digo con sinceridad si encaja.",
+  },
+  {
+    q: "¿Gestionas también campañas de pago?",
+    a: "Sí, también llevo campañas de Google Ads y Meta Ads. Si en tu caso tiene sentido, lo vemos en el diagnóstico: primero me aseguro de que la medición y los píxeles sean fiables y de que la tienda convierta ese tráfico, y luego trabajo las campañas.",
   },
   {
     q: "¿En qué se diferencia de la auditoría?",

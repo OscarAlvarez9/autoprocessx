@@ -87,7 +87,6 @@ const ENTREGABLES = [
 
 const NO_INCLUYE: [string, string][] = [
   ["Montar la tienda desde cero o migrarla de plataforma.", "Este servicio trabaja sobre la tienda que ya tienes, en Shopify o en WooCommerce."],
-  ["Gestionar campañas de pago.", "Si inviertes en Google Ads o Meta, me ocupo de que la medición y los píxeles sean fiables y de que la tienda convierta ese tráfico, pero no llevo las campañas."],
   ["El día a día de la tienda.", "Pedidos, atención al cliente, fotografía de producto y redes sociales siguen siendo cosa tuya o de tu equipo."],
   ["Resultados garantizados en una fecha.", "Te enseño cada mes qué he cambiado y qué ha pasado en tus datos. No prometo posiciones, tráfico ni facturación."],
 ]

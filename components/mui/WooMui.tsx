@@ -186,14 +186,14 @@ const MAREA_CIFRAS: [string, string, string][] = [
 const PASOS: [string, string][] = [
   ["Analizar cada capa", "Search Console, analítica, servidor, plugins y base de datos. En WooCommerce el problema puede estar en cualquier capa, así que mido cada una por separado."],
   ["Priorizar por impacto", "Un plan ordenado por impacto y esfuerzo: qué toca primero en SEO, rendimiento, conversión o catálogo. Te lo quedas, sigamos trabajando juntos o no."],
-  ["Implementar en staging", "Copia de seguridad, cambios en un entorno de pruebas y código en el child theme o en plugins propios, versionado. A producción solo pasa lo validado."],
+  ["Implementar en una copia", "Copia de seguridad y cambios en una copia de la tienda (staging), sin tocar la que vende. Cuando está todo revisado y lo has confirmado, lo subimos a la tienda real."],
   ["Medir antes y después", "Con los mismos datos antes y después de cada cambio. Te digo qué está medido y qué sigue siendo un objetivo."],
 ]
 
 const FAQS = [
   { q: "¿Agencia WooCommerce o consultor?", a: "Consultor: trabajo solo. Analizo tu tienda, preparo el plan e implemento yo los cambios en tu WordPress, así que hablas siempre con quien toca el código. Si tienes un desarrollador de confianza, trabajo con él y le dejo cada cambio documentado." },
   { q: "¿Puedes integrar WooCommerce con mi ERP o con mi proveedor?", a: "Sí, siempre que el ERP o el proveedor den los datos por API, por exportación programada o en una hoja de cálculo. Los flujos leen esa fuente y escriben en WooCommerce por su API, con simulación previa y copia del estado anterior. En marea.es la fuente eran las hojas del proveedor: 2.293 referencias que ahora llegan solas a la tienda." },
-  { q: "¿Implementas tú o solo das recomendaciones?", a: "Implemento. Los cambios se hacen primero en staging, el código va al child theme o a plugins propios y queda versionado y documentado. Las recomendaciones sin ejecutar se quedan en un PDF; lo que vende es lo que llega a producción." },
+  { q: "¿Implementas tú o solo das recomendaciones?", a: "Implemento. Trabajo sobre una copia de la tienda (staging) y, cuando está todo revisado y lo has confirmado, lo subimos a la tienda real. Las recomendaciones sin ejecutar se quedan en un PDF; lo que vende es lo que llega a producción." },
   { q: "¿Por qué mi tienda WooCommerce va lenta?", a: "Casi siempre por una combinación de hosting justo, plugins acumulados, un tema o maquetador pesado y una base de datos sin mantenimiento. En el diagnóstico mido cada capa por separado y te digo cuál pesa más en tu caso concreto, con números." },
   { q: "Uso Cloudflare. ¿Puede estar bloqueando a ChatGPT?", a: "Puede, y pasa a menudo: las protecciones anti-bot bloquean por defecto a los rastreadores de IA. Lo verifico contra tu dominio real y, si están bloqueados, se permite el paso a los bots legítimos de IA sin bajar la guardia frente al scraping malicioso." },
   { q: "¿Trabajas con tiendas WooCommerce de Barcelona?", a: "Sí. Vivo en Premià de Mar, en el Maresme, así que con tiendas de Barcelona y alrededores las reuniones clave pueden ser en persona. La parte técnica es remota, y para el resto de España funciona igual por videollamada." },

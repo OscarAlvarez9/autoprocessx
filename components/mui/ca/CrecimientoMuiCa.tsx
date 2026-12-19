@@ -85,7 +85,6 @@ const ENTREGABLES = [
 
 const NO_INCLUYE: [string, string][] = [
   ["Muntar la botiga des de zero o migrar-la de plataforma.", "Aquest servei treballa sobre la botiga que ja tens, a Shopify o a WooCommerce."],
-  ["Gestionar campanyes de pagament.", "Si inverteixes en Google Ads o Meta, m'ocupo que la mesura i els píxels siguin fiables i que la botiga converteixi aquest trànsit, però no porto les campanyes."],
   ["El dia a dia de la botiga.", "Comandes, atenció al client, fotografia de producte i xarxes socials continuen sent cosa teva o del teu equip."],
   ["Resultats garantits en una data.", "Cada mes t'ensenyo què he canviat i què ha passat a les teves dades. No prometo posicions, trànsit ni facturació."],
 ]
