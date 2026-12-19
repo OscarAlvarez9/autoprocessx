@@ -5,17 +5,17 @@ import JsonLd from "@/components/JsonLd"
 import { ORG_ID, SITE_URL } from "@/lib/seo"
 import { i18nAlternates } from "@/lib/i18n"
 
-// Paraula clau principal: "consultoria ecommerce" (servei continu).
-const TITLE = "Consultoria ecommerce mes a mes: SEO i CRO | SEOscar"
+// Servei continu de creixement ecommerce, tot aplicat per SEOscar.
+const TITLE = "Creixement ecommerce: SEO i CRO aplicats a la teva botiga | SEOscar"
 const DESCRIPTION =
-  "Consultoria ecommerce per a botigues Shopify i WooCommerce que ja venen: SEO, CRO i automatització cada mes. Ho implemento i ho mesuro. Diagnòstic gratuït."
+  "Servei mensual per a botigues Shopify i WooCommerce que ja venen: analitzo les teves dades, aplico jo els canvis de SEO, CRO i catàleg a la botiga i mesuro el resultat. Diagnòstic gratuït."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  keywords: ["consultoria ecommerce", "consultoria ecommerce mensual", "CRO ecommerce", "optimització de vendes ecommerce", "SEO ecommerce", "consultoria Shopify", "consultoria WooCommerce", "automatització de catàleg"],
+  keywords: ["creixement ecommerce", "SEO ecommerce", "CRO ecommerce", "optimització de vendes ecommerce", "SEO Shopify", "SEO WooCommerce", "automatització de catàleg"],
   openGraph: {
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SEOscar, consultoria ecommerce per a Shopify i WooCommerce" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SEOscar, creixement ecommerce per a Shopify i WooCommerce" }],
     title: TITLE,
     description: DESCRIPTION,
     type: "website",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 // el mateix text. Sense preus ni terminis garantits.
 const FAQS: CrecimientoFaqCa[] = [
   {
-    q: "Quant costa la consultoria ecommerce?",
+    q: "Quant costa el servei de creixement ecommerce?",
     a: "No publico preu perquè depèn de tres coses: la mida del catàleg, quines palanques cal treballar (SEO, conversió, automatització) i quanta implementació cal cada mes. Després del diagnòstic gratuït et dono la xifra per escrit, abans que decideixis res.",
   },
   {
@@ -54,11 +54,11 @@ const FAQS: CrecimientoFaqCa[] = [
   },
   {
     q: "En què es diferencia de l'auditoria?",
-    a: "L'auditoria és un producte tancat: un document amb tot el que cal aplicar a la teva botiga i en quin ordre, que pots executar amb qui vulguis. La consultoria és contínua i inclou la implementació: cada mes decideixo què toca, ho faig jo i mesuro el resultat. Pots començar per l'auditoria o anar directament al pack.",
+    a: "L'auditoria és un producte tancat: un document amb tot el que cal aplicar a la teva botiga i en quin ordre, que pots executar amb qui vulguis. El creixement ecommerce és continu i ho aplico tot jo: cada mes decideixo què toca, ho faig a la teva botiga i mesuro el resultat. Pots començar per l'auditoria o anar directament al pack.",
   },
   {
     q: "Ho implementes tu o només recomanes?",
-    a: "Ho implemento jo, sobre la teva botiga: fitxes, categories, tema, configuració, mesura i automatitzacions. Tu aproves els canvis i cada mes reps l'informe amb el que s'ha fet i el que s'ha mesurat.",
+    a: "Ho aplico tot jo, sobre la teva botiga: fitxes, categories, tema, configuració, mesura i automatitzacions. Tu només confirmes els canvis abans de publicar-los i cada mes reps l'informe amb el que s'ha fet i el que s'ha mesurat.",
   },
 ]
 
@@ -66,10 +66,10 @@ const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": `${SITE_URL}/ca/servicios/crecimiento-ecommerce/#service`,
-  name: "Consultoria ecommerce mes a mes (pack Creixement ecommerce)",
+  name: "Creixement ecommerce mes a mes",
   description:
     "Servei continu per a botigues en línia que ja facturen a Shopify o WooCommerce: cada mes, anàlisi de dades, pla prioritzat per impacte en vendes, implementació a la botiga de SEO ecommerce, CRO i automatització de catàleg quan cal, mesura abans i després i informe mensual. Sobre la plataforma actual, sense migrar i sense permanència.",
-  serviceType: "Consultoria ecommerce",
+  serviceType: "SEO i CRO ecommerce aplicats a la botiga",
   url: `${SITE_URL}/ca/servicios/crecimiento-ecommerce`,
   provider: { "@id": ORG_ID },
   areaServed: [{ "@type": "Country", name: "Espanya" }],

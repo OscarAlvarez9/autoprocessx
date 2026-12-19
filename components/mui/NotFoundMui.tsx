@@ -12,7 +12,7 @@ import { useLocale } from "@/components/LocaleProvider"
 import { usePathname } from "next/navigation"
 
 const RUTAS_ES = [
-  { label: "Consultoría ecommerce", tag: "SEO, CRO y catálogo, mes a mes", href: "/servicios/crecimiento-ecommerce" },
+  { label: "Crecimiento ecommerce", tag: "SEO, CRO y catálogo aplicados mes a mes", href: "/servicios/crecimiento-ecommerce" },
   { label: "Agente de ventas IA", tag: "anclado a tu catálogo", href: "/servicios/agente-ventas-ia" },
   { label: "Automatización", tag: "n8n y código propio", href: "/servicios/automatizaciones" },
   { label: "Auditoría SEO/GEO", tag: "con fugas de conversión", href: "/servicios/auditoria-seo-geo" },
@@ -21,7 +21,7 @@ const RUTAS_ES = [
 ]
 
 const RUTAS_CA = [
-  { label: "Consultoria ecommerce", tag: "SEO, CRO i catàleg, mes a mes", href: "/servicios/crecimiento-ecommerce" },
+  { label: "Creixement ecommerce", tag: "SEO, CRO i catàleg aplicats mes a mes", href: "/servicios/crecimiento-ecommerce" },
   { label: "Agent de vendes IA", tag: "ancorat al teu catàleg", href: "/servicios/agente-ventas-ia" },
   { label: "Automatització", tag: "n8n i codi propi", href: "/servicios/automatizaciones" },
   { label: "Auditoria SEO/GEO", tag: "amb fugues de conversió", href: "/servicios/auditoria-seo-geo" },

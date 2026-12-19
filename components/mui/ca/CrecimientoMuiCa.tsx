@@ -17,8 +17,8 @@ import { N8nFlow } from "@/components/mui/artifacts"
 import { RankClimb, FunnelLeakFix } from "@/components/mui/growthArtifacts"
 import { getCase, casePhoto, caseVertical } from "@/lib/casesEcom"
 
-// Mirall en català de CrecimientoMui. Paraula clau principal: "consultoria
-// ecommerce" (servei continu). Les FAQs arriben per props des de page.tsx,
+// Mirall en català de CrecimientoMui. Servei continu de creixement
+// ecommerce, tot aplicat per SEOscar. Les FAQs arriben per props des de page.tsx,
 // que també pinta el FAQPage amb el mateix text.
 
 export type CrecimientoFaqCa = { q: string; a: string }
@@ -39,34 +39,34 @@ const PALANCAS: { n: string; t: string; intro: string; items: string[]; art: Rea
     t: "SEO ecommerce",
     intro: "Que les cerques amb intenció de compra arribin a les teves categories i fitxes, no a les de la competència.",
     items: [
-      "Arquitectura de categories i filtres: què s'indexa, què no i per què.",
-      "Fitxes de producte: títols, textos, dades estructurades de producte i enllaçat intern.",
-      "SEO tècnic de la botiga: indexació, duplicats, canonicals i velocitat.",
-      "Visibilitat als cercadors d'IA (ChatGPT, Perplexity, AI Overviews) sobre la mateixa base.",
+      "Ordeno l'arquitectura de categories i filtres: decideixo què s'indexa i què no, i ho deixo configurat.",
+      "Reescric títols i textos de les fitxes i afegeixo dades estructurades de producte i enllaçat intern.",
+      "Corregeixo el SEO tècnic de la botiga: indexació, duplicats, canonicals i velocitat.",
+      "Preparo la botiga per als cercadors d'IA (ChatGPT, Perplexity, AI Overviews) sobre la mateixa base.",
     ],
     art: <RankClimb />,
   },
   {
     n: "02",
     t: "CRO i optimització de vendes",
-    intro: "Que més visites acabin la compra. Primer es mesura bé, després es corregeix on es perd la venda.",
+    intro: "Que més visites acabin la compra. Primer deixo bé la mesura i després corregeixo on es perd la venda.",
     items: [
-      "Mesura fiable: GA4, esdeveniments de compra i embut que quadra amb les comandes reals.",
-      "Friccions a la fitxa, la cistella i el checkout, localitzades amb dades i gravacions de sessió.",
-      "Canvis a la botiga per treure aquestes friccions, implementats i mesurats.",
-      "Tests A/B quan el trànsit permet mesurar amb rigor; si no, canvis amb lectura abans i després.",
+      "Munto una mesura fiable: GA4, esdeveniments de compra i un embut que quadra amb les comandes reals.",
+      "Localitzo les friccions de la fitxa, la cistella i el checkout amb dades i gravacions de sessió.",
+      "Canvio la botiga per treure aquestes friccions i en mesuro l'efecte.",
+      "Llanço tests A/B quan el trànsit permet mesurar amb rigor; si no, aplico el canvi i comparo abans i després.",
     ],
     art: <FunnelLeakFix />,
   },
   {
     n: "03",
     t: "Automatització de catàleg i processos",
-    intro: "Només quan cal: si el coll d'ampolla és operatiu, el que frena les vendes és la feina manual.",
+    intro: "Només quan cal: si el que frena les vendes és la feina manual, l'automatitzo jo.",
     items: [
-      "Alta i actualització de productes des del full del proveïdor.",
-      "Fotos, estoc, atributs i filtres sincronitzats sense copiar i enganxar.",
-      "Fluxos a n8n amb simulació prèvia i còpia de l'estat anterior abans d'escriure.",
-      "Informes i avisos que arriben sols en lloc de muntar-se a mà.",
+      "Munto l'alta i l'actualització de productes des del full del proveïdor.",
+      "Sincronitzo fotos, estoc, atributs i filtres sense copiar i enganxar.",
+      "Construeixo els fluxos a n8n amb simulació prèvia i còpia de l'estat anterior abans d'escriure.",
+      "Deixo informes i avisos que arriben sols en lloc de muntar-se a mà.",
     ],
     art: (
       <ArtifactWindow tag="n8n · catàleg i processos" ratio="16 / 10">
@@ -77,8 +77,8 @@ const PALANCAS: { n: string; t: string; intro: string; items: string[]; art: Rea
 ]
 
 const ENTREGABLES = [
-  { n: "01", t: "Pla prioritzat", d: "Una llista curta d'accions ordenada per impacte en vendes i esforç. Saps què tocaré aquest mes i per què va abans que la resta." },
-  { n: "02", t: "Implementació", d: "Ho faig jo a la teva botiga: tema, fitxes, categories, configuració i automatitzacions. No et deixo un document perquè l'executi un altre." },
+  { n: "01", t: "Pla prioritzat", d: "Una llista curta d'accions ordenada per impacte en vendes i esforç. Saps què aplicaré aquest mes i per què va abans que la resta." },
+  { n: "02", t: "Ho aplico jo", d: "Faig jo tots els canvis a la teva botiga: tema, fitxes, categories, configuració, mesura i automatitzacions. Tu només els confirmes abans de publicar. No et deixo un document perquè l'executi un altre." },
   { n: "03", t: "Mesura abans i després", d: "Cada canvi surt amb el punt de partida anotat i es llegeix després a GA4, Search Console i les comandes. El que no millora es revisa o es treu." },
   { n: "04", t: "Informe mensual", d: "Què he fet, què ha passat amb les dades i què toca el mes següent. En llenguatge de negoci, sense captures d'eines per omplir pàgines." },
 ]
@@ -127,12 +127,12 @@ function CicloMes() {
 function Hero() {
   return (
     <ServiceHero
-      title="Consultoria ecommerce mes a mes per a botigues que ja venen"
-      sub="És el pack Creixement ecommerce: cada mes analitzo les dades de la teva botiga a Shopify o WooCommerce, decideixo què moure primer en SEO, conversió i catàleg, ho implemento jo i mesuro l'abans i el després. Sobre la teva plataforma actual, sense migrar."
+      title="Creixement ecommerce: cada mes ho analitzo, ho aplico a la teva botiga i ho mesuro"
+      sub="No és una consultoria que et deixa recomanacions. Cada mes analitzo les dades de la teva botiga a Shopify o WooCommerce, decideixo què moure primer en SEO, conversió i catàleg, ho aplico jo a la botiga i mesuro l'abans i el després. Sobre la teva plataforma actual, sense migrar."
       specs={[
         ["per a", "botigues que ja facturen a Shopify o WooCommerce"],
         ["cada mes", "SEO ecommerce · CRO · automatització si cal"],
-        ["lliuro", "pla, implementació, mesura i informe"],
+        ["lliuro", "pla, canvis aplicats a la teva botiga, mesura i informe"],
         ["format", "servei continu, sense permanència"],
       ]}
       note="exemple il·lustratiu d'un mes, sense dades de client"
@@ -154,7 +154,7 @@ function ParaQuien() {
             Per a qui és, i quan no encaixa.
           </Typography>
           <Typography variant="body1" sx={{ color: tokens.body, maxWidth: 620, mb: { xs: 5, md: 7 } }}>
-            Aquesta consultoria és un servei continu. Si el que busques és una revisió puntual amb un pla complet, el que necessites és l&apos;<Box component={Link} href="/servicios/auditoria-seo-geo" sx={linkSx}>auditoria SEO i GEO d&apos;ecommerce</Box>.
+            És un servei continu i tot ho aplico jo. Si el que busques és una revisió puntual amb un pla complet, el que necessites és l&apos;<Box component={Link} href="/servicios/auditoria-seo-geo" sx={linkSx}>auditoria SEO i GEO d&apos;ecommerce</Box>.
           </Typography>
         </Reveal>
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: { xs: 3, md: 4 } }}>
@@ -192,7 +192,7 @@ function Incluye() {
       <Container>
         <Reveal>
           <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, mb: 2, maxWidth: 640 }}>
-            Què inclou cada mes: tres palanques.
+            Què aplico a la teva botiga cada mes: tres palanques.
           </Typography>
           <Typography variant="body1" sx={{ color: tokens.body, maxWidth: 620, mb: { xs: 6, md: 9 } }}>
             No s&apos;activen les tres alhora per norma. Cada mes treballo la que més vendes està frenant segons les teves dades, i el pla diu quina és i per què.
@@ -469,7 +469,7 @@ export default function CrecimientoMuiCa({ faqs }: { faqs: CrecimientoFaqCa[] })
   return (
     <Box sx={{ bgcolor: tokens.paper, color: tokens.body, fontFamily: fonts.sans }}>
       <SiteHeader />
-      <Crumbs items={[{ label: "Serveis" }, { label: "Consultoria ecommerce" }]} />
+      <Crumbs items={[{ label: "Serveis" }, { label: "Creixement ecommerce" }]} />
       <Hero />
       <ParaQuien />
       <Incluye />

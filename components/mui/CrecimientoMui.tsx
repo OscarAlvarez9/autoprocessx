@@ -18,9 +18,9 @@ import { RankClimb, FunnelLeakFix } from "@/components/mui/growthArtifacts"
 import { getCase, casePhoto, caseVertical } from "@/lib/casesEcom"
 
 // Página comercial del servicio continuo (pack Crecimiento ecommerce).
-// Keyword principal: "consultoría ecommerce". La home se queda "consultor SEO
-// ecommerce" y la auditoría es el producto puntual de entrada: aquí se vende
-// el trabajo mes a mes, con implementación incluida. Las FAQs llegan por props
+// Servicio de crecimiento ecommerce: no es consultoría de recomendaciones,
+// todo lo aplica SEOscar en la tienda. La auditoría es el producto puntual de
+// entrada: aquí se vende el trabajo mes a mes, aplicado y medido. Las FAQs llegan por props
 // desde page.tsx, que es quien pinta el FAQPage con el mismo texto.
 
 export type CrecimientoFaq = { q: string; a: string }
@@ -41,34 +41,34 @@ const PALANCAS: { n: string; t: string; intro: string; items: string[]; art: Rea
     t: "SEO ecommerce",
     intro: "Que las búsquedas con intención de compra lleguen a tus categorías y fichas, no a las de tu competencia.",
     items: [
-      "Arquitectura de categorías y filtros: qué se indexa, qué no y por qué.",
-      "Fichas de producto: títulos, textos, datos estructurados de producto y enlazado interno.",
-      "SEO técnico de la tienda: indexación, duplicados, canonicals y velocidad.",
-      "Visibilidad en buscadores de IA (ChatGPT, Perplexity, AI Overviews) sobre la misma base.",
+      "Ordeno la arquitectura de categorías y filtros: decido qué se indexa y qué no, y lo dejo configurado.",
+      "Reescribo títulos y textos de las fichas y añado datos estructurados de producto y enlazado interno.",
+      "Corrijo el SEO técnico de la tienda: indexación, duplicados, canonicals y velocidad.",
+      "Preparo la tienda para los buscadores de IA (ChatGPT, Perplexity, AI Overviews) sobre la misma base.",
     ],
     art: <RankClimb />,
   },
   {
     n: "02",
     t: "CRO y optimización de ventas",
-    intro: "Que más visitas terminen la compra. Primero se mide bien, después se corrige donde se pierde la venta.",
+    intro: "Que más visitas terminen la compra. Primero dejo bien la medición y después corrijo donde se pierde la venta.",
     items: [
-      "Medición fiable: GA4, eventos de compra y embudo que cuadra con los pedidos reales.",
-      "Fricciones en ficha, carrito y checkout, localizadas con datos y grabaciones de sesión.",
-      "Cambios en la tienda para quitar esas fricciones, implementados y medidos.",
-      "Tests A/B cuando el tráfico da para medir con rigor; si no da, cambios con lectura antes y después.",
+      "Monto una medición fiable: GA4, eventos de compra y un embudo que cuadra con los pedidos reales.",
+      "Localizo las fricciones de ficha, carrito y checkout con datos y grabaciones de sesión.",
+      "Cambio la tienda para quitar esas fricciones y mido el efecto.",
+      "Lanzo tests A/B cuando el tráfico da para medir con rigor; si no da, aplico el cambio y comparo antes y después.",
     ],
     art: <FunnelLeakFix />,
   },
   {
     n: "03",
     t: "Automatización de catálogo y procesos",
-    intro: "Solo cuando hace falta: si el cuello de botella es operativo, lo que frena las ventas es el trabajo manual.",
+    intro: "Solo cuando hace falta: si lo que frena las ventas es el trabajo manual, lo automatizo yo.",
     items: [
-      "Alta y actualización de productos desde la hoja del proveedor.",
-      "Fotos, stock, atributos y filtros sincronizados sin copiar y pegar.",
-      "Flujos en n8n con simulación previa y copia del estado anterior antes de escribir.",
-      "Informes y avisos que llegan solos en lugar de montarse a mano.",
+      "Monto el alta y la actualización de productos desde la hoja del proveedor.",
+      "Sincronizo fotos, stock, atributos y filtros sin copiar y pegar.",
+      "Construyo los flujos en n8n con simulación previa y copia del estado anterior antes de escribir.",
+      "Dejo informes y avisos que llegan solos en lugar de montarse a mano.",
     ],
     art: (
       <ArtifactWindow tag="n8n · catálogo y procesos" ratio="16 / 10">
@@ -79,8 +79,8 @@ const PALANCAS: { n: string; t: string; intro: string; items: string[]; art: Rea
 ]
 
 const ENTREGABLES = [
-  { n: "01", t: "Plan priorizado", d: "Una lista corta de acciones ordenada por impacto en ventas y esfuerzo. Sabes qué voy a tocar este mes y por qué va antes que lo demás." },
-  { n: "02", t: "Implementación", d: "Lo hago yo en tu tienda: tema, fichas, categorías, configuración y automatizaciones. No te dejo un documento para que lo ejecute otro." },
+  { n: "01", t: "Plan priorizado", d: "Una lista corta de acciones ordenada por impacto en ventas y esfuerzo. Sabes qué voy a aplicar este mes y por qué va antes que lo demás." },
+  { n: "02", t: "Lo aplico yo", d: "Hago yo todos los cambios en tu tienda: tema, fichas, categorías, configuración, medición y automatizaciones. Tú solo los confirmas antes de publicar. No te dejo un documento para que lo ejecute otro." },
   { n: "03", t: "Medición antes y después", d: "Cada cambio sale con su punto de partida anotado y se lee después en GA4, Search Console y los pedidos. Lo que no mejora se revisa o se quita." },
   { n: "04", t: "Informe mensual", d: "Qué he hecho, qué ha pasado con los datos y qué toca el mes siguiente. En lenguaje de negocio, sin capturas de herramientas para rellenar." },
 ]
@@ -129,12 +129,12 @@ function CicloMes() {
 function Hero() {
   return (
     <ServiceHero
-      title="Consultoría ecommerce mes a mes para tiendas que ya venden"
-      sub="Es el pack Crecimiento ecommerce: cada mes analizo los datos de tu tienda en Shopify o WooCommerce, decido qué mover primero en SEO, conversión y catálogo, lo implemento yo y mido el antes y el después. Sobre tu plataforma actual, sin migrar."
+      title="Crecimiento ecommerce: cada mes lo analizo, lo aplico en tu tienda y lo mido"
+      sub="No es una consultoría que te deja recomendaciones. Cada mes analizo los datos de tu tienda en Shopify o WooCommerce, decido qué mover primero en SEO, conversión y catálogo, lo aplico yo en la tienda y mido el antes y el después. Sobre tu plataforma actual, sin migrar."
       specs={[
         ["para", "tiendas que ya facturan en Shopify o WooCommerce"],
         ["cada mes", "SEO ecommerce · CRO · automatización si hace falta"],
-        ["entrego", "plan, implementación, medición e informe"],
+        ["entrego", "plan, cambios aplicados en tu tienda, medición e informe"],
         ["formato", "servicio continuo, sin permanencia"],
       ]}
       note="ejemplo ilustrativo de un mes, sin datos de cliente"
@@ -156,7 +156,7 @@ function ParaQuien() {
             Para quién es, y cuándo no encaja.
           </Typography>
           <Typography variant="body1" sx={{ color: tokens.body, maxWidth: 620, mb: { xs: 5, md: 7 } }}>
-            Esta consultoría es un servicio continuo. Si lo que buscas es una revisión puntual con un plan completo, lo tuyo es la{" "}
+            Es un servicio continuo y todo lo aplico yo. Si lo que buscas es una revisión puntual con un plan completo, lo tuyo es la{" "}
             <Box component={Link} href="/servicios/auditoria-seo-geo" sx={linkSx}>auditoría SEO y GEO de ecommerce</Box>.
           </Typography>
         </Reveal>
@@ -195,7 +195,7 @@ function Incluye() {
       <Container>
         <Reveal>
           <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, mb: 2, maxWidth: 640 }}>
-            Qué incluye cada mes: tres palancas.
+            Qué aplico en tu tienda cada mes: tres palancas.
           </Typography>
           <Typography variant="body1" sx={{ color: tokens.body, maxWidth: 620, mb: { xs: 6, md: 9 } }}>
             No se activan las tres a la vez por norma. Cada mes trabajo la que más ventas está frenando según tus datos, y el plan dice cuál es y por qué.
@@ -472,7 +472,7 @@ export default function CrecimientoMui({ faqs }: { faqs: CrecimientoFaq[] }) {
   return (
     <Box sx={{ bgcolor: tokens.paper, color: tokens.body, fontFamily: fonts.sans }}>
       <SiteHeader />
-      <Crumbs items={[{ label: "Servicios" }, { label: "Consultoría ecommerce" }]} />
+      <Crumbs items={[{ label: "Servicios" }, { label: "Crecimiento ecommerce" }]} />
       <Hero />
       <ParaQuien />
       <Incluye />
