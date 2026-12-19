@@ -37,13 +37,14 @@ function Hero() {
   return (
     <ServiceHero
       title="Automatització del teu ecommerce: l'operativa funciona sola mentre tu vens"
-      sub="Cistella, estoc, feeds, postcompra i reporting orquestrats amb n8n i codi propi. Menys hores a mà, zero desquadraments, vendes que no s'escapen."
+      sub="Abans d'automatitzar res, audito la teva operativa amb business intelligence i detecto els fluxos que no funcionen. Amb això dissenyo l'estratègia i construeixo els fluxos amb n8n i codi propi: cistella, estoc, feeds, postcompra i reporting."
       specs={[
+        ["mètode", "auditoria amb BI · estratègia de fluxos · construcció"],
         ["motor", "n8n + codi propi (Node/Python)"],
         ["cobreix", "comandes · estoc · feeds · reporting"],
         ["desplegament", "self-hosted · sense quota per tasca"],
       ]}
-      note={`// sota demanda · començo pel que més temps et treu`}
+      note={`// primer s'audita, després s'automatitza`}
       artifact={<FlowRunSimulator />}
     />
   )
@@ -80,6 +81,44 @@ function Horas() {
             <ManualOpsStrip />
           </Reveal>
         </Box>
+      </Container>
+    </Box>
+  )
+}
+
+function Metodo() {
+  const PASOS = [
+    { n: "01", t: "Auditoria de processos", d: "Mapejo comandes, estoc, catàleg, atenció i reporting amb les dades reals de les teves eines. Surten a la llum els fluxos que no funcionen i on es perden hores i diners." },
+    { n: "02", t: "Estratègia de fluxos", d: "Decideixo què automatitzar, en quin ordre i què no val la pena, segons l'impacte en la teva operativa i l'esforç que costa. Ho veus abans que construeixi res." },
+    { n: "03", t: "Construcció i mesura", d: "Construeixo els fluxos amb n8n i codi propi, començant pel que més et fa mal, i mesuro l'abans i el després per saber què ha canviat de debò." },
+  ]
+  return (
+    <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
+      <Container>
+        <Reveal>
+          <Box sx={{ maxWidth: 700, mb: { xs: 5, md: 7 } }}>
+            <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, mb: 2 }}>Primer audito. Després automatitzo.</Typography>
+            <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body }}>
+              {"Tinc formació en business intelligence aplicada a auditar empreses. Abans de construir un sol flux analitzo com es mou de debò la informació al teu negoci: on es copia a mà, on es perd una dada, quin procés es trenca i què et costa. A partir d'aquí dissenyo l'estratègia de fluxos."}
+            </Typography>
+          </Box>
+        </Reveal>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" }, gap: { xs: 2.5, md: 3 } }}>
+          {PASOS.map((p, i) => (
+            <Reveal key={p.n} delay={i * 0.06}>
+              <Box sx={{ height: "100%", p: { xs: 3, md: 3.5 }, borderRadius: 3, border: `1px solid ${tokens.line}`, bgcolor: tokens.win }}>
+                <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, fontWeight: 700, color: tokens.petrol, mb: 1.5 }}>{p.n}</Typography>
+                <Typography variant="h3" sx={{ fontSize: { xs: 20, md: 22 }, color: tokens.ink, mb: 1 }}>{p.t}</Typography>
+                <Typography variant="body2" sx={{ color: tokens.body, fontSize: 15, lineHeight: 1.6 }}>{p.d}</Typography>
+              </Box>
+            </Reveal>
+          ))}
+        </Box>
+        <Reveal delay={0.1}>
+          <Typography sx={{ mt: { xs: 4, md: 5 }, fontFamily: fonts.serif, fontSize: { xs: 20, md: 24 }, fontWeight: 600, color: tokens.ink, maxWidth: 760 }}>
+            {"No és automatitzar per automatitzar, com fa molta gent. És automatitzar el que el teu negoci necessita, en l'ordre correcte."}
+          </Typography>
+        </Reveal>
       </Container>
     </Box>
   )
@@ -206,6 +245,7 @@ export default function AutomatizacionMuiCa() {
       <Hero />
       <Rail />
       <Horas />
+      <Metodo />
       <Diferenciador />
       <QueAutomatizamos />
       <Fiabilidad />

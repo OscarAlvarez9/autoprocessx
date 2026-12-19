@@ -16,6 +16,7 @@ export const AGENTE_FAQS_CA: FaqCa[] = [
 ]
 
 export const AUTOMATIZACION_FAQS_CA: FaqCa[] = [
+  { q: "Automatitzes qualsevol cosa que et demani?", a: "No. Primer audito els teus processos amb business intelligence: veig com es mou la informació al teu negoci i quins fluxos no funcionen. Amb això dissenyo l'estratègia: què automatitzar, en quin ordre i què no val la pena. No és automatitzar per automatitzar." },
   { q: "Per què n8n i no Make o Zapier?", a: "Per tres raons que es noten a la factura i en el control. Una: n8n funciona self-hosted al teu servidor, així que les teves comandes i els teus clients no passen pel núvol d'un tercer. Dues: no pagues quota per tasca; amb el volum d'un ecommerce, Make i Zapier es tornen cars just quan més vens. I tres: quan el node no arriba, escric el codi en Node o Python dins del mateix flux, cosa que a les alternatives tancades no pots fer. Dit amb la mateixa honestedat: per a automatitzacions personals senzilles, Make o Zapier ja serveixen; per a l'operativa d'una botiga, no els recomano." },
   { q: "Puc contractar només l'automatització, sense el pack?", a: "Sí. L'automatització es contracta per separat: començo pel procés que més temps et menja i creixem a partir d'aquí. Si a més vols treballar SEO i conversió, el servei de Creixement ecommerce ho uneix tot i ho aplico jo." },
   { q: "Es trenca si canvio d'ERP o de plataforma?", a: "No et lligo a cap proveïdor. La lògica viu en codi propi dins d'n8n; si canvies d'ERP, adapto els connectors sense refer-ho tot. Sense lock-in." },

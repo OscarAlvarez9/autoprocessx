@@ -37,13 +37,14 @@ function Hero() {
   return (
     <ServiceHero
       title="Automatización de tu ecommerce: la operación corre sola mientras tú vendes"
-      sub="Carrito, stock, feeds, post-compra y reporting orquestados con n8n y código propio. Menos horas a mano, cero descuadres, ventas que no se escapan."
+      sub="Antes de automatizar nada, audito tu operativa con business intelligence y detecto los flujos que no funcionan. Con eso diseño la estrategia y construyo los flujos con n8n y código propio: carrito, stock, feeds, post-compra y reporting."
       specs={[
+        ["método", "auditoría con BI · estrategia de flujos · construcción"],
         ["motor", "n8n + código propio (Node/Python)"],
         ["cubre", "pedidos · stock · feeds · reporting"],
         ["despliegue", "self-hosted · sin cuota por tarea"],
       ]}
-      note={`// bajo demanda · empiezo por lo que más tiempo te quita`}
+      note={`// primero se audita, después se automatiza`}
       artifact={<FlowRunSimulator />}
     />
   )
@@ -80,6 +81,44 @@ function Horas() {
             <ManualOpsStrip />
           </Reveal>
         </Box>
+      </Container>
+    </Box>
+  )
+}
+
+function Metodo() {
+  const PASOS = [
+    { n: "01", t: "Auditoría de procesos", d: "Mapeo pedidos, stock, catálogo, atención y reporting con los datos reales de tus herramientas. Salen a la luz los flujos que no funcionan y dónde se pierden horas y dinero." },
+    { n: "02", t: "Estrategia de flujos", d: "Decido qué automatizar, en qué orden y qué no merece la pena, según el impacto en tu operativa y el esfuerzo que cuesta. Lo ves antes de que construya nada." },
+    { n: "03", t: "Construcción y medición", d: "Construyo los flujos con n8n y código propio, empezando por el que más te duele, y mido el antes y el después para saber qué ha cambiado de verdad." },
+  ]
+  return (
+    <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
+      <Container>
+        <Reveal>
+          <Box sx={{ maxWidth: 700, mb: { xs: 5, md: 7 } }}>
+            <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, mb: 2 }}>Primero audito. Después automatizo.</Typography>
+            <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body }}>
+              Tengo formación en business intelligence aplicada a auditar empresas. Antes de construir un solo flujo analizo cómo se mueve de verdad la información en tu negocio: dónde se copia a mano, dónde se pierde un dato, qué proceso se rompe y qué te cuesta. A partir de ahí diseño la estrategia de flujos.
+            </Typography>
+          </Box>
+        </Reveal>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" }, gap: { xs: 2.5, md: 3 } }}>
+          {PASOS.map((p, i) => (
+            <Reveal key={p.n} delay={i * 0.06}>
+              <Box sx={{ height: "100%", p: { xs: 3, md: 3.5 }, borderRadius: 3, border: `1px solid ${tokens.line}`, bgcolor: tokens.win }}>
+                <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, fontWeight: 700, color: tokens.petrol, mb: 1.5 }}>{p.n}</Typography>
+                <Typography variant="h3" sx={{ fontSize: { xs: 20, md: 22 }, color: tokens.ink, mb: 1 }}>{p.t}</Typography>
+                <Typography variant="body2" sx={{ color: tokens.body, fontSize: 15, lineHeight: 1.6 }}>{p.d}</Typography>
+              </Box>
+            </Reveal>
+          ))}
+        </Box>
+        <Reveal delay={0.1}>
+          <Typography sx={{ mt: { xs: 4, md: 5 }, fontFamily: fonts.serif, fontSize: { xs: 20, md: 24 }, fontWeight: 600, color: tokens.ink, maxWidth: 760 }}>
+            No es automatizar por automatizar, como hace mucha gente. Es automatizar lo que tu negocio necesita, en el orden correcto.
+          </Typography>
+        </Reveal>
       </Container>
     </Box>
   )
@@ -206,6 +245,7 @@ export default function AutomatizacionMui() {
       <Hero />
       <Rail />
       <Horas />
+      <Metodo />
       <Diferenciador />
       <QueAutomatizamos />
       <Fiabilidad />

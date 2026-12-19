@@ -43,7 +43,7 @@ const serviceSchema = {
 }
 
 const TITLE = "Automatització ecommerce amb n8n: comandes i estoc | SEOscar"
-const DESCRIPTION = "Automatitza comandes, estoc, cistelles i reporting de la teva botiga amb n8n i codi propi en Node i Python. Self-hosted, traçable i sense quota per tasca."
+const DESCRIPTION = "Audito els teus processos amb business intelligence, detecto els fluxos que fallen i automatitzo comandes, estoc i reporting amb n8n i codi propi. Self-hosted."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
