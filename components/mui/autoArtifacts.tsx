@@ -40,104 +40,83 @@ function LivePill({ label: labelProp }: { label?: string }) {
 }
 
 /* ============================================================
-   FlowRunSimulator · canvas n8n + log en vivo (hero)
+   FlowRunSimulator · un pedido recorriendo el flujo (hero)
+   Mismo lenguaje que el resto de artefactos: filas claras, chips de estado.
    ============================================================ */
 
-const NODES = [
-  { label: "Webhook", sub: "pedido", x: 12, y: 22 },
-  { label: "Validar", sub: "código", x: 40, y: 22 },
-  { label: "ERP", sub: "stock -1", x: 70, y: 22 },
-  { label: "Stock", sub: "sync tienda", x: 70, y: 74 },
-  { label: "WhatsApp", sub: "cliente", x: 40, y: 74 },
-  { label: "Informe", sub: "añade fila", x: 12, y: 74 },
+const STEPS = [
+  { k: "webhook", t: "Pedido #1042 recibido de la tienda" },
+  { k: "validar", t: "Reglas de negocio en código propio" },
+  { k: "erp", t: "Stock descontado en el ERP" },
+  { k: "tienda", t: "Stock sincronizado en la web" },
+  { k: "whatsapp", t: "Confirmación enviada al cliente" },
+  { k: "informe", t: "Fila añadida al informe semanal" },
 ]
-const EDGES: [number, number][] = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]]
-const LOGLINES = [
-  "09:41:02  webhook   pedido #1042",
-  "09:41:02  validar   reglas de negocio · ok",
-  "09:41:03  erp       stock -1 · ref SKU-1042",
-  "09:41:03  tienda    142 SKUs sincronizados",
-  "09:41:04  whatsapp  confirmación enviada",
-  "09:41:04  informe   fila añadida · ok",
+const STEPS_CA: typeof STEPS = [
+  { k: "webhook", t: "Comanda #1042 rebuda de la botiga" },
+  { k: "validar", t: "Regles de negoci en codi propi" },
+  { k: "erp", t: "Estoc descomptat a l'ERP" },
+  { k: "botiga", t: "Estoc sincronitzat a la web" },
+  { k: "whatsapp", t: "Confirmació enviada al client" },
+  { k: "informe", t: "Fila afegida a l'informe setmanal" },
 ]
 
-const NODES_CA: typeof NODES = [
-  { label: "Webhook", sub: "comanda", x: 12, y: 22 },
-  { label: "Validar", sub: "codi", x: 40, y: 22 },
-  { label: "ERP", sub: "estoc -1", x: 70, y: 22 },
-  { label: "Estoc", sub: "sync botiga", x: 70, y: 74 },
-  { label: "WhatsApp", sub: "client", x: 40, y: 74 },
-  { label: "Informe", sub: "afegeix fila", x: 12, y: 74 },
-]
-const LOGLINES_CA = [
-  "09:41:02  webhook   comanda #1042",
-  "09:41:02  validar   regles de negoci · ok",
-  "09:41:03  erp       estoc -1 · ref SKU-1042",
-  "09:41:03  botiga    142 SKUs sincronitzats",
-  "09:41:04  whatsapp  confirmació enviada",
-  "09:41:04  informe   fila afegida · ok",
-]
+function StateChip({ state, ca }: { state: "ok" | "run" | "wait"; ca: boolean }) {
+  const map = {
+    ok: { c: tokens.green, bg: `${tokens.green}14`, l: "ok" },
+    run: { c: tokens.ink, bg: `${tokens.ink}0D`, l: ca ? "en curs" : "en curso" },
+    wait: { c: tokens.muted, bg: "transparent", l: ca ? "en cua" : "en cola" },
+  }[state]
+  return (
+    <Box sx={{ px: 1, py: 0.35, borderRadius: 999, border: `1px solid ${map.c}44`, bgcolor: map.bg, minWidth: 58, textAlign: "center" }}>
+      <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, fontWeight: 700, color: map.c, whiteSpace: "nowrap" }}>{map.l}</Typography>
+    </Box>
+  )
+}
 
 export function FlowRunSimulator() {
   const reduce = useReducedMotion()
   const ca = useLocale() === "ca"
-  const nodes = ca ? NODES_CA : NODES
-  const loglines = ca ? LOGLINES_CA : LOGLINES
-  const [active, setActive] = useState(reduce ? NODES.length : 0)
+  const steps = ca ? STEPS_CA : STEPS
+  const [active, setActive] = useState(reduce ? STEPS.length : 0)
   const [paused, setPaused] = useState(false)
 
   useEffect(() => {
     if (reduce || paused) return
-    const t = setInterval(() => setActive((a) => (a >= NODES.length ? 0 : a + 1)), 850)
-    return () => clearInterval(t)
-  }, [reduce, paused])
+    // al terminar se queda un momento en "completado" y vuelve a empezar
+    const t = setTimeout(() => setActive((a) => (a >= STEPS.length ? 0 : a + 1)), active >= STEPS.length ? 2600 : 900)
+    return () => clearTimeout(t)
+  }, [reduce, paused, active])
+
+  const done = active >= STEPS.length
 
   return (
     <Box onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <Frame tag={ca ? "workflow · n8n + codi propi" : "workflow · n8n + código propio"} right={<LivePill label={ca ? "executant" : "ejecutando"} />}>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1.7fr 1fr" } }}>
-          {/* canvas */}
-          <Box sx={{ position: "relative", aspectRatio: "16 / 11", p: { xs: 1.5, sm: 2.5 }, borderRight: { sm: `1px solid ${tokens.lineSoft}` }, borderBottom: { xs: `1px solid ${tokens.lineSoft}`, sm: "none" }, bgcolor: "#FAFBFB" }}>
-            <Box component="svg" viewBox="0 0 100 100" preserveAspectRatio="none" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-              {EDGES.map(([a, b], i) => (
-                <line key={i} x1={nodes[a].x} y1={nodes[a].y} x2={nodes[b].x} y2={nodes[b].y}
-                  stroke={active > i ? tokens.teal : tokens.line} strokeWidth={0.6} />
-              ))}
-            </Box>
-            {nodes.map((n, i) => {
-              const done = i < active
-              const on = i === active && active < NODES.length
-              return (
-                <Box key={n.label} component={motion.div}
-                  animate={on && !reduce ? { scale: [1, 1.06, 1] } : { scale: 1 }}
-                  transition={{ duration: 0.85, repeat: on ? Infinity : 0 }}
-                  sx={{ position: "absolute", left: `${n.x}%`, top: `${n.y}%`, transform: "translate(-50%,-50%)", width: { xs: 72, sm: 92 }, px: 1, py: 0.75, borderRadius: 1.5, bgcolor: tokens.win, border: `1.5px solid ${done ? tokens.teal : on ? tokens.petrol : tokens.line}`, boxShadow: "0 4px 14px -10px rgba(27,30,34,.4)" }}>
-                  <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
-                    <Box sx={{ width: 6, height: 6, borderRadius: 999, bgcolor: done ? tokens.teal : on ? tokens.petrol : tokens.line, flexShrink: 0 }} />
-                    <Typography sx={{ fontSize: { xs: 9.5, sm: 10.5 }, fontWeight: 700, color: tokens.ink, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{n.label}</Typography>
-                  </Stack>
-                  <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 8, sm: 8.5 }, color: done ? tokens.teal : tokens.muted, mt: 0.15 }}>{done ? "ok" : n.sub}</Typography>
-                </Box>
-              )
-            })}
+      <Frame tag={ca ? "flux · n8n + codi propi" : "flujo · n8n + código propio"} right={<LivePill label={ca ? "executant" : "ejecutando"} />}>
+        <Box sx={{ p: 2, display: "flex", flexDirection: "column", gap: 1 }}>
+          <Box sx={{ display: "grid", gridTemplateColumns: "76px minmax(0, 1fr) auto", gap: 1.5, px: 1, pb: 0.25 }}>
+            {(ca ? ["pas", "què fa", "estat"] : ["paso", "qué hace", "estado"]).map((h) => (
+              <Typography key={h} sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted }}>{h}</Typography>
+            ))}
           </Box>
-          {/* log */}
-          <Box sx={{ bgcolor: "#0F1922", p: 1.5, minHeight: { xs: 120, sm: 150 } }}>
-            <Stack spacing={0.4}>
-              {loglines.slice(0, active).map((l, i) => (
-                <Box key={i} component={motion.div} initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }}
-                  sx={{ fontFamily: fonts.mono, fontSize: { xs: 9, sm: 9.5 }, color: i === active - 1 ? "#C9D0D6" : "#8A97A3", whiteSpace: "pre" }}>
-                  {l}
-                </Box>
-              ))}
-              {active > 0 && active >= NODES.length && (
-                <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 9, sm: 9.5 }, color: tokens.teal, mt: 0.5 }}>{ca ? "run completat · 0 errors" : "run completado · 0 errores"}</Typography>
-              )}
-            </Stack>
+          {steps.map((st, i) => {
+            const state = i < active ? "ok" : i === active ? "run" : "wait"
+            return (
+              <Box key={st.k} sx={{ display: "grid", gridTemplateColumns: "76px minmax(0, 1fr) auto", gap: 1.5, alignItems: "center", px: 1.25, py: 0.9, borderRadius: 2, border: `1px solid ${state === "run" ? tokens.line : tokens.lineSoft}`, bgcolor: state === "wait" ? "transparent" : tokens.paper, transition: "background-color .3s, border-color .3s" }}>
+                <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, fontWeight: 700, color: tokens.petrol }}>{st.k}</Typography>
+                <Typography sx={{ fontSize: { xs: 12, md: 13 }, fontWeight: 600, color: state === "wait" ? tokens.muted : tokens.ink, lineHeight: 1.3 }}>{st.t}</Typography>
+                <StateChip state={state} ca={ca} />
+              </Box>
+            )
+          })}
+          <Box sx={{ mt: 0.5, p: 1.25, borderRadius: 2, border: `1px dashed ${tokens.line}`, display: "flex", justifyContent: "space-between", gap: 1, flexWrap: "wrap" }}>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted }}>
+              {ca ? "s'executa sol, al teu servidor" : "se ejecuta solo, en tu servidor"}
+            </Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, fontWeight: 700, color: done ? tokens.green : tokens.muted }}>
+              {done ? (ca ? "6 de 6 · 0 errors" : "6 de 6 · 0 errores") : `${active} de 6`}
+            </Typography>
           </Box>
-        </Box>
-        <Box sx={{ borderTop: `1px solid ${tokens.lineSoft}`, px: 2, py: 1 }}>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted }}>{ca ? `// s'executa sol, al teu servidor · fet a mà, no generat` : `// se ejecuta solo, en tu servidor · hecho a mano, no generado`}</Typography>
         </Box>
       </Frame>
     </Box>
@@ -221,16 +200,23 @@ const SNIPPET_CA = [
   "}",
 ]
 
+const RULES = [
+  { cond: "margen < 18 %", out: "envío estándar", free: false },
+  { cond: "fuera de España", out: "internacional", free: false },
+  { cond: "el resto", out: "express gratis", free: true },
+]
+const RULES_CA: typeof RULES = [
+  { cond: "marge < 18 %", out: "enviament estàndard", free: false },
+  { cond: "fora d'Espanya", out: "internacional", free: false },
+  { cond: "la resta", out: "express gratuït", free: true },
+]
+
 export function CodeNodeReveal() {
   const reduce = useReducedMotion()
   const [code, setCode] = useState(true)
   const ca = useLocale() === "ca"
-
-  const Node = ({ label, state }: { label: string; state: "ok" | "block" | "plain" }) => (
-    <Box sx={{ px: 1.25, py: 0.75, borderRadius: 1.5, bgcolor: tokens.win, border: `1.5px solid ${state === "ok" ? tokens.teal : state === "block" ? tokens.brick : tokens.line}`, textAlign: "center", minWidth: 78 }}>
-      <Typography sx={{ fontSize: 11.5, fontWeight: 700, color: tokens.ink, whiteSpace: "nowrap" }}>{label}</Typography>
-    </Box>
-  )
+  const rules = ca ? RULES_CA : RULES
+  const snippet = ca ? SNIPPET_CA : SNIPPET
 
   return (
     <Frame
@@ -238,42 +224,64 @@ export function CodeNodeReveal() {
       right={
         <Stack direction="row" spacing={0.5} sx={{ bgcolor: tokens.surface, borderRadius: 999, p: 0.4 }}>
           {[[ca ? "només nodes" : "solo nodos", false], [ca ? "nodes + codi" : "nodos + código", true]].map(([lb, v]) => (
-            <Button key={String(v)} onClick={() => setCode(v as boolean)} disableRipple
-              sx={{ minWidth: 0, px: { xs: 1, sm: 1.25 }, py: 0.25, borderRadius: 999, fontFamily: fonts.mono, fontSize: { xs: 9.5, sm: 10.5 }, fontWeight: 600, textTransform: "none", color: code === v ? "#fff" : tokens.muted, bgcolor: code === v ? tokens.petrol : "transparent" }}>
+            <Button key={String(v)} onClick={() => setCode(v as boolean)} disableRipple aria-pressed={code === v}
+              sx={{ minWidth: 0, px: { xs: 1, sm: 1.25 }, py: 0.25, borderRadius: 999, fontFamily: fonts.mono, fontSize: { xs: 9.5, sm: 10.5 }, fontWeight: 600, textTransform: "none", color: code === v ? "#fff" : tokens.muted, bgcolor: code === v ? tokens.petrol : "transparent", "&:hover": { bgcolor: code === v ? tokens.petrol : "transparent" } }}>
               {lb as string}
             </Button>
           ))}
         </Stack>
       }
     >
-      <Box sx={{ p: 2 }}>
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", justifyContent: "center", mb: 2, flexWrap: "wrap", gap: 1 }}>
-          <Node label={ca ? "Comanda" : "Pedido"} state="plain" />
-          <Box component="span" sx={{ color: tokens.petrol }}>→</Box>
-          <Node label={code ? (ca ? "codi propi" : "código propio") : (ca ? "regla complexa" : "regla compleja")} state={code ? "ok" : "block"} />
-          <Box component="span" sx={{ color: code ? tokens.teal : tokens.muted }}>→</Box>
-          <Node label={code ? (ca ? "Enviament resolt" : "Envío resuelto") : (ca ? "bloquejat" : "bloqueado")} state={code ? "ok" : "block"} />
-        </Stack>
+      <Box sx={{ p: { xs: 2, md: 2.5 }, display: "grid", gridTemplateColumns: { xs: "1fr", md: "0.9fr 1.1fr" }, gap: { xs: 2, md: 3 }, alignItems: "start" }}>
+        {/* la regla, en idioma de negocio */}
+        <Box>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted, mb: 1, px: 0.5 }}>
+            {ca ? "la regla de la botiga · comanda #1042" : "la regla de la tienda · pedido #1042"}
+          </Typography>
+          <Stack spacing={1}>
+            {rules.map((r) => {
+              const c = !code ? tokens.brick : r.free ? tokens.green : tokens.ink
+              return (
+                <Box key={r.cond} sx={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", gap: 1.5, alignItems: "center", px: 1.25, py: 1, borderRadius: 2, border: `1px solid ${tokens.lineSoft}`, bgcolor: tokens.paper }}>
+                  <Typography sx={{ fontSize: 13, fontWeight: 600, color: tokens.ink }}>si {r.cond}</Typography>
+                  <Box sx={{ px: 1, py: 0.35, borderRadius: 999, border: `1px solid ${c}44`, bgcolor: !code ? `${tokens.brick}0F` : r.free ? `${tokens.green}14` : `${tokens.ink}0D` }}>
+                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, fontWeight: 700, color: c, whiteSpace: "nowrap" }}>
+                      {code ? r.out : (ca ? "sense resoldre" : "sin resolver")}
+                    </Typography>
+                  </Box>
+                </Box>
+              )
+            })}
+          </Stack>
+          <Box sx={{ mt: 1, p: 1.25, borderRadius: 2, border: `1px dashed ${tokens.line}` }}>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, lineHeight: 1.6 }}>
+              {code
+                ? (ca ? "tres condicions, una decisió per comanda · s'escriu, no s'arrossega" : "tres condiciones, una decisión por pedido · se escribe, no se arrastra")
+                : (ca ? "cap node estàndard calcula el marge real de la comanda" : "ningún nodo estándar calcula el margen real del pedido")}
+            </Typography>
+          </Box>
+        </Box>
 
+        {/* cómo se resuelve */}
         {code ? (
-          <Box key="code" component={motion.div} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-            sx={{ bgcolor: tokens.ink, borderRadius: 2, p: 2, overflow: "auto" }}>
-            {(ca ? SNIPPET_CA : SNIPPET).map((ln, i) => (
-              <Typography key={i} sx={{ fontFamily: fonts.mono, fontSize: 11.5, lineHeight: 1.7, whiteSpace: "pre", color: ln.trim().startsWith("//") ? "#6E8B84" : "#CFD6DC" }}>
-                <Box component="span" sx={{ color: "#3E4A54", mr: 1.5, userSelect: "none" }}>{String(i + 1).padStart(2, "0")}</Box>{ln}
+          <Box key="code" component={motion.div} initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
+            sx={{ bgcolor: tokens.surface, border: `1px solid ${tokens.lineSoft}`, borderRadius: 2, p: { xs: 1.5, md: 2 }, overflow: "auto" }}>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted, mb: 1 }}>{ca ? "node de codi · javascript" : "nodo de código · javascript"}</Typography>
+            {snippet.map((ln, i) => (
+              <Typography key={i} sx={{ fontFamily: fonts.mono, fontSize: { xs: 10.5, md: 11.5 }, lineHeight: 1.75, whiteSpace: "pre", color: ln.trim().startsWith("//") ? tokens.muted : tokens.ink }}>
+                <Box component="span" sx={{ color: tokens.line, mr: 1.5, userSelect: "none" }}>{String(i + 1).padStart(2, "0")}</Box>{ln}
               </Typography>
             ))}
           </Box>
         ) : (
           <Box key="plain" component={motion.div} initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }}
-            sx={{ bgcolor: tokens.surface, borderRadius: 2, p: 3, textAlign: "center", border: `1px solid ${tokens.line}` }}>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.brick, mb: 1 }}>{ca ? "no suportat" : "no soportado"}</Typography>
-            <Typography variant="body2" sx={{ color: tokens.body, maxWidth: 420, mx: "auto" }}>
-              {ca ? "Arrossegar nodes no resol una regla de negoci real (marges, condicions d'enviament, casos límit). Sense codi, el flux es queda a mitges." : "Arrastrar nodos no resuelve una regla de negocio real (márgenes, condiciones de envío, casos límite). Sin código, el flujo se queda a medias."}
+            sx={{ borderRadius: 2, p: { xs: 2, md: 2.5 }, border: `1px dashed ${tokens.line}`, alignSelf: "stretch", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, fontWeight: 700, color: tokens.brick, mb: 1 }}>{ca ? "només amb nodes" : "solo con nodos"}</Typography>
+            <Typography variant="body2" sx={{ color: tokens.body }}>
+              {ca ? "Arrossegar nodes no resol una regla de negoci real: marges, condicions d'enviament, casos límit. El flux es queda a mitges i algú ho acaba a mà." : "Arrastrar nodos no resuelve una regla de negocio real: márgenes, condiciones de envío, casos límite. El flujo se queda a medias y alguien lo termina a mano."}
             </Typography>
           </Box>
         )}
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted, mt: 1.5 }}>{ca ? `// la majoria d'agències no escriuen ni una línia · aquí la lògica va en Node/Python` : `// la mayoría de agencias no escriben una línea · aquí la lógica va en Node/Python`}</Typography>
       </Box>
     </Frame>
   )
@@ -430,8 +438,8 @@ export function ReportSnippet() {
 const RUNLOG = [
   { t: "09:41:02", m: "webhook · pedido #1042", st: "ok" },
   { t: "09:41:03", m: "ERP · sincronizando stock", st: "ok" },
-  { t: "09:41:05", m: "ERROR · timeout ERP", st: "err" },
-  { t: "09:41:05", m: "retry 1/3", st: "warn" },
+  { t: "09:41:05", m: "El ERP no responde (timeout)", st: "err" },
+  { t: "09:41:05", m: "Reintento automático 1 de 3", st: "warn" },
   { t: "09:41:07", m: "ERP · stock sincronizado", st: "ok" },
   { t: "09:41:07", m: "alerta enviada al equipo", st: "info" },
 ]
@@ -439,8 +447,8 @@ const RUNLOG = [
 const RUNLOG_CA: typeof RUNLOG = [
   { t: "09:41:02", m: "webhook · comanda #1042", st: "ok" },
   { t: "09:41:03", m: "ERP · sincronitzant estoc", st: "ok" },
-  { t: "09:41:05", m: "ERROR · timeout ERP", st: "err" },
-  { t: "09:41:05", m: "retry 1/3", st: "warn" },
+  { t: "09:41:05", m: "L'ERP no respon (timeout)", st: "err" },
+  { t: "09:41:05", m: "Reintent automàtic 1 de 3", st: "warn" },
   { t: "09:41:07", m: "ERP · estoc sincronitzat", st: "ok" },
   { t: "09:41:07", m: "alerta enviada a l'equip", st: "info" },
 ]
@@ -448,25 +456,35 @@ const RUNLOG_CA: typeof RUNLOG = [
 export function RunLogConsole() {
   const reduce = useReducedMotion()
   const ca = useLocale() === "ca"
+  const rows = ca ? RUNLOG_CA : RUNLOG
   const [n, setN] = useState(reduce ? RUNLOG.length : 0)
   useEffect(() => {
     if (reduce) return
-    const t = setInterval(() => setN((v) => (v >= RUNLOG.length ? 0 : v + 1)), 800)
-    return () => clearInterval(t)
-  }, [reduce])
-  const col = (st: string) => (st === "ok" ? tokens.teal : st === "err" ? tokens.brick : st === "warn" ? tokens.bronze : "#8A97A3")
+    const t = setTimeout(() => setN((v) => (v >= RUNLOG.length ? 0 : v + 1)), n >= RUNLOG.length ? 2600 : 850)
+    return () => clearTimeout(t)
+  }, [reduce, n])
+  const chip = (st: string) => {
+    if (st === "ok") return { c: tokens.green, bg: `${tokens.green}14`, l: "ok" }
+    if (st === "err") return { c: tokens.brick, bg: `${tokens.brick}0F`, l: "error" }
+    if (st === "warn") return { c: tokens.ink, bg: `${tokens.ink}0D`, l: ca ? "reintent" : "reintento" }
+    return { c: tokens.petrol, bg: `${tokens.petrol}0F`, l: ca ? "avís" : "aviso" }
+  }
   return (
     <Frame tag={ca ? "execució · monitoratge" : "ejecución · monitorización"} right={<LivePill label={ca ? "reintents + alertes" : "reintentos + alertas"} />}>
-      <Box sx={{ p: 2, bgcolor: "#0F1922", minHeight: 210 }}>
-        <Stack spacing={0.4}>
-          {(ca ? RUNLOG_CA : RUNLOG).slice(0, n).map((l, i) => (
-            <Box key={i} component={motion.div} initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }}
-              sx={{ display: "flex", gap: 1.5, fontFamily: fonts.mono, fontSize: 11.5 }}>
-              <Box component="span" sx={{ color: "#5C6773" }}>{l.t}</Box>
-              <Box component="span" sx={{ color: col(l.st), flex: 1 }}>{l.m}</Box>
+      <Box sx={{ p: 2, display: "flex", flexDirection: "column", gap: 0.85 }}>
+        {rows.map((l, i) => {
+          const k = chip(l.st)
+          const shown = i < n
+          return (
+            <Box key={i} sx={{ display: "grid", gridTemplateColumns: "64px minmax(0, 1fr) auto", gap: 1.5, alignItems: "center", px: 1.25, py: 0.75, borderRadius: 2, border: `1px solid ${l.st === "err" && shown ? `${tokens.brick}44` : tokens.lineSoft}`, bgcolor: shown ? tokens.paper : "transparent", opacity: shown ? 1 : 0.35, transition: "opacity .3s, background-color .3s" }}>
+              <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted }}>{l.t}</Typography>
+              <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: tokens.ink, lineHeight: 1.3 }}>{l.m}</Typography>
+              <Box sx={{ px: 1, py: 0.3, borderRadius: 999, border: `1px solid ${k.c}44`, bgcolor: k.bg, minWidth: 58, textAlign: "center" }}>
+                <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, fontWeight: 700, color: k.c, whiteSpace: "nowrap" }}>{k.l}</Typography>
+              </Box>
             </Box>
-          ))}
-        </Stack>
+          )
+        })}
       </Box>
     </Frame>
   )
