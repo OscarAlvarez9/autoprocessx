@@ -20,6 +20,7 @@ import { SiteHeader, SiteFooter, DiagnosticoCTA, Blueprint, StatementBand, Revea
 import ScrollSteps, { type ScrollStep } from "@/components/mui/ScrollSteps"
 import ClientShowcase from "@/components/mui/ClientShowcase"
 import FeaturedCases from "@/components/mui/FeaturedCases"
+import FounderPhoto from "@/components/mui/FounderPhoto"
 
 
 /* ---------- secciones ---------- */
@@ -529,8 +530,11 @@ function SobreMi() {
   return (
     <Box component="section" id="sobre-mi" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}`, scrollMarginTop: 72 }}>
       <Container>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.1fr 0.9fr" }, gap: { xs: 4, md: 8 }, alignItems: "start" }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "320px 1fr" }, gap: { xs: 4, md: 8 }, alignItems: "start" }}>
           <Reveal>
+            <FounderPhoto alt="Óscar Álvarez, analista de datos y consultor SEO de ecommerce, detrás de SEOscar" caption="Óscar Álvarez · Premià de Mar" maxWidth={320} />
+          </Reveal>
+          <Reveal delay={0.08}>
             <Box>
               <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, mb: 2.5 }}>
                 Datos, SEO y la capacidad de implementarlo.
@@ -544,16 +548,14 @@ function SobreMi() {
               <Button component={Link} href="/portfolio-oscar-alvarez" sx={{ color: tokens.ink, fontWeight: 700, px: 0, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
                 Ver mi portfolio <Box component="span" sx={{ color: tokens.petrol, ml: 0.5 }}>↗</Box>
               </Button>
-            </Box>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <Box component="dl" sx={{ m: 0, borderTop: `1px solid ${tokens.line}` }}>
-              {filas.map(([k, v]) => (
-                <Box key={k} sx={{ display: "grid", gridTemplateColumns: "96px 1fr", gap: 2, py: 2, borderBottom: `1px solid ${tokens.line}` }}>
-                  <Typography component="dt" sx={{ fontFamily: fonts.mono, fontSize: 12.5, color: tokens.muted, pt: 0.3 }}>{k}</Typography>
-                  <Typography component="dd" sx={{ m: 0, color: tokens.ink, fontWeight: 600 }}>{v}</Typography>
-                </Box>
-              ))}
+              <Box component="dl" sx={{ m: 0, mt: 4, borderTop: `1px solid ${tokens.line}` }}>
+                {filas.map(([k, v]) => (
+                  <Box key={k} sx={{ display: "grid", gridTemplateColumns: "96px 1fr", gap: 2, py: 2, borderBottom: `1px solid ${tokens.line}` }}>
+                    <Typography component="dt" sx={{ fontFamily: fonts.mono, fontSize: 12.5, color: tokens.muted, pt: 0.3 }}>{k}</Typography>
+                    <Typography component="dd" sx={{ m: 0, color: tokens.ink, fontWeight: 600 }}>{v}</Typography>
+                  </Box>
+                ))}
+              </Box>
             </Box>
           </Reveal>
         </Box>

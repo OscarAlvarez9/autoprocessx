@@ -7,6 +7,7 @@ import Container from "@mui/material/Container"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
 import { tokens, fonts } from "@/lib/mui/theme"
+import FounderPhoto from "@/components/mui/FounderPhoto"
 import { SiteHeader, SiteFooter, DiagnosticoCTA, Blueprint, Reveal, HeroReveal, PrimaryCTA, Crumbs } from "@/components/mui/shared"
 
 // Mapa de Barcelona dibujado a mano, en la paleta de marca: mar, costa, la
@@ -89,27 +90,31 @@ function Hero() {
 function FounderNote() {
   return (
     <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
-      <Container sx={{ maxWidth: 820 }}>
-        <Reveal>
-          <Typography component="p" sx={{ fontFamily: fonts.serif, fontSize: { xs: 22, md: 30 }, lineHeight: 1.4, color: tokens.ink, mb: 3, letterSpacing: "-0.01em" }}>
-            Monté SEOscar porque me cansé de ver tiendas pagando un SaaS que no controlan y agencias que prometen números que no pueden sostener.
-          </Typography>
-          <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body, maxWidth: 680, mb: 2.5 }}>
-            Aquí lo hago al revés: prefiero enseñarte un flujo funcionando que un PDF con promesas. Construyo sobre tu plataforma, te dejo el código, y mido con tus datos reales. Si algo no lo sé, te lo digo. Si un dato no lo tengo, no me lo invento.
-          </Typography>
-          <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body, maxWidth: 680, mb: 4 }}>
-            No quiero ser tu proveedor de humo con siglas. Quiero ser el técnico que hace que tu tienda venda más, con procesos que corren solos detrás y que puedas mirar por dentro cuando quieras.
-          </Typography>
-          <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
-            <Box sx={{ width: 44, height: 44, borderRadius: 999, bgcolor: tokens.surface, border: `1px solid ${tokens.line}`, display: "grid", placeItems: "center" }}>
-              <Typography sx={{ fontFamily: fonts.serif, fontSize: 18, fontWeight: 600, color: tokens.muted }}>OÁ</Typography>
-            </Box>
+      <Container sx={{ maxWidth: 1080 }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "300px 1fr" }, gap: { xs: 4, md: 7 }, alignItems: "start" }}>
+          <Reveal>
+            <FounderPhoto alt="Óscar Álvarez, fundador de SEOscar" caption="Óscar Álvarez · Premià de Mar" maxWidth={300} />
+          </Reveal>
+          <Reveal delay={0.08}>
             <Box>
-              <Typography sx={{ fontWeight: 700, color: tokens.ink }}>Oscar Álvarez</Typography>
-              <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted }}>fundador · SEOscar</Typography>
+              <Typography component="p" sx={{ fontFamily: fonts.serif, fontSize: { xs: 22, md: 30 }, lineHeight: 1.4, color: tokens.ink, mb: 3, letterSpacing: "-0.01em" }}>
+                Monté SEOscar porque me cansé de ver tiendas pagando un SaaS que no controlan y agencias que prometen números que no pueden sostener.
+              </Typography>
+              <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body, maxWidth: 680, mb: 2.5 }}>
+                Aquí lo hago al revés: prefiero enseñarte un flujo funcionando que un PDF con promesas. Construyo sobre tu plataforma, te dejo el código, y mido con tus datos reales. Si algo no lo sé, te lo digo. Si un dato no lo tengo, no me lo invento.
+              </Typography>
+              <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body, maxWidth: 680, mb: 4 }}>
+                No quiero ser tu proveedor de humo con siglas. Quiero ser el técnico que hace que tu tienda venda más, con procesos que corren solos detrás y que puedas mirar por dentro cuando quieras.
+              </Typography>
+              <Stack direction="row" spacing={2} sx={{ alignItems: "center", pt: 3, borderTop: `1px solid ${tokens.line}` }}>
+                <Box>
+                  <Typography sx={{ fontWeight: 700, color: tokens.ink }}>Óscar Álvarez</Typography>
+                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted }}>fundador · SEOscar</Typography>
+                </Box>
+              </Stack>
             </Box>
-          </Stack>
-        </Reveal>
+          </Reveal>
+        </Box>
       </Container>
     </Box>
   )
