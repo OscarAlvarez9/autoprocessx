@@ -24,7 +24,7 @@ export default function QuickAnswers({ title, intro, items, tag = "respuesta dir
           {items.map((it, i) => (
             <Box key={it.q} sx={{ gridColumn: { md: items.length % 2 === 1 && i === items.length - 1 && items.length > 1 ? "1 / -1" : "auto" } }}>
             <Reveal delay={Math.min(i, 3) * 0.05}>
-              <Box component="article" sx={{ height: "100%", bgcolor: tokens.win, border: `1px solid ${tokens.line}`, borderRadius: 2.5, p: { xs: 3, md: 3.5 }, display: "grid", gridTemplateColumns: "auto 1fr", columnGap: 2.25, alignItems: "start" }}>
+              <Box component="article" sx={{ height: "100%", bgcolor: tokens.win, border: `1px solid ${tokens.line}`, borderRadius: 2.5, p: { xs: 3, md: 3.5 }, display: "grid", gridTemplateColumns: { xs: "1fr", sm: "52px 1fr" }, columnGap: 2, rowGap: 1, alignItems: "start" }}>
                 <Typography aria-hidden sx={{ fontFamily: fonts.serif, fontStyle: "italic", fontSize: { xs: 30, md: 36 }, lineHeight: 1, color: tokens.petrol, pt: 0.25 }}>
                   {String(i + 1).padStart(2, "0")}
                 </Typography>
