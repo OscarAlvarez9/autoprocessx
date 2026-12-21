@@ -10,9 +10,9 @@ import Button from "@mui/material/Button"
 import Accordion from "@mui/material/Accordion"
 import AccordionSummary from "@mui/material/AccordionSummary"
 import AccordionDetails from "@mui/material/AccordionDetails"
-import { motion, useReducedMotion } from "motion/react"
+import { motion } from "motion/react"
 import { tokens, fonts } from "@/lib/mui/theme"
-import { SiteHeader, SiteFooter, StatementBand, DiagnosticoCTA, Reveal, HeroReveal, Crumbs, Blueprint, ArtifactWindow } from "@/components/mui/shared"
+import { SiteHeader, SiteFooter, StatementBand, DiagnosticoCTA, Reveal, HeroReveal, Crumbs, Blueprint, ArtifactWindow, useReducedMotionSafe } from "@/components/mui/shared"
 import FeaturedCases from "@/components/mui/FeaturedCases"
 import QuickAnswers from "@/components/mui/QuickAnswers"
 import { RESPUESTAS } from "@/lib/respuestas"
@@ -85,9 +85,10 @@ function Star() {
 // Mock del pack local de Google: tu negocio el primero cuando te buscan cerca.
 // Mismo lenguaje que el resto de artefactos del sitio (chat del agente, tienda).
 function LocalPack() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
+  // Ventana más alta en móvil: con 4:3 el contenido no cabía a 320-390 px y se montaba.
   return (
-    <ArtifactWindow tag="google · resultados locales" ratio="4 / 3">
+    <ArtifactWindow tag="google · resultados locales" ratio={{ narrow: "1 / 1", xs: "6 / 5", sm: "4 / 3" }}>
       <Box sx={{ height: "100%", display: "flex", flexDirection: "column", gap: 1.25 }}>
         {/* barra de búsqueda */}
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, border: `1px solid ${tokens.line}`, borderRadius: 999, bgcolor: tokens.win, px: 1.5, py: 0.9 }}>
@@ -109,18 +110,18 @@ function LocalPack() {
                 <Typography sx={{ fontSize: 13, fontWeight: r.top ? 700 : 600, color: tokens.ink, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.name}</Typography>
                 <Stack direction="row" spacing={0.6} sx={{ alignItems: "center", mt: 0.15 }}>
                   {r.rating && <Star />}
-                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted, whiteSpace: "nowrap" }}>{r.rating ? `${r.rating} · ${r.meta}` : r.meta}</Typography>
+                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, whiteSpace: "nowrap" }}>{r.rating ? `${r.rating} · ${r.meta}` : r.meta}</Typography>
                 </Stack>
               </Box>
               {r.top && (
                 <Box sx={{ flexShrink: 0, bgcolor: `${tokens.petrol}14`, border: `1px solid ${tokens.petrol}33`, borderRadius: 999, px: 1, py: 0.3 }}>
-                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, fontWeight: 700, color: tokens.petrol }}>en el mapa</Typography>
+                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 700, color: tokens.petrol }}>en el mapa</Typography>
                 </Box>
               )}
             </Box>
           ))}
         </Stack>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.muted }}>el pack local de Google · donde se decide la llamada</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted }}>el pack local de Google · donde se decide la llamada</Typography>
       </Box>
     </ArtifactWindow>
   )
@@ -131,8 +132,11 @@ function Hero() {
     <Box component="section" sx={{ position: "relative", overflow: "hidden", borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Blueprint />
       <Container sx={{ position: "relative", zIndex: 1, pt: { xs: 5, md: 6 }, pb: { xs: 8, md: 11 } }}>
-        <Crumbs items={[{ label: "SEO local en Catalunya", href: "/seo-catalunya" }, { label: "Maresme" }]} />
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.08fr 0.92fr" }, gap: { xs: 5, md: 8 }, alignItems: "center", mt: { xs: 2, md: 3 } }}>
+        {/* Crumbs ya trae su Container: sin anular el margen, las migas salían con doble sangría. */}
+        <Box sx={{ mx: { xs: -2, sm: -3 } }}>
+          <Crumbs items={[{ label: "SEO local en Catalunya", href: "/seo-catalunya" }, { label: "Maresme" }]} />
+        </Box>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1.08fr 0.92fr" }, gap: { xs: 5, md: 8 }, alignItems: "center", mt: { xs: 2, md: 3 } }}>
           <HeroReveal>
             <Box>
               <Typography variant="h1" sx={{ fontSize: { xs: 34, sm: 46, md: 56 }, letterSpacing: "-0.025em", color: tokens.ink, mb: 3 }}>
@@ -174,7 +178,7 @@ function Hago() {
         <Stack>
           {HAGO.map(([t, d], i) => (
             <Reveal key={t} delay={i * 0.05}>
-              <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "0.9fr 1.1fr" }, gap: { xs: 1, sm: 4 }, py: { xs: 3, md: 3.5 }, borderTop: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` }}>
+              <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "0.9fr 1.1fr" }, gap: { xs: 1, sm: 4 }, py: { xs: 3, md: 3.5 }, borderTop: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` }}>
                 <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: { xs: 20, md: 23 }, fontWeight: 600, color: tokens.ink }}>{t}</Typography>
                 <Typography variant="body1" sx={{ color: tokens.body }}>{d}</Typography>
               </Box>
@@ -199,7 +203,7 @@ function Trabajo() {
             Nada de humo ni de informes que acaban en un cajón. Así es trabajar conmigo, de principio a fin.
           </Typography>
         </Reveal>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr 1fr" }, gap: { xs: 4, md: 5 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1fr 1fr 1fr" }, gap: { xs: 4, md: 5 } }}>
           {TRABAJO.map(([t, d], i) => (
             <Reveal key={t} delay={i * 0.07}>
               <Box>
@@ -241,7 +245,7 @@ function Comarca() {
   return (
     <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Container>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.05fr 0.95fr" }, gap: { xs: 4, md: 7 }, alignItems: "center", mb: { xs: 6, md: 8 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1.05fr 0.95fr" }, gap: { xs: 4, md: 7 }, alignItems: "center", mb: { xs: 6, md: 8 } }}>
           <Reveal>
             <Box>
               <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, mb: 2.5, maxWidth: 560 }}>
@@ -261,7 +265,7 @@ function Comarca() {
             </Box>
           </Reveal>
         </Box>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "repeat(3, 1fr)" }, columnGap: { sm: 4, md: 5 }, rowGap: { xs: 4, md: 5 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "1fr 1fr", md: "repeat(3, 1fr)" }, columnGap: { sm: 4, md: 5 }, rowGap: { xs: 4, md: 5 } }}>
           {MUNICIPIOS.map((m) => (
             <Box key={m.id} component="article" sx={{ borderTop: `2px solid ${tokens.line}`, pt: 2.5 }}>
               <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: { xs: 20, md: 21 }, fontWeight: 600, color: tokens.ink, mb: 0.75 }}>{m.name}</Typography>

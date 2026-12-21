@@ -44,7 +44,7 @@ const faqSchema = {
       name: "¿Sobre qué plataformas trabajas?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Shopify, WooCommerce, PrestaShop, Magento y webs a medida. La auditoría se hace sobre tu tienda tal y como está, sin migrar nada.",
+        text: "Shopify, WooCommerce, PrestaShop y webs a medida. La auditoría se hace sobre tu tienda tal y como está, sin migrar nada.",
       },
     },
     {

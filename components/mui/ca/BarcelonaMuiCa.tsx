@@ -9,9 +9,9 @@ import Button from "@mui/material/Button"
 import Accordion from "@mui/material/Accordion"
 import AccordionSummary from "@mui/material/AccordionSummary"
 import AccordionDetails from "@mui/material/AccordionDetails"
-import { motion, useReducedMotion } from "motion/react"
+import { motion } from "motion/react"
 import { tokens, fonts } from "@/lib/mui/theme"
-import { SiteHeader, SiteFooter, StatementBand, DiagnosticoCTA, Reveal, HeroReveal, Crumbs, Blueprint, ArtifactWindow, PrimaryCTA } from "@/components/mui/shared"
+import { SiteHeader, SiteFooter, StatementBand, DiagnosticoCTA, Reveal, HeroReveal, Crumbs, Blueprint, ArtifactWindow, PrimaryCTA, useReducedMotionSafe } from "@/components/mui/shared"
 import FeaturedCases from "@/components/mui/FeaturedCases"
 import QuickAnswers from "@/components/mui/QuickAnswers"
 import { RESPUESTAS } from "@/lib/respuestas"
@@ -114,9 +114,10 @@ function Pin() {
 
 // Pack local de Google en Barcelona: tu negocio arriba cuando te buscan cerca.
 function LocalPack() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
+  // Ventana más alta en móvil: con 4:3 el contenido no cabía a 320-390 px y se montaba.
   return (
-    <ArtifactWindow tag="google maps · barcelona" ratio="4 / 3">
+    <ArtifactWindow tag="google maps · barcelona" ratio={{ narrow: "1 / 1", xs: "6 / 5", sm: "4 / 3" }}>
       <Box sx={{ height: "100%", display: "flex", flexDirection: "column", gap: 1.25 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, border: `1px solid ${tokens.line}`, borderRadius: 999, bgcolor: tokens.win, px: 1.5, py: 0.9 }}>
           <Box component="svg" viewBox="0 0 24 24" sx={{ width: 14, height: 14, flexShrink: 0 }} fill="none" stroke={tokens.muted} strokeWidth={2} strokeLinecap="round" aria-hidden>
@@ -136,13 +137,13 @@ function LocalPack() {
                 <Typography sx={{ fontSize: 13, fontWeight: r.top ? 700 : 600, color: tokens.ink, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.name}</Typography>
                 <Stack direction="row" spacing={0.6} sx={{ alignItems: "center", mt: 0.15 }}>
                   {r.top && <Pin />}
-                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.meta}</Typography>
+                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.meta}</Typography>
                 </Stack>
               </Box>
             </Box>
           ))}
         </Stack>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.muted }}>el pack local de Google · on es decideix la trucada</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted }}>el pack local de Google · on es decideix la trucada</Typography>
       </Box>
     </ArtifactWindow>
   )
@@ -153,8 +154,11 @@ function Hero() {
     <Box component="section" sx={{ position: "relative", overflow: "hidden", borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Blueprint />
       <Container sx={{ position: "relative", zIndex: 1, pt: { xs: 5, md: 6 }, pb: { xs: 8, md: 11 } }}>
-        <Crumbs items={[{ label: "SEO a Catalunya", href: "/seo-catalunya" }, { label: "Consultor SEO a Barcelona" }]} />
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.08fr 0.92fr" }, gap: { xs: 5, md: 8 }, alignItems: "center", mt: { xs: 2, md: 3 } }}>
+        {/* Crumbs ya trae su Container: sin anular el margen, las migas salían con doble sangría. */}
+        <Box sx={{ mx: { xs: -2, sm: -3 } }}>
+          <Crumbs items={[{ label: "SEO a Catalunya", href: "/seo-catalunya" }, { label: "Consultor SEO a Barcelona" }]} />
+        </Box>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1.08fr 0.92fr" }, gap: { xs: 5, md: 8 }, alignItems: "center", mt: { xs: 2, md: 3 } }}>
           <HeroReveal>
             <Box>
               <Typography variant="h1" sx={{ fontSize: { xs: 34, sm: 46, md: 56 }, letterSpacing: "-0.025em", color: tokens.ink, mb: 3 }}>
@@ -196,7 +200,7 @@ function Diferencia() {
         <Stack>
           {DIFERENCIA.map(([t, d], i) => (
             <Reveal key={t} delay={i * 0.05}>
-              <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "0.9fr 1.1fr" }, gap: { xs: 1, sm: 4 }, py: { xs: 3, md: 3.5 }, borderTop: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` }}>
+              <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "0.9fr 1.1fr" }, gap: { xs: 1, sm: 4 }, py: { xs: 3, md: 3.5 }, borderTop: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` }}>
                 <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: { xs: 20, md: 23 }, fontWeight: 600, color: tokens.ink }}>{t}</Typography>
                 <Typography variant="body1" sx={{ color: tokens.body }}>{d}</Typography>
               </Box>
@@ -221,7 +225,7 @@ function Servicios() {
             Quatre fronts amb un mateix objectiu: que et trobin els qui ja busquen el que vens, i que acabin comprant o trucant.
           </Typography>
         </Reveal>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: { xs: 4, md: 5 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1fr 1fr" }, gap: { xs: 4, md: 5 } }}>
           {SERVICIOS.map((s, i) => (
             <Reveal key={s.t} delay={(i % 2) * 0.06}>
               <Box sx={{ borderTop: `2px solid ${tokens.line}`, pt: 2.5 }}>
@@ -263,7 +267,7 @@ function Local() {
         <Stack>
           {LOCAL.map(([t, d], i) => (
             <Reveal key={t} delay={i * 0.05}>
-              <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "0.9fr 1.1fr" }, gap: { xs: 1, sm: 4 }, py: { xs: 3, md: 3.5 }, borderTop: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` }}>
+              <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "0.9fr 1.1fr" }, gap: { xs: 1, sm: 4 }, py: { xs: 3, md: 3.5 }, borderTop: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` }}>
                 <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: { xs: 20, md: 23 }, fontWeight: 600, color: tokens.ink }}>{t}</Typography>
                 <Typography variant="body1" sx={{ color: tokens.body }}>{d}</Typography>
               </Box>
@@ -288,7 +292,7 @@ function Metodo() {
             Quatre fases, sempre amb les teves dades reals. Tens el detall de cadascuna al <Box component={Link} href="/metodo" sx={linkSx}>meu mètode de treball</Box>.
           </Typography>
         </Reveal>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "repeat(4, 1fr)" }, gap: { xs: 4, md: 4 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "1fr 1fr", md: "repeat(4, 1fr)" }, gap: { xs: 4, md: 4 } }}>
           {METODO.map(([t, d], i) => (
             <Reveal key={t} delay={i * 0.07}>
               <Box>

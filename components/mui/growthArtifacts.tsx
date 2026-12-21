@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { motion, useReducedMotion } from "motion/react"
+import { motion, MotionConfig } from "motion/react"
+import { useReducedMotionSafe } from "@/components/mui/shared"
 import Box from "@mui/material/Box"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
@@ -12,16 +13,18 @@ import { useLocale } from "@/components/LocaleProvider"
 /* ---------- helpers ---------- */
 function Frame({ tag, right, minH, children }: { tag: string; right?: React.ReactNode; minH?: number; children: React.ReactNode }) {
   return (
-    <Paper elevation={2} sx={{ borderRadius: 3, overflow: "hidden", border: `1px solid ${tokens.lineSoft}`, bgcolor: tokens.win }}>
-      <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", px: 2, py: 1.25, borderBottom: `1px solid ${tokens.lineSoft}` }}>
-        <Stack direction="row" spacing={0.75}>
-          {[0, 1, 2].map((d) => <Box key={d} sx={{ width: 9, height: 9, borderRadius: 999, bgcolor: "#D8DAD6" }} />)}
+    <MotionConfig reducedMotion="user">
+      <Paper elevation={2} sx={{ borderRadius: 3, overflow: "hidden", border: `1px solid ${tokens.lineSoft}`, bgcolor: tokens.win }}>
+        <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", px: 2, py: 1.25, borderBottom: `1px solid ${tokens.lineSoft}` }}>
+          <Stack direction="row" spacing={0.75}>
+            {[0, 1, 2].map((d) => <Box key={d} sx={{ width: 9, height: 9, borderRadius: 999, bgcolor: "#D8DAD6" }} />)}
+          </Stack>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, width: 0, flexGrow: 1, minWidth: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{tag}</Typography>
+          {right && <Box sx={{ ml: "auto", flexShrink: 0 }}>{right}</Box>}
         </Stack>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted }}>{tag}</Typography>
-        {right && <Box sx={{ ml: "auto" }}>{right}</Box>}
-      </Stack>
-      <Box sx={{ minHeight: minH }}>{children}</Box>
-    </Paper>
+        <Box sx={{ minHeight: minH }}>{children}</Box>
+      </Paper>
+    </MotionConfig>
   )
 }
 
@@ -44,9 +47,10 @@ const SERP_OTHERS_CA = [
 const CLIMB_STEPS = [4, 3, 1, 0] // posición (índice) de tu tienda en cada paso
 
 export function RankClimb() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const ca = useLocale() === "ca"
-  const [step, setStep] = useState(reduce ? CLIMB_STEPS.length - 1 : 0)
+  const [stepRaw, setStep] = useState(0)
+  const step = reduce ? CLIMB_STEPS.length - 1 : stepRaw
 
   useEffect(() => {
     if (reduce) return
@@ -70,7 +74,7 @@ export function RankClimb() {
     }>
       <Box sx={{ p: 2 }}>
         <Box sx={{ border: `1px solid ${tokens.lineSoft}`, borderRadius: 1.5, px: 1.25, py: 0.75, mb: 1.5, bgcolor: "#FAFBFB" }}>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted }}>{ca ? "🔍 comprar rellotge automàtic" : "🔍 comprar reloj automático"}</Typography>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted }}>{ca ? "🔍 comprar rellotge automàtic" : "🔍 comprar reloj automático"}</Typography>
         </Box>
         <Stack spacing={0.75}>
           {rows.map((r, i) => (
@@ -85,16 +89,16 @@ export function RankClimb() {
                 bgcolor: r.me ? `${tokens.teal}0D` : tokens.win,
               }}
             >
-              <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: r.me ? tokens.teal : tokens.muted, width: 14 }}>{i + 1}</Typography>
+              <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: r.me ? tokens.teal : tokens.muted, width: 14 }}>{i + 1}</Typography>
               <Box sx={{ flex: 1, minWidth: 0 }}>
-                <Typography sx={{ fontSize: { xs: 11, sm: 12 }, fontWeight: r.me ? 700 : 500, color: r.me ? tokens.ink : tokens.muted, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.label}</Typography>
+                <Typography sx={{ fontSize: { xs: 12, sm: 12 }, fontWeight: r.me ? 700 : 500, color: r.me ? tokens.ink : tokens.muted, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.label}</Typography>
                 <Box sx={{ height: 4, mt: 0.5, borderRadius: 999, width: r.me ? "72%" : "56%", bgcolor: r.me ? `${tokens.teal}33` : tokens.surface }} />
               </Box>
-              {r.me && <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.teal, flexShrink: 0, display: { xs: "none", sm: "inline" } }}>{ca ? "↑ la teva fitxa" : "↑ tu ficha"}</Typography>}
+              {r.me && <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.teal, flexShrink: 0, display: { xs: "none", sm: "inline" } }}>{ca ? "↑ la teva fitxa" : "↑ tu ficha"}</Typography>}
             </Box>
           ))}
         </Stack>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted, mt: 1.5 }}>{ca ? `// SEO de producte + GEO · posicions il·lustratives, la dada real surt del diagnòstic` : `// SEO de producto + GEO · posiciones ilustrativas, el dato real sale del diagnóstico`}</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mt: 1.5 }}>{ca ? `// SEO de producte + GEO · posicions il·lustratives, la dada real surt del diagnòstic` : `// SEO de producto + GEO · posiciones ilustrativas, el dato real sale del diagnóstico`}</Typography>
       </Box>
     </Frame>
   )
@@ -115,9 +119,10 @@ const STAGES = [
 const STAGE_LABELS_CA = ["Visites", "Fitxa de producte", "Cistella", "Checkout", "Compra"]
 
 export function FunnelLeakFix() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const ca = useLocale() === "ca"
-  const [fixed, setFixed] = useState(reduce)
+  const [fixedRaw, setFixed] = useState(false)
+  const fixed = reduce || fixedRaw
 
   useEffect(() => {
     if (reduce) return
@@ -142,7 +147,7 @@ export function FunnelLeakFix() {
               <Box key={s.label}>
                 <Stack direction="row" sx={{ justifyContent: "space-between", mb: 0.4 }}>
                   <Typography sx={{ fontSize: 11.5, fontWeight: 600, color: tokens.ink }}>{ca ? STAGE_LABELS_CA[i] : s.label}</Typography>
-                  {leak && <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, fontWeight: 700, color: tokens.brick }}>{ca ? "fuita" : "fuga"}</Typography>}
+                  {leak && <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 700, color: tokens.brick }}>{ca ? "fuita" : "fuga"}</Typography>}
                 </Stack>
                 <Box sx={{ height: 12, borderRadius: 999, bgcolor: tokens.surface, overflow: "hidden" }}>
                   <Box
@@ -156,7 +161,7 @@ export function FunnelLeakFix() {
             )
           })}
         </Stack>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted, mt: 2 }}>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mt: 2 }}>
           {ca ? `// fitxes, cistella i checkout sense fricció · proporcions il·lustratives, no una promesa` : `// fichas, carrito y checkout sin fricción · proporciones ilustrativas, no una promesa`}
         </Typography>
       </Box>

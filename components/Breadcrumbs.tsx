@@ -36,16 +36,16 @@ export default function Breadcrumbs({ items, className = "" }: BreadcrumbsProps)
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
             <nav aria-label="Breadcrumb" className={`flex items-center ${className}`}>
-                <ol className="flex flex-wrap items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.3em]">
+                <ol className="flex flex-wrap items-center gap-x-2 gap-y-3 text-[11.5px] font-bold uppercase tracking-[0.12em]">
                     {trail.map((item, i) => {
                         const isLast = i === trail.length - 1
                         return (
-                            <li key={`${item.label}-${i}`} className="flex items-center gap-1.5">
+                            <li key={`${item.label}-${i}`} className="flex min-w-0 items-center gap-2">
                                 {i > 0 && <ChevronRight className="h-3 w-3 text-zinc-400" />}
                                 {isLast || !item.href ? (
                                     <span
                                         aria-current={isLast ? "page" : undefined}
-                                        className="text-[#09090B] truncate max-w-[200px] md:max-w-none"
+                                        className="text-[#09090B] truncate max-w-[220px] md:max-w-none"
                                     >
                                         {i === 0 && <Home className="h-3 w-3 inline-block mr-1.5 -mt-0.5" />}
                                         {item.label}
@@ -53,7 +53,7 @@ export default function Breadcrumbs({ items, className = "" }: BreadcrumbsProps)
                                 ) : (
                                     <Link
                                         href={item.href}
-                                        className="text-zinc-500 hover:text-accent transition-colors flex items-center gap-1.5"
+                                        className="relative text-zinc-500 hover:text-accent transition-colors flex items-center gap-1.5 after:absolute after:inset-x-0 after:-inset-y-3.5 after:content-['']"
                                     >
                                         {i === 0 && <Home className="h-3 w-3" />}
                                         {item.label}

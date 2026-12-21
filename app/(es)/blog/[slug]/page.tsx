@@ -126,26 +126,24 @@ export default async function BlogPostPage({ params }: Params) {
             <SiteHeader />
             <JsonLd data={articleSchema} />
 
-            <article className="relative pt-10 pb-16 md:pt-14 md:pb-24 overflow-hidden">
-                <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#013E37]/[0.05] blur-[160px] rounded-full pointer-events-none" />
-
-                <div className="container relative z-10 px-6 mx-auto max-w-3xl">
+            <article className="relative pt-8 pb-16 md:pt-14 md:pb-24 overflow-hidden">
+                <div className="container relative z-10 px-5 sm:px-6 mx-auto max-w-3xl">
                     <Breadcrumbs
                         items={[
                             { label: "Blog", href: "/blog" },
                             { label: cat.name, href: `/blog/categoria/${cat.slug}` },
                             { label: post.title },
                         ]}
-                        className="mb-10 md:mb-12"
+                        className="mb-8 md:mb-12"
                     />
 
                     {/* Category & meta */}
-                    <div className="flex flex-wrap items-center gap-3 mb-6 text-[10px] font-black uppercase tracking-[0.3em] text-[#5E6B63]">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-3 mb-6 text-xs font-black uppercase tracking-[0.18em] text-[#5E6B63]">
                         <Link
                             href={`/blog/categoria/${cat.slug}`}
-                            className={`inline-flex items-center gap-2 px-3 py-1 rounded-full backdrop-blur-md ${accentBg[cat.accent]} ${accentText[cat.accent]}`}
+                            className={`relative inline-flex items-center gap-2 px-3 py-1.5 rounded-full after:absolute after:inset-x-0 after:-inset-y-2 after:content-[''] ${accentBg[cat.accent]} ${accentText[cat.accent]}`}
                         >
-                            <span className={`h-1.5 w-1.5 rounded-full ${accentDot[cat.accent]} animate-pulse`} />
+                            <span className={`h-1.5 w-1.5 rounded-full ${accentDot[cat.accent]} motion-safe:animate-pulse`} />
                             {cat.name}
                         </Link>
                         <time dateTime={post.date}>{formatDate(post.date)}</time>
@@ -156,23 +154,23 @@ export default async function BlogPostPage({ params }: Params) {
                     </div>
 
                     {/* Title */}
-                    <h1 className="text-3xl md:text-5xl lg:text-6xl font-[family-name:var(--font-fraunces)] font-semibold tracking-[-0.025em] leading-[1.05] text-[#14201D] mb-6">
+                    <h1 className="text-[31px] md:text-5xl lg:text-6xl font-[family-name:var(--font-fraunces)] font-semibold tracking-[-0.025em] leading-[1.1] md:leading-[1.05] text-pretty text-[#14201D] mb-5 md:mb-6">
                         {post.title}
                     </h1>
 
                     {/* Excerpt */}
-                    <p className="text-lg md:text-xl text-[#26332F] font-medium leading-relaxed mb-10 max-w-2xl">
+                    <p className="text-lg md:text-xl text-[#26332F] font-medium leading-[1.6] mb-8 md:mb-10 max-w-2xl">
                         {post.excerpt}
                     </p>
 
                     {/* Tags */}
                     {post.tags.length > 0 && (
-                        <div className="flex flex-wrap gap-1.5 mb-12">
+                        <div className="flex flex-wrap gap-2 mb-10 md:mb-12">
                             {post.tags.map((tag) => (
                                 <Badge
                                     key={tag}
                                     variant="outline"
-                                    className="bg-[#F1EEE1] border-[#E1DCCB] text-[#26332F] px-2.5 py-1 rounded text-[9px] font-black uppercase tracking-[0.2em]"
+                                    className="bg-[#F1EEE1] border-[#E1DCCB] text-[#26332F] px-2.5 py-1 rounded text-[11.5px] font-bold uppercase tracking-[0.12em]"
                                 >
                                     {tag}
                                 </Badge>
@@ -195,7 +193,7 @@ export default async function BlogPostPage({ params }: Params) {
                     )}
 
                     {/* Body — Contentful rich text or long text or seed HTML or placeholder */}
-                    <div className="max-w-none">
+                    <div className="max-w-none break-words">
                         {body && typeof body === "object" && Array.isArray((body as { content?: unknown[] }).content) ? (
                             // eslint-disable-next-line @typescript-eslint/no-explicit-any
                             <RichText document={body as any} />
@@ -204,7 +202,7 @@ export default async function BlogPostPage({ params }: Params) {
                                 {body.split(/\n{2,}/).map((para, i) => (
                                     <p
                                         key={i}
-                                        className="text-[#26332F] text-base md:text-lg font-medium leading-relaxed whitespace-pre-line"
+                                        className="text-[#26332F] text-[17px] md:text-lg font-medium leading-[1.7] whitespace-pre-line"
                                     >
                                         {para}
                                     </p>
@@ -229,7 +227,7 @@ export default async function BlogPostPage({ params }: Params) {
                         {/* DEV-ONLY debug panel — shows what Contentful actually returned */}
                         {debugFields && (
                             <div className="mt-8 rounded-2xl border border-red-500/30 bg-red-500/5 p-5 md:p-6">
-                                <p className="text-[#013E37] text-[10px] font-black uppercase tracking-[0.3em] mb-3">
+                                <p className="text-[#013E37] text-xs font-black uppercase tracking-[0.2em] mb-3">
                                     🔧 Debug · Fields recibidos de Contentful (solo en dev)
                                 </p>
                                 <p className="text-[#26332F] text-xs mb-4">
@@ -249,7 +247,7 @@ export default async function BlogPostPage({ params }: Params) {
                     {/* Servicio de la categoría: el siguiente paso natural para quien ha leído el post */}
                     <aside className="mt-16 rounded-2xl border border-[#013E37]/20 bg-[#013E37]/[0.04] p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-5 md:gap-8">
                         <div className="flex-1">
-                            <p className="text-[11px] font-mono font-medium uppercase tracking-wide text-[#013E37] mb-2">
+                            <p className="text-xs font-mono font-medium uppercase tracking-wide text-[#013E37] mb-2">
                                 {cat.service.label}
                             </p>
                             <p className="text-[#14201D] text-lg md:text-xl font-[family-name:var(--font-fraunces)] font-semibold leading-snug">
@@ -257,7 +255,7 @@ export default async function BlogPostPage({ params }: Params) {
                             </p>
                         </div>
                         <Link href={cat.service.href} className="shrink-0">
-                            <Button className="h-11 px-5 rounded-xl bg-[#013E37] hover:bg-[#012A25] text-[#FAF8F0] text-xs font-black uppercase tracking-[0.2em] flex items-center gap-2">
+                            <Button className="w-full md:w-auto h-11 px-5 rounded-xl bg-[#013E37] hover:bg-[#012A25] text-[#FAF8F0] text-xs font-black uppercase tracking-[0.2em] flex items-center gap-2">
                                 Ver el servicio
                                 <ArrowRight className="h-3.5 w-3.5" />
                             </Button>
@@ -267,13 +265,13 @@ export default async function BlogPostPage({ params }: Params) {
                     {/* Footer nav */}
                     <div className="mt-10 pt-8 border-t border-[#E1DCCB] flex flex-col sm:flex-row gap-3 justify-between">
                         <Link href={`/blog/categoria/${cat.slug}`}>
-                            <Button className="h-11 px-5 rounded-xl bg-[#F1EEE1] border border-[#E1DCCB] hover:border-[#013E37]/40 hover:bg-[#013E37]/10 text-[#14201D] text-xs font-black uppercase tracking-[0.2em] flex items-center gap-2">
+                            <Button className="w-full sm:w-auto h-11 px-5 rounded-xl bg-[#F1EEE1] border border-[#E1DCCB] hover:border-[#013E37]/40 hover:bg-[#013E37]/10 text-[#14201D] text-xs font-black uppercase tracking-[0.2em] flex items-center gap-2">
                                 <ArrowLeft className="h-3.5 w-3.5" />
                                 Más en {cat.name}
                             </Button>
                         </Link>
                         <Link href="/blog">
-                            <Button className="h-11 px-5 rounded-xl bg-[#013E37]/10 border border-[#013E37]/40 hover:bg-[#013E37]/20 text-[#013E37] text-xs font-black uppercase tracking-[0.2em] flex items-center gap-2">
+                            <Button className="w-full sm:w-auto h-11 px-5 rounded-xl bg-[#013E37]/10 border border-[#013E37]/40 hover:bg-[#013E37]/20 text-[#013E37] text-xs font-black uppercase tracking-[0.2em] flex items-center gap-2">
                                 Todos los artículos
                                 <ArrowRight className="h-3.5 w-3.5" />
                             </Button>
@@ -285,14 +283,8 @@ export default async function BlogPostPage({ params }: Params) {
             {/* Related */}
             {related.length > 0 && (
                 <section className="relative py-16 md:py-20 border-t border-[#E1DCCB]">
-                    <div className="container px-6 mx-auto max-w-6xl">
+                    <div className="container px-5 sm:px-6 mx-auto max-w-6xl">
                         <div className="text-center max-w-3xl mx-auto mb-10">
-                            <div className={`inline-flex items-center gap-3 px-4 py-1.5 rounded-full backdrop-blur-md mb-5 ${accentBg[cat.accent]}`}>
-                                <span className={`h-2 w-2 rounded-full ${accentDot[cat.accent]} animate-pulse`} />
-                                <span className={`text-[10px] font-black uppercase tracking-[0.3em] ${accentText[cat.accent]}`}>
-                                    Más en {cat.name}
-                                </span>
-                            </div>
                             <h2 className="text-2xl md:text-4xl font-[family-name:var(--font-fraunces)] font-semibold text-[#14201D] leading-[1.05] tracking-tight">
                                 Sigue leyendo.
                             </h2>
@@ -303,7 +295,7 @@ export default async function BlogPostPage({ params }: Params) {
                                 <Link key={p.slug} href={`/blog/${p.slug}`} className="group">
                                     <Card className="h-full bg-[#FEFDF9] border-[#E1DCCB] hover:bg-[#F1EEE1] hover:border-[#013E37]/30 rounded-2xl shadow-none transition-all">
                                         <CardHeader className="space-y-3 pt-5 px-5 pb-0">
-                                            <div className="flex items-center gap-2 text-[9px] font-black uppercase tracking-[0.25em] text-[#5E6B63]">
+                                            <div className="flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#5E6B63]">
                                                 <time dateTime={p.date}>{formatDate(p.date)}</time>
                                                 <span className="h-1 w-1 rounded-full bg-[#E1DCCB]" />
                                                 <span>{p.readingMinutes} min</span>
@@ -312,8 +304,8 @@ export default async function BlogPostPage({ params }: Params) {
                                                 {p.title}
                                             </CardTitle>
                                         </CardHeader>
-                                        <CardContent className="px-5 pb-5">
-                                            <p className="text-[#26332F] text-xs font-medium leading-relaxed line-clamp-3">
+                                        <CardContent className="px-5 pt-2 pb-5">
+                                            <p className="text-[#26332F] text-[15px] md:text-sm font-medium leading-relaxed line-clamp-3">
                                                 {p.excerpt}
                                             </p>
                                         </CardContent>

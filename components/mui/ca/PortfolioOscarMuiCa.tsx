@@ -57,10 +57,10 @@ function Nav() {
           Òscar Álvarez
         </Typography>
         <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-          <Typography component={Link} href="https://www.seoscar.com" target="_blank" rel="noopener noreferrer" sx={{ fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 600, color: tokens.muted, textDecoration: "none", px: 1.25, py: 0.5, border: `1px solid ${tokens.lineSoft}`, borderRadius: 999, "&:hover": { color: tokens.petrol, borderColor: tokens.petrol } }}>
+          <Typography component={Link} href="https://www.seoscar.com" target="_blank" rel="noopener noreferrer" sx={{ position: "relative", "&::after": { content: '""', position: "absolute", left: 0, right: 0, top: -8, bottom: -8 }, fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 600, color: tokens.muted, textDecoration: "none", px: 1.25, py: 0.5, border: `1px solid ${tokens.lineSoft}`, borderRadius: 999, "&:hover": { color: tokens.petrol, borderColor: tokens.petrol } }}>
             SEOscar ↗
           </Typography>
-          <Typography component="a" href={LINKEDIN} target="_blank" rel="noopener noreferrer" sx={{ fontFamily: fonts.mono, fontSize: 12.5, fontWeight: 600, color: tokens.ink, textDecoration: "none", "&:hover": { color: tokens.petrol } }}>
+          <Typography component="a" href={LINKEDIN} target="_blank" rel="noopener noreferrer" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, minHeight: 44, fontFamily: fonts.mono, fontSize: 12.5, fontWeight: 600, color: tokens.ink, textDecoration: "none", "&:hover": { color: tokens.petrol } }}>
             LinkedIn <Box component="span" sx={{ color: tokens.petrol }}>↗</Box>
           </Typography>
         </Stack>
@@ -84,10 +84,9 @@ function Hero() {
     <Box component="section" sx={{ position: "relative", overflow: "hidden", borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Blueprint />
       <Container sx={{ position: "relative", zIndex: 1, pt: { xs: 6, md: 8 }, pb: { xs: 7, md: 10 } }}>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.1fr 0.9fr" }, gap: { xs: 5, md: 7 }, alignItems: "center" }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1.1fr 0.9fr" }, gap: { xs: 5, md: 7 }, alignItems: "center" }}>
           <HeroReveal>
             <Box>
-              <Typography sx={{ fontFamily: fonts.mono, fontSize: 12.5, color: tokens.petrol, mb: 2 }}>seo · geo · automatització</Typography>
               <Typography variant="h1" sx={{ fontSize: { xs: 34, sm: 46, md: 56 }, letterSpacing: "-0.025em", lineHeight: 1.1, color: tokens.ink, mb: 3, maxWidth: 620 }}>
                 Consultor SEO <Box component="em" sx={{ fontStyle: "italic", color: tokens.petrol }}>360</Box>.
               </Typography>
@@ -102,7 +101,7 @@ function Hero() {
                   Escriu-me
                 </Button>
               </Stack>
-              <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", rowGap: 1 }}>
+              <Stack direction="row" sx={{ flexWrap: "wrap", columnGap: 1, rowGap: 1 }}>
                 {stats.map((t) => (
                   <Typography key={t} sx={{ fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 600, color: tokens.ink, px: 1.25, py: 0.5, borderRadius: 999, border: `1px solid ${tokens.line}`, bgcolor: tokens.win }}>{t}</Typography>
                 ))}
@@ -112,7 +111,6 @@ function Hero() {
           {flagship && (
             <Reveal delay={0.12}>
               <Box>
-                <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mb: 1.25 }}>cas destacat</Typography>
                 <BrandCaseCard name={flagship.client} vertical={caseVertical(flagship, "ca")} href={`/casos-de-exito/${flagship.slug}`} photo={casePhoto(flagship)} ratio="3 / 4" />
               </Box>
             </Reveal>
@@ -135,7 +133,7 @@ function GrupoProyectos({ title, sub, casos }: { title: string; sub: string; cas
         <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: { xs: 20, md: 24 }, fontWeight: 600, color: tokens.ink, mb: 0.5 }}>{title}</Typography>
         <Typography variant="body2" sx={{ color: tokens.muted, mb: { xs: 2.5, md: 3 } }}>{sub}</Typography>
       </Reveal>
-      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "repeat(3, 1fr)" }, gap: { xs: 2, md: 2.5 } }}>
+      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "1fr 1fr", md: "repeat(3, 1fr)" }, gap: { xs: 2, md: 2.5 } }}>
         {casos.map((c, i) => (
           <Reveal key={c.slug} delay={(i % 3) * 0.06}>
             <BrandCaseCard name={c.client} vertical={caseVertical(c, "ca")} href={`/casos-de-exito/${c.slug}`} photo={casePhoto(c)} ratio="4 / 5" />
@@ -192,7 +190,7 @@ function Fortalezas() {
             En què soc fort.
           </Typography>
         </Reveal>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: { xs: 3, md: 4 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1fr 1fr" }, gap: { xs: 3, md: 4 } }}>
           {FORTALEZAS.map(([t, d], i) => (
             <Reveal key={t} delay={(i % 2) * 0.06}>
               <Box sx={{ borderTop: `2px solid ${tokens.line}`, pt: 2.5 }}>
@@ -217,15 +215,15 @@ function Formacion() {
             Formació.
           </Typography>
           <Stack spacing={3}>
-            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "0.32fr 0.68fr" }, gap: { xs: 0.5, sm: 3 }, py: 2.5, borderTop: `1px solid ${tokens.lineSoft}` }}>
+            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "0.32fr 0.68fr" }, gap: { xs: 0.5, sm: 3 }, py: 2.5, borderTop: `1px solid ${tokens.lineSoft}` }}>
               <Typography sx={{ fontFamily: fonts.mono, fontSize: 12.5, color: tokens.muted }}>màster</Typography>
               <Typography variant="body1" sx={{ color: tokens.body, fontWeight: 600 }}>Big Data, en paral·lel als anys de SEO i GEO en actiu.</Typography>
             </Box>
-            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "0.32fr 0.68fr" }, gap: { xs: 0.5, sm: 3 }, py: 2.5, borderTop: `1px solid ${tokens.lineSoft}` }}>
+            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "0.32fr 0.68fr" }, gap: { xs: 0.5, sm: 3 }, py: 2.5, borderTop: `1px solid ${tokens.lineSoft}` }}>
               <Typography sx={{ fontFamily: fonts.mono, fontSize: 12.5, color: tokens.muted }}>estudis</Typography>
               <Typography variant="body1" sx={{ color: tokens.body, fontWeight: 600 }}>Màrqueting digital i xarxes socials, per baixar l&apos;estratègia al detall de producte i de marca.</Typography>
             </Box>
-            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "0.32fr 0.68fr" }, gap: { xs: 0.5, sm: 3 }, py: 2.5, borderTop: `1px solid ${tokens.lineSoft}`, borderBottom: `1px solid ${tokens.lineSoft}` }}>
+            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "0.32fr 0.68fr" }, gap: { xs: 0.5, sm: 3 }, py: 2.5, borderTop: `1px solid ${tokens.lineSoft}`, borderBottom: `1px solid ${tokens.lineSoft}` }}>
               <Typography sx={{ fontFamily: fonts.mono, fontSize: 12.5, color: tokens.muted }}>autodidacte</Typography>
               <Typography variant="body1" sx={{ color: tokens.body, fontWeight: 600 }}>Machine learning, prompting i arquitectura d&apos;agents, estudiats i aplicats des que va sortir ChatGPT.</Typography>
             </Box>
@@ -245,7 +243,7 @@ function StackTecnico() {
           <Typography variant="h2" sx={{ fontSize: { xs: 26, md: 38 }, color: tokens.ink, mb: { xs: 3, md: 4 }, maxWidth: 620 }}>
             Stack.
           </Typography>
-          <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", rowGap: 1 }}>
+          <Stack direction="row" sx={{ columnGap: 1, flexWrap: "wrap", rowGap: 1 }}>
             {stack.map((s) => (
               <Typography key={s} sx={{ fontFamily: fonts.mono, fontSize: 12.5, color: tokens.body, px: 1.5, py: 0.6, borderRadius: 999, border: `1px solid ${tokens.line}`, bgcolor: tokens.win }}>{s}</Typography>
             ))}
@@ -272,10 +270,10 @@ function CierreFooter() {
             <Button component="a" href={LINKEDIN} target="_blank" rel="noopener noreferrer" variant="contained" color="primary" sx={{ borderRadius: 2, width: { xs: "100%", sm: "auto" } }}>
               Connecta a LinkedIn <Box component="span" sx={{ ml: 0.75 }}>↗</Box>
             </Button>
-            <Typography component="a" href={`mailto:${EMAIL}`} sx={{ fontFamily: fonts.mono, fontSize: 14, color: tokens.body, textDecoration: "none", "&:hover": { color: tokens.petrol } }}>{EMAIL}</Typography>
+            <Typography component="a" href={`mailto:${EMAIL}`} sx={{ display: "inline-flex", alignItems: "center", minHeight: 44, fontFamily: fonts.mono, fontSize: 14, color: tokens.body, textDecoration: "none", "&:hover": { color: tokens.petrol } }}>{EMAIL}</Typography>
           </Stack>
         </Reveal>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted, mt: { xs: 6, md: 8 } }}>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mt: { xs: 6, md: 8 } }}>
           Òscar Álvarez · Sant Andreu de Llavaneres, Barcelona · portfolio personal, no indexat
         </Typography>
       </Container>

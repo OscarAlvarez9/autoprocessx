@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react"
 import Link from "@/components/LocaleLink"
-import { useReducedMotion } from "motion/react"
+import { useReducedMotionSafe } from "@/components/mui/shared"
 import Box from "@mui/material/Box"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
@@ -28,7 +28,7 @@ function PlatformLogos() {
       {PLATFORMS.map((p) => (
         <Stack key={p.name} direction="row" spacing={1}
           {...(p.href ? { component: Link, href: p.href } : {})}
-          sx={{ alignItems: "center", textDecoration: "none", ...(p.href ? { "&:hover .plat-name": { color: tokens.ink } } : {}) }}>
+          sx={{ alignItems: "center", textDecoration: "none", py: 1.25, my: -1.25, ...(p.href ? { "&:hover .plat-name": { color: tokens.ink } } : {}) }}>
           {p.path ? (
             <Box component="svg" viewBox="0 0 24 24" sx={{ width: { xs: 18, md: 24 }, height: { xs: 18, md: 24 } }} aria-hidden>
               <path d={p.path} fill={`#${p.hex}`} />
@@ -71,7 +71,7 @@ function CredentialRow() {
 // con arrastre nativo. La lista va duplicada para que el bucle sea continuo;
 // la copia queda oculta a lectores de pantalla.
 export default function ClientShowcase() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const locale = useLocale()
   const trackRef = useRef<HTMLDivElement>(null)
   const pausedRef = useRef(false)
@@ -88,38 +88,59 @@ export default function ClientShowcase() {
   const known = new Set(allCaseSlugs())
   const casos = ORDER.filter((s) => known.has(s)).map((s) => getCase(s, locale)).filter(Boolean) as Caso[]
 
-  // Ancho de un set completo (distancia entre una card y su duplicado).
-  const setWidth = () => {
-    const el = trackRef.current
-    const loopStart = el?.querySelector<HTMLElement>("[data-loop-start]")
-    const first = el?.querySelector<HTMLElement>("[data-card]")
-    return loopStart && first ? loopStart.offsetLeft - first.offsetLeft : 0
-  }
-
+  // Desfile automático. Solo corre mientras el carrusel está en pantalla, y el
+  // ancho del set (distancia entre una card y su duplicado) se mide una vez y
+  // al cambiar de tamaño, no en cada frame: leer offsetLeft justo después de
+  // escribir scrollLeft forzaba un layout por frame y bloqueaba el hilo
+  // principal durante la carga.
   useEffect(() => {
     if (reduce) return
     const el = trackRef.current
     if (!el) return
+    let setW = 0
+    const measure = () => {
+      const loopStart = el.querySelector<HTMLElement>("[data-loop-start]")
+      const first = el.querySelector<HTMLElement>("[data-card]")
+      setW = loopStart && first ? loopStart.offsetLeft - first.offsetLeft : 0
+    }
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
     let raf = 0
-    let last = performance.now()
+    let running = false
+    let last = 0
     // Posición flotante propia: asignar scrollLeft fraccional en cada frame da
     // un desfile subpíxel fluido, sin el tembleque de avanzar de 1px en 1px.
-    let pos = el.scrollLeft
+    let pos = 0
     const tick = (now: number) => {
-      const dt = Math.min(now - last, 80) / 1000
+      const dt = last ? Math.min(now - last, 80) / 1000 : 0
       last = now
       if (pausedRef.current) {
         pos = el.scrollLeft
       } else {
         pos += AUTO_SPEED * dt
-        const w = setWidth()
-        if (w > 0 && pos >= w) pos -= w
+        if (setW > 0 && pos >= setW) pos -= setW
         el.scrollLeft = pos
       }
       raf = requestAnimationFrame(tick)
     }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !running) {
+        running = true
+        last = 0
+        pos = el.scrollLeft
+        raf = requestAnimationFrame(tick)
+      } else if (!entry.isIntersecting && running) {
+        running = false
+        cancelAnimationFrame(raf)
+      }
+    })
+    io.observe(el)
+    return () => {
+      cancelAnimationFrame(raf)
+      io.disconnect()
+      ro.disconnect()
+    }
   }, [reduce])
 
   const pause = () => {
@@ -148,13 +169,13 @@ export default function ClientShowcase() {
 
   return (
     <Box component="section" sx={{ py: { xs: 5, md: 7 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
-      <Box sx={{ mb: { xs: 4, md: 5 }, px: { xs: 3, md: "max(24px, calc((100vw - 1120px) / 2 + 24px))" } }}>
+      <Box sx={{ mb: { xs: 4, md: 5 }, px: { xs: 2, sm: 3, md: "max(24px, calc((100vw - 1120px) / 2 + 24px))" } }}>
         <PlatformLogos />
         <Box sx={{ mt: { xs: 1.5, md: 2 } }}>
           <CredentialRow />
         </Box>
       </Box>
-      <Box sx={{ mb: { xs: 2.5, md: 3 }, px: { xs: 3, md: "max(24px, calc((100vw - 1120px) / 2 + 24px))" } }}>
+      <Box sx={{ mb: { xs: 2.5, md: 3 }, px: { xs: 2, sm: 3, md: "max(24px, calc((100vw - 1120px) / 2 + 24px))" } }}>
         <Typography variant="h2" sx={{ fontSize: { xs: 24, md: 32 }, color: tokens.ink }}>{locale === "ca" ? "Projectes" : "Proyectos"}</Typography>
         <Typography variant="body1" sx={{ color: tokens.body, mt: 1 }}>{locale === "ca" ? "Botigues i plataformes on ja funciona aquesta enginyeria." : "Tiendas y plataformas donde ya corre esta ingeniería."}</Typography>
       </Box>
@@ -169,7 +190,7 @@ export default function ClientShowcase() {
         sx={{
           display: "flex",
           gap: 2,
-          px: { xs: 3, md: "max(24px, calc((100vw - 1120px) / 2 + 24px))" },
+          px: { xs: 2, sm: 3, md: "max(24px, calc((100vw - 1120px) / 2 + 24px))" },
           overflowX: "auto",
           overscrollBehaviorX: "contain",
           pb: 1,

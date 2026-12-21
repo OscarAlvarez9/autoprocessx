@@ -105,20 +105,20 @@ function CicloMes() {
     <Box sx={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: 1.25, py: { xs: 0.5, md: 1.5 } }}>
       <Box sx={{ display: "grid", gridTemplateColumns: "72px minmax(0, 1fr) auto", gap: 1.5, px: 1, pb: 0.5 }}>
         {["palanca", "acción del mes", "estado"].map((h) => (
-          <Typography key={h} sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted }}>{h}</Typography>
+          <Typography key={h} sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, sm: 10.5 }, color: tokens.muted }}>{h}</Typography>
         ))}
       </Box>
       {CICLO.map((r) => (
         <Box key={r.palanca} sx={{ display: "grid", gridTemplateColumns: "72px minmax(0, 1fr) auto", gap: 1.5, alignItems: "center", p: 1.25, borderRadius: 2, border: `1px solid ${tokens.lineSoft}`, bgcolor: tokens.paper }}>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 700, color: tokens.petrol }}>{r.palanca}</Typography>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, sm: 11.5 }, fontWeight: 700, color: tokens.petrol }}>{r.palanca}</Typography>
           <Typography sx={{ fontSize: { xs: 12.5, md: 13.5 }, fontWeight: 600, color: tokens.ink, lineHeight: 1.3 }}>{r.tarea}</Typography>
           <Box sx={{ px: 1, py: 0.4, borderRadius: 999, border: `1px solid ${tono[r.tono].c}44`, bgcolor: tono[r.tono].bg }}>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, fontWeight: 700, color: tono[r.tono].c, whiteSpace: "nowrap" }}>{r.estado}</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, sm: 10.5 }, fontWeight: 700, color: tono[r.tono].c, whiteSpace: "nowrap" }}>{r.estado}</Typography>
           </Box>
         </Box>
       ))}
       <Box sx={{ mt: 0.5, p: 1.25, borderRadius: 2, border: `1px dashed ${tokens.line}` }}>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted }}>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, sm: 11 }, color: tokens.muted }}>
           informe del mes · qué hice · qué cambió en los datos · qué toca después
         </Typography>
       </Box>
@@ -220,12 +220,12 @@ function Incluye() {
                       {p.items.map((it, i) => (
                         <Box component="li" key={it} sx={{ display: "grid", gridTemplateColumns: "18px minmax(0, 1fr)", gap: 1.25, py: 1.5, borderTop: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` }}>
                           <Box aria-hidden sx={{ width: 7, height: 7, mt: 1, borderRadius: 999, bgcolor: tokens.petrol }} />
-                          <Typography variant="body2" sx={{ color: tokens.body, maxWidth: 500 }}>{it}</Typography>
+                          <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: tokens.body, maxWidth: 500 }}>{it}</Typography>
                         </Box>
                       ))}
                     </Stack>
                     {p.n === "03" && (
-                      <Typography variant="body2" sx={{ color: tokens.body, mt: 2, maxWidth: 500 }}>
+                      <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: tokens.body, mt: 2, maxWidth: 500 }}>
                         Cuando el problema es el catálogo entero, el sistema completo está en{" "}
                         <Box component={Link} href="/servicios/automatizacion-gestion-productos" sx={linkSx}>automatización de la gestión de productos</Box>.
                       </Typography>
@@ -262,8 +262,8 @@ function Entregables() {
               <Box sx={{ position: "relative", pt: 3, borderTop: `2px solid ${tokens.line}` }}>
                 <Box aria-hidden sx={{ position: "absolute", top: "-5px", left: 0, width: 8, height: 8, borderRadius: 999, bgcolor: tokens.petrol }} />
                 <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.petrol, mb: 1 }}>{s.n}</Typography>
-                <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: 20, fontWeight: 600, color: tokens.ink, mb: 1 }}>{s.t}</Typography>
-                <Typography variant="body2" sx={{ color: tokens.body }}>{s.d}</Typography>
+                <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: 20, fontWeight: 600, lineHeight: 1.25, color: tokens.ink, mb: 1 }}>{s.t}</Typography>
+                <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: tokens.body }}>{s.d}</Typography>
               </Box>
             </Reveal>
           ))}
@@ -304,8 +304,8 @@ function ComoEmpieza() {
             <Reveal key={p.n} delay={i * 0.06}>
               <Box sx={{ p: { xs: 3, md: 3.5 }, borderRadius: 3, border: `1px solid ${tokens.line}`, bgcolor: tokens.win, height: "100%" }}>
                 <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.petrol, mb: 1 }}>{p.n}</Typography>
-                <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: 20, fontWeight: 600, color: tokens.ink, mb: 1 }}>{p.t}</Typography>
-                <Typography variant="body2" sx={{ color: tokens.body }}>{p.d}</Typography>
+                <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: 20, fontWeight: 600, lineHeight: 1.25, color: tokens.ink, mb: 1 }}>{p.t}</Typography>
+                <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: tokens.body }}>{p.d}</Typography>
               </Box>
             </Reveal>
           ))}
@@ -342,7 +342,7 @@ function Cifra({ value, label }: { value: string; label: string }) {
   return (
     <Box sx={{ pt: 1.5, borderTop: `1px solid ${tokens.line}` }}>
       <Typography sx={{ fontFamily: fonts.serif, fontSize: { xs: 28, md: 34 }, fontWeight: 600, color: tokens.ink, lineHeight: 1.1 }}>{value}</Typography>
-      <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mt: 0.5 }}>{label}</Typography>
+      <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, sm: 11.5 }, color: tokens.muted, mt: 0.5 }}>{label}</Typography>
     </Box>
   )
 }
@@ -365,7 +365,7 @@ function Prueba() {
             </Reveal>
             <Reveal delay={0.08}>
               <Box>
-                <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: { xs: 22, md: 26 }, fontWeight: 600, color: tokens.ink, mb: 1.5 }}>
+                <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: { xs: 22, md: 26 }, fontWeight: 600, lineHeight: 1.25, color: tokens.ink, mb: 1.5 }}>
                   marea.es: relojes y joyería en WooCommerce
                 </Typography>
                 <Typography variant="body1" sx={{ color: tokens.body, mb: 3, maxWidth: 560 }}>
@@ -376,7 +376,7 @@ function Prueba() {
                   <Cifra value="25" label="automatizaciones en n8n" />
                   <Cifra value="9.500" label="escrituras (aprox.), cero errores" />
                 </Box>
-                <Button component={Link} href="/casos-de-exito/marea-es" sx={{ color: tokens.ink, fontWeight: 700, px: 0, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
+                <Button component={Link} href="/casos-de-exito/marea-es" sx={{ color: tokens.ink, fontWeight: 700, px: 0, minHeight: 44, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
                   Ver el caso de marea.es <Box component="span" sx={{ color: tokens.petrol, ml: 0.5 }}>↗</Box>
                 </Button>
               </Box>
@@ -387,7 +387,7 @@ function Prueba() {
           <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.2fr 0.8fr" }, gap: { xs: 4, md: 6 }, alignItems: "center" }}>
             <Box sx={{ order: { xs: 1, md: 0 } }}>
               <Reveal>
-                <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: { xs: 22, md: 26 }, fontWeight: 600, color: tokens.ink, mb: 1.5 }}>
+                <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: { xs: 22, md: 26 }, fontWeight: 600, lineHeight: 1.25, color: tokens.ink, mb: 1.5 }}>
                   Farmacia García del Cerro: parafarmacia en Shopify
                 </Typography>
                 <Typography variant="body1" sx={{ color: tokens.body, mb: 3, maxWidth: 560 }}>
@@ -397,7 +397,7 @@ function Prueba() {
                   <Cifra value="TOP 20" label="farmacias de España en visibilidad orgánica" />
                   <Cifra value="+5.000" label="referencias en el catálogo" />
                 </Box>
-                <Button component={Link} href="/casos-de-exito/farmacia-garcia-del-cerro" sx={{ color: tokens.ink, fontWeight: 700, px: 0, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
+                <Button component={Link} href="/casos-de-exito/farmacia-garcia-del-cerro" sx={{ color: tokens.ink, fontWeight: 700, px: 0, minHeight: 44, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
                   Ver el caso de la farmacia <Box component="span" sx={{ color: tokens.petrol, ml: 0.5 }}>↗</Box>
                 </Button>
               </Reveal>
@@ -433,10 +433,10 @@ function Plataformas() {
                 href={href}
                 sx={{ display: "block", textDecoration: "none", p: { xs: 3, md: 3.5 }, borderRadius: 3, border: `1px solid ${tokens.line}`, bgcolor: tokens.win, height: "100%", transition: "border-color .2s", "&:hover": { borderColor: tokens.petrol } }}
               >
-                <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: 22, fontWeight: 600, color: tokens.ink, mb: 1 }}>
+                <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: 22, fontWeight: 600, lineHeight: 1.25, color: tokens.ink, mb: 1 }}>
                   {t} <Box component="span" sx={{ color: tokens.petrol, fontSize: 16 }}>↗</Box>
                 </Typography>
-                <Typography variant="body2" sx={{ color: tokens.body }}>{d}</Typography>
+                <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: tokens.body }}>{d}</Typography>
               </Box>
             </Reveal>
           ))}
@@ -458,7 +458,7 @@ function Faq({ faqs }: { faqs: CrecimientoFaq[] }) {
         {faqs.map((f, i) => (
           <Accordion key={i} disableGutters elevation={0} sx={{ bgcolor: "transparent", borderBottom: `1px solid ${tokens.lineSoft}`, "&:before": { display: "none" } }}>
             <AccordionSummary sx={{ px: 0 }}>
-              <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: { xs: 17, md: 19 }, fontWeight: 600, color: tokens.ink }}>{f.q}</Typography>
+              <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: { xs: 17, md: 19 }, fontWeight: 600, lineHeight: 1.25, color: tokens.ink }}>{f.q}</Typography>
             </AccordionSummary>
             <AccordionDetails sx={{ px: 0, pb: 3 }}>
               <Typography variant="body1" sx={{ color: tokens.body }}>{f.a}</Typography>

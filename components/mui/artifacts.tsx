@@ -3,14 +3,14 @@
 // Artefactos "reales" hechos a mano con SVG + motion. La gracia no es una
 // librería mágica: es craft con motion (Framer Motion) sobre lienzo claro.
 import { useState } from "react"
-import { motion, useReducedMotion } from "motion/react"
+import { motion } from "motion/react"
 import Box from "@mui/material/Box"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
 import Paper from "@mui/material/Paper"
 import { siShopify, siWoocommerce } from "simple-icons"
 import { tokens, fonts } from "@/lib/mui/theme"
-import { ArtifactWindow } from "@/components/mui/shared"
+import { ArtifactWindow, useReducedMotionSafe } from "@/components/mui/shared"
 import { useLocale } from "@/components/LocaleProvider"
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -21,7 +21,7 @@ const draw = (reduce: boolean | null): any =>
 
 /* ---- Chart ROAS: inversión sube, retorno baja (se dibuja) ---- */
 export function RoasChart() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const ca = useLocale() === "ca"
   return (
     <Box sx={{ position: "relative", height: "100%" }}>
@@ -33,9 +33,9 @@ export function RoasChart() {
         <motion.path d="M4,150 C90,140 150,120 316,44" fill="none" stroke="#3D4248" strokeWidth="3" strokeLinecap="round" {...draw(reduce)} />
         {/* retorno (baja) */}
         <motion.path d="M4,58 C90,70 150,120 316,158" fill="none" stroke={tokens.brick} strokeWidth="3" strokeLinecap="round" {...draw(reduce)} />
-        <motion.circle cx="316" cy="158" r="4" fill={tokens.brick} initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 1.2 }} />
+        <motion.circle cx="316" cy="158" r="4" fill={tokens.brick} initial={reduce ? false : { scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 1.2 }} />
       </Box>
-      <Stack direction="row" spacing={1.5} sx={{ position: "absolute", top: 6, left: 0 }}>
+      <Stack direction="row" sx={{ position: "absolute", top: 6, left: 0, right: 0, flexWrap: "wrap", columnGap: 1.5, rowGap: 0.5 }}>
         <Legend color={tokens.muted} label={ca ? "inversió en ads" : "inversión en ads"} />
         <Legend color={tokens.brick} label={ca ? "retorn real" : "retorno real"} />
       </Stack>
@@ -49,53 +49,55 @@ function Legend({ color, label }: { color: string; label: string }) {
   return (
     <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
       <Box sx={{ width: 14, height: 2.5, borderRadius: 2, bgcolor: color }} />
-      <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted }}>{label}</Typography>
+      <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, whiteSpace: "nowrap" }}>{label}</Typography>
     </Stack>
   )
 }
 
 /* ---- Stock descuadrado: almacén vs tienda (Shopify/Woo), sync rota ---- */
-export function StockDesync() {
-  const reduce = useReducedMotion()
-  const ca = useLocale() === "ca"
-  const rows = [
-    { sku: "SKU-1042", alm: "8", web: "8", bad: false },
-    { sku: "SKU-2087", alm: "3", web: "12", bad: true },
-    { sku: "SKU-3311", alm: "0", web: "5", bad: true },
-  ]
-  const Panel = ({ side }: { side: "alm" | "web" }) => (
-    <Box sx={{ flex: 1, border: `1px solid ${tokens.lineSoft}`, borderRadius: 1.5, overflow: "hidden", bgcolor: tokens.win }}>
-      <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", px: 1, py: 0.6, borderBottom: `1px solid ${tokens.lineSoft}`, bgcolor: "#E8EBEA" }}>
+const STOCK_ROWS = [
+  { sku: "SKU-1042", alm: "8", web: "8", bad: false },
+  { sku: "SKU-2087", alm: "3", web: "12", bad: true },
+  { sku: "SKU-3311", alm: "0", web: "5", bad: true },
+]
+function StockPanel({ side, ca }: { side: "alm" | "web"; ca: boolean }) {
+  return (
+    <Box sx={{ flex: 1, minWidth: 0, border: `1px solid ${tokens.lineSoft}`, borderRadius: 1.5, overflow: "hidden", bgcolor: tokens.win }}>
+      <Stack direction="row" spacing={0.6} sx={{ alignItems: "center", px: 1, py: 0.6, borderBottom: `1px solid ${tokens.lineSoft}`, bgcolor: "#E8EBEA" }}>
         {side === "alm" ? (
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 9, color: tokens.muted }}>{ca ? "magatzem" : "almacén"}</Typography>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted }}>{ca ? "magatzem" : "almacén"}</Typography>
         ) : (
           <>
             {[siShopify, siWoocommerce].map((ic, i) => (
-              <Box key={i} component="svg" viewBox="0 0 24 24" sx={{ width: 11, height: 11 }} aria-hidden>
+              <Box key={i} component="svg" viewBox="0 0 24 24" sx={{ width: 12, height: 12, flexShrink: 0 }} aria-hidden>
                 <path d={ic.path} fill={`#${ic.hex}`} />
               </Box>
             ))}
             {/* Magento no está en simple-icons: monograma a su naranja oficial */}
-            <Typography aria-hidden sx={{ fontFamily: fonts.mono, fontSize: 8, fontWeight: 700, color: "#EE672F", border: "1.2px solid #EE672F", borderRadius: 0.5, px: 0.35, lineHeight: 1.3 }}>M</Typography>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 9, color: tokens.muted }}>{ca ? "botiga" : "tienda"}</Typography>
+            <Typography aria-hidden sx={{ display: { xs: "none", sm: "block" }, fontFamily: fonts.mono, fontSize: 10, fontWeight: 700, color: "#EE672F", border: "1.2px solid #EE672F", borderRadius: 0.5, px: 0.35, lineHeight: 1.3 }}>M</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis" }}>{ca ? "botiga" : "tienda"}</Typography>
           </>
         )}
       </Stack>
-      {rows.map((r) => (
-        <Stack key={r.sku} direction="row" sx={{ justifyContent: "space-between", px: 1, py: 0.55, borderBottom: `1px solid ${tokens.lineSoft}` }}>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 9, color: tokens.muted }}>{r.sku}</Typography>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, fontWeight: 700, color: r.bad ? (side === "web" ? tokens.brick : tokens.ink) : tokens.ink }}>
+      {STOCK_ROWS.map((r) => (
+        <Stack key={r.sku} direction="row" spacing={0.5} sx={{ justifyContent: "space-between", px: 1, py: 0.55, borderBottom: `1px solid ${tokens.lineSoft}` }}>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, whiteSpace: "nowrap" }}>{r.sku}</Typography>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 700, color: r.bad ? (side === "web" ? tokens.brick : tokens.ink) : tokens.ink }}>
             {side === "alm" ? r.alm : r.web}
           </Typography>
         </Stack>
       ))}
     </Box>
   )
+}
+export function StockDesync() {
+  const reduce = useReducedMotionSafe()
+  const ca = useLocale() === "ca"
   return (
-    <Box sx={{ position: "relative", height: "100%", display: "flex", alignItems: "center", gap: 1.5, p: 1 }}>
-      <Panel side="alm" />
+    <Box sx={{ position: "relative", height: "100%", display: "flex", alignItems: "center", gap: { xs: 1, sm: 1.5 }, p: { xs: 0.5, sm: 1 } }}>
+      <StockPanel side="alm" ca={ca} />
       {/* enlace de sincronización roto */}
-      <Box sx={{ position: "relative", width: 26, flexShrink: 0, display: "grid", placeItems: "center" }}>
+      <Box sx={{ position: "relative", width: 22, flexShrink: 0, display: "grid", placeItems: "center" }}>
         <Box sx={{ position: "absolute", left: -8, right: -8, top: "50%", borderTop: `1.5px dashed ${tokens.line}` }} />
         <Box
           component={motion.div}
@@ -103,17 +105,17 @@ export function StockDesync() {
           transition={{ duration: 1.3, repeat: Infinity }}
           sx={{ position: "relative", width: 20, height: 20, borderRadius: 999, bgcolor: `${tokens.brick}14`, border: `1.5px solid ${tokens.brick}`, display: "grid", placeItems: "center" }}
         >
-          <Typography sx={{ fontSize: 10, color: tokens.brick, lineHeight: 1, fontWeight: 700 }}>!</Typography>
+          <Typography sx={{ fontSize: 11, color: tokens.brick, lineHeight: 1, fontWeight: 700 }}>!</Typography>
         </Box>
       </Box>
-      <Panel side="web" />
+      <StockPanel side="web" ca={ca} />
     </Box>
   )
 }
 
 /* ---- Mock de tienda-plantilla con cursor que se mueve ---- */
 export function StoreTemplate() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   return (
     <Box sx={{ position: "relative", height: "100%", bgcolor: "#FBFBF9", borderRadius: 1.5, overflow: "hidden", border: `1px solid ${tokens.lineSoft}`, p: 1.25 }}>
       {/* nav */}
@@ -122,7 +124,7 @@ export function StoreTemplate() {
       </Stack>
       {/* hero categorías con marco de selección */}
       <Box sx={{ position: "relative", border: `1.5px solid ${tokens.teal}`, borderRadius: 1, p: 0.75, mb: 1 }}>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 8, color: tokens.muted, mb: 0.5 }}>Categories</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted, mb: 0.5 }}>Categories</Typography>
         <Stack direction="row" spacing={0.75}>
           {[0, 1, 2].map((i) => <Box key={i} sx={{ flex: 1, height: 34, borderRadius: 1, bgcolor: `${tokens.teal}14`, border: `1px solid ${tokens.teal}33` }} />)}
         </Stack>
@@ -152,6 +154,7 @@ export function StoreTemplate() {
 
 /* ---- Móvil con pedidos estilo Shopify (reutilizable) ---- */
 export function ShopifyPhone() {
+  const reduce = useReducedMotionSafe()
   const ca = useLocale() === "ca"
   const frequent = ca ? "Comprador habitual" : "Comprador frecuente"
   const orders = [
@@ -163,8 +166,8 @@ export function ShopifyPhone() {
     <Box sx={{ mx: "auto", width: 210, borderRadius: 4, border: `1px solid ${tokens.line}`, bgcolor: tokens.win, boxShadow: "0 18px 50px -24px rgba(27,30,34,.45)", overflow: "hidden" }}>
       {/* status bar */}
       <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center", px: 2, pt: 1.25, pb: 0.5 }}>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.ink }}>19:02</Typography>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted }}>● ● ●</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.ink }}>19:02</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted }}>● ● ●</Typography>
       </Stack>
       <Box sx={{ px: 2, pb: 2 }}>
         <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center", mb: 1 }}>
@@ -177,16 +180,16 @@ export function ShopifyPhone() {
         <Stack direction="row" spacing={0.5} sx={{ mb: 1 }}>
           {["All", "Unfulfilled", "Open"].map((f, i) => (
             <Box key={f} sx={{ bgcolor: i === 0 ? tokens.ink : tokens.surface, border: `1px solid ${i === 0 ? tokens.ink : tokens.lineSoft}`, borderRadius: 999, px: 0.9, py: 0.2 }}>
-              <Typography sx={{ fontSize: 9, fontWeight: 600, color: i === 0 ? "#fff" : tokens.body }}>{f}</Typography>
+              <Typography sx={{ fontSize: 11, fontWeight: 600, color: i === 0 ? "#fff" : tokens.body }}>{f}</Typography>
             </Box>
           ))}
         </Stack>
-        <Typography sx={{ fontSize: 9, color: tokens.muted, mb: 0.5 }}>Today</Typography>
+        <Typography sx={{ fontSize: 11, color: tokens.muted, mb: 0.5 }}>Today</Typography>
         <Stack spacing={0.75}>
           {orders.map((o, i) => (
             <motion.div
               key={o.id}
-              initial={{ opacity: 0, y: 8 }}
+              initial={reduce ? false : { opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.15 + i * 0.12 }}
@@ -196,15 +199,15 @@ export function ShopifyPhone() {
                   <Typography sx={{ fontSize: 11, fontWeight: 700, color: tokens.ink }}>{o.id}</Typography>
                   <Typography sx={{ fontSize: 11, fontWeight: 700, color: tokens.ink }}>{o.total}</Typography>
                 </Stack>
-                <Typography sx={{ fontSize: 9.5, color: tokens.muted }}>{o.name} · 1 item</Typography>
+                <Typography sx={{ fontSize: 11, color: tokens.muted }}>{o.name} · 1 item</Typography>
                 <Stack direction="row" spacing={0.5} sx={{ mt: 0.4 }}>
                   <Box sx={{ display: "inline-flex", alignItems: "center", gap: 0.4, bgcolor: "#7AB55C22", borderRadius: 1, px: 0.6, py: 0.1 }}>
                     <Box sx={{ width: 5, height: 5, borderRadius: 999, bgcolor: `#${siShopify.hex}` }} />
-                    <Typography sx={{ fontSize: 8.5, fontWeight: 700, color: `#${siShopify.hex}` }}>Paid</Typography>
+                    <Typography sx={{ fontSize: 10.5, fontWeight: 700, color: `#${siShopify.hex}` }}>Paid</Typography>
                   </Box>
                   {o.tag && (
                     <Box sx={{ display: "inline-block", bgcolor: `${tokens.teal}18`, color: tokens.teal, borderRadius: 1, px: 0.6, py: 0.1 }}>
-                      <Typography sx={{ fontSize: 8.5, fontWeight: 700 }}>{o.tag}</Typography>
+                      <Typography sx={{ fontSize: 10.5, fontWeight: 700 }}>{o.tag}</Typography>
                     </Box>
                   )}
                 </Stack>
@@ -219,7 +222,7 @@ export function ShopifyPhone() {
 
 /* ---- Órbita AOV: tienda central + satélites girando ---- */
 export function AovOrbit() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const rings = [72, 116, 158]
   return (
     <Box sx={{ position: "relative", height: "100%", display: "grid", placeItems: "center" }}>
@@ -251,7 +254,7 @@ export function AovOrbit() {
 
 /* ---- Gauge "problema detectado" con aguja ---- */
 export function Gauge() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const ca = useLocale() === "ca"
   return (
     <Box sx={{ position: "relative", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 1.5 }}>
@@ -277,7 +280,7 @@ export function Gauge() {
 
 /* ---- Funnel: tráfico que desemboca en badge Shopify (color oficial) ---- */
 export function Funnel() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const dots = [
     { x: 46, c: tokens.petrol, delay: 0 },
     { x: 86, c: tokens.teal, delay: 0.6 },
@@ -332,11 +335,11 @@ export function DatosIntuicion() {
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setDatos((v) => !v) }}
         sx={{ position: "absolute", top: "42%", left: "50%", transform: "translate(-50%,-50%)", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 1, bgcolor: tokens.win, border: `1px solid ${tokens.line}`, borderRadius: 999, p: 0.5, boxShadow: "0 6px 20px -10px rgba(10,24,38,.3)" }}
       >
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, fontWeight: 700, color: datos ? tokens.teal : tokens.muted, px: 1 }}>{ca ? "DADES" : "DATOS"}</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 700, color: datos ? tokens.teal : tokens.muted, px: 1 }}>{ca ? "DADES" : "DATOS"}</Typography>
         <Box sx={{ width: 40, height: 22, borderRadius: 999, bgcolor: datos ? tokens.teal : "#CBD0CB", position: "relative", transition: "background .25s" }}>
           <motion.div animate={{ left: datos ? 3 : 21 }} transition={{ type: "spring", stiffness: 500, damping: 30 }} style={{ position: "absolute", top: 3, width: 16, height: 16, borderRadius: "50%", background: "#fff" }} />
         </Box>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, fontWeight: 700, color: datos ? tokens.muted : tokens.brick, px: 1 }}>{ca ? "INTUÏCIÓ" : "INTUICIÓN"}</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 700, color: datos ? tokens.muted : tokens.brick, px: 1 }}>{ca ? "INTUÏCIÓ" : "INTUICIÓN"}</Typography>
       </Box>
     </Box>
   )
@@ -344,24 +347,26 @@ export function DatosIntuicion() {
 
 /* ---- Flujo n8n (nodos + edges que se dibujan) ---- */
 export function N8nFlow() {
-  const reduce = useReducedMotion()
-  const nodes = [{ x: 8, y: 60, l: "Trigger" }, { x: 96, y: 22, l: "HTTP" }, { x: 96, y: 98, l: "IF" }, { x: 186, y: 60, l: "Set" }]
+  const reduce = useReducedMotionSafe()
+  // Lienzo más compacto y nodos más anchos: el texto sale a ~12px reales
+  // incluso cuando el artefacto mide 200px de ancho en un móvil.
+  const nodes = [{ x: 2, y: 70, l: "Trigger" }, { x: 87, y: 28, l: "HTTP" }, { x: 87, y: 112, l: "IF" }, { x: 172, y: 70, l: "Set" }]
   return (
     <Box sx={{ position: "relative", height: "100%", bgcolor: "#FBFBF9", borderRadius: 1.5, border: `1px solid ${tokens.lineSoft}` }}>
-      <Box component="svg" viewBox="0 0 260 150" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-        <motion.path d="M56,72 C80,72 72,34 122,34" fill="none" stroke={tokens.bronze} strokeWidth="1.5" {...draw(reduce)} />
-        <motion.path d="M56,72 C80,72 72,110 122,110" fill="none" stroke={tokens.line} strokeWidth="1.5" {...draw(reduce)} />
-        <motion.path d="M170,34 C206,34 200,72 226,72" fill="none" stroke={tokens.bronze} strokeWidth="1.5" {...draw(reduce)} />
+      <Box component="svg" viewBox="0 0 236 142" sx={{ position: "absolute", inset: "4px 4px 22px", width: "calc(100% - 8px)", height: "calc(100% - 26px)", maxWidth: 340, mx: "auto" }}>
+        <motion.path d="M60,70 C80,70 76,28 100,28" fill="none" stroke={tokens.bronze} strokeWidth="1.5" {...draw(reduce)} />
+        <motion.path d="M60,70 C80,70 76,112 100,112" fill="none" stroke={tokens.line} strokeWidth="1.5" {...draw(reduce)} />
+        <motion.path d="M145,28 C166,28 160,70 185,70" fill="none" stroke={tokens.bronze} strokeWidth="1.5" {...draw(reduce)} />
         {nodes.map((n, i) => (
           <g key={i}>
-            <rect x={n.x} y={n.y - 12} width="52" height="24" rx="6" fill={tokens.win} stroke={tokens.line} />
-            <text x={n.x + 26} y={n.y + 4} textAnchor="middle" fill={tokens.ink} fontFamily={fonts.mono} fontSize="10">{n.l}</text>
+            <rect x={n.x} y={n.y - 14} width="62" height="28" rx="7" fill={tokens.win} stroke={tokens.line} />
+            <text x={n.x + 31} y={n.y + 4.5} textAnchor="middle" fill={tokens.ink} fontFamily={fonts.mono} fontSize="12.5">{n.l}</text>
           </g>
         ))}
       </Box>
       <Box sx={{ position: "absolute", bottom: 6, right: 8, display: "inline-flex", alignItems: "center", gap: 0.5 }}>
         <Box sx={{ width: 6, height: 6, borderRadius: "50%", bgcolor: tokens.teal }} />
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.muted }}>running</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted }}>running</Typography>
       </Box>
     </Box>
   )
@@ -369,7 +374,7 @@ export function N8nFlow() {
 
 /* ---- Chart de conversión: sesiones planas, ingresos suben ---- */
 export function ConversionChart() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const ca = useLocale() === "ca"
   return (
     <Box sx={{ position: "relative", height: "100%" }}>
@@ -378,7 +383,7 @@ export function ConversionChart() {
         <motion.path d="M4,120 C120,118 200,116 316,112" fill="none" stroke="#3D4248" strokeWidth="3" strokeLinecap="round" {...draw(reduce)} />
         <motion.path d="M4,150 C120,140 200,88 316,38" fill="none" stroke={tokens.teal} strokeWidth="3" strokeLinecap="round" {...draw(reduce)} />
       </Box>
-      <Stack direction="row" spacing={1.5} sx={{ position: "absolute", top: 6, left: 0 }}>
+      <Stack direction="row" sx={{ position: "absolute", top: 6, left: 0, right: 0, flexWrap: "wrap", columnGap: 1.5, rowGap: 0.5 }}>
         <Legend color={tokens.muted} label={ca ? "sessions" : "sesiones"} />
         <Legend color={tokens.teal} label={ca ? "ingressos" : "ingresos"} />
       </Stack>
@@ -388,20 +393,20 @@ export function ConversionChart() {
 
 /* ---- Respuesta de IA que cita la tienda (GEO) ---- */
 export function GeoAnswer() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const ca = useLocale() === "ca"
   return (
-    <Box sx={{ height: "100%", display: "flex", flexDirection: "column", gap: 1, justifyContent: "center" }}>
+    <Box sx={{ height: "100%", display: "flex", flexDirection: "column", gap: { xs: 0.75, sm: 1 }, justifyContent: "safe center" }}>
       {/* pregunta del usuario a la IA */}
       <Box sx={{ alignSelf: "flex-start", display: "flex", alignItems: "center", gap: 0.75, border: `1px solid ${tokens.line}`, borderRadius: 999, px: 1.25, py: 0.5, bgcolor: tokens.win }}>
         <Box component="svg" viewBox="0 0 24 24" sx={{ width: 11, height: 11, flexShrink: 0 }} aria-hidden>
           <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z" fill={tokens.petrol} />
         </Box>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.body }}>{ca ? "quin rellotge automàtic em recomanes?" : "¿qué reloj automático me recomiendas?"}</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.body }}>{ca ? "quin rellotge automàtic em recomanes?" : "¿qué reloj automático me recomiendas?"}</Typography>
       </Box>
       {/* respuesta con la marca citada y subrayado que se dibuja */}
-      <Box sx={{ border: `1px solid ${tokens.lineSoft}`, borderRadius: 2, bgcolor: tokens.win, px: 1.5, py: 1.25 }}>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.muted, mb: 0.75 }}>{ca ? "resposta d'IA · simulació de com es veu una citació" : "respuesta de IA · simulación de cómo se ve una citación"}</Typography>
+      <Box sx={{ border: `1px solid ${tokens.lineSoft}`, borderRadius: 2, bgcolor: tokens.win, px: { xs: 1.25, sm: 1.5 }, py: { xs: 1, sm: 1.25 } }}>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mb: 0.75 }}>{ca ? "resposta d'IA · simulació de com es veu una citació" : "respuesta de IA · simulación de cómo se ve una citación"}</Typography>
         <Typography sx={{ fontSize: 13, color: tokens.body, lineHeight: 1.6 }}>
           {ca ? "Per a un automàtic amb bona relació qualitat-preu a Espanya," : "Para un automático con buena relación calidad-precio en España,"}{" "}
           <Box component="span" sx={{ position: "relative", color: tokens.ink, fontWeight: 700, whiteSpace: "nowrap" }}>
@@ -420,7 +425,7 @@ export function GeoAnswer() {
       </Box>
       {/* fuentes citadas */}
       <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", flexWrap: "wrap", rowGap: 0.75 }}>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.muted }}>{ca ? "fonts:" : "fuentes:"}</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted }}>{ca ? "fonts:" : "fuentes:"}</Typography>
         {[{ c: "marea.es", hot: true }, { c: ca ? "catàleg" : "catálogo", hot: false }, { c: ca ? "enviaments" : "envíos", hot: false }].map(({ c, hot }, i) => (
           <Box
             key={c}
@@ -432,7 +437,7 @@ export function GeoAnswer() {
             sx={{ display: "flex", alignItems: "center", gap: 0.5, border: `1px solid ${hot ? tokens.teal : tokens.line}`, bgcolor: hot ? `${tokens.teal}0D` : "transparent", borderRadius: 1.5, px: 0.9, py: 0.25 }}
           >
             {hot && <Box sx={{ width: 5, height: 5, borderRadius: 999, bgcolor: tokens.teal }} />}
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: hot ? tokens.teal : tokens.muted, fontWeight: hot ? 700 : 400 }}>{c}</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: hot ? tokens.teal : tokens.muted, fontWeight: hot ? 700 : 400 }}>{c}</Typography>
           </Box>
         ))}
       </Stack>
@@ -463,28 +468,29 @@ export function UnnecessaryApps({
   total?: string
   bare?: boolean
 } = {}) {
+  const reduce = useReducedMotionSafe()
   const ca = useLocale() === "ca"
   const tag = tagProp ?? (ca ? "apps instal·lades · 14" : "apps instaladas · 14")
   const more = moreProp ?? (ca ? "+ 11 més…" : "+ 11 más…")
   const loadTag = loadTagProp ?? (ca ? "càrrega +2,4s" : "carga +2,4s")
   return (
-    <Box sx={{ position: "relative", height: "100%", ...(bare ? {} : { bgcolor: "#FBFBF9", borderRadius: 1.5, border: `1px solid ${tokens.lineSoft}`, p: 1.25 }), display: "flex", flexDirection: "column", gap: 0.75 }}>
-      <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.muted }}>{tag}</Typography>
+    <Box sx={{ position: "relative", height: "100%", ...(bare ? {} : { bgcolor: "#FBFBF9", borderRadius: 1.5, border: `1px solid ${tokens.lineSoft}`, p: { xs: 1, sm: 1.25 } }), display: "flex", flexDirection: "column", gap: { xs: 0.5, sm: 0.75 } }}>
+      <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted }}>{tag}</Typography>
       {items.map((a, i) => (
-        <motion.div key={a.n} initial={{ opacity: 0, x: 10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.12 }}>
-          <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between", bgcolor: tokens.win, border: `1px solid ${tokens.lineSoft}`, borderRadius: 1.5, px: 1, py: 0.6 }}>
+        <motion.div key={a.n} initial={reduce ? false : { opacity: 0, x: 10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.12 }}>
+          <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between", bgcolor: tokens.win, border: `1px solid ${tokens.lineSoft}`, borderRadius: 1.5, px: 1, py: { xs: 0.45, sm: 0.6 } }}>
             <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", minWidth: 0 }}>
               <Box sx={{ width: 16, height: 16, borderRadius: 1, bgcolor: a.c, flexShrink: 0 }} />
               <Typography sx={{ fontSize: 11.5, fontWeight: 600, color: tokens.ink, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{a.n}</Typography>
             </Stack>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.brick, fontWeight: 600, whiteSpace: "nowrap", flexShrink: 0 }}>{a.meta}</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.brick, fontWeight: 600, whiteSpace: "nowrap", flexShrink: 0 }}>{a.meta}</Typography>
           </Stack>
         </motion.div>
       ))}
-      <Typography sx={{ fontSize: 10, color: tokens.muted, textAlign: "center" }}>{more}</Typography>
+      <Typography sx={{ fontSize: 11.5, color: tokens.muted, textAlign: "center" }}>{more}</Typography>
       <Stack direction="row" spacing={1} sx={{ mt: "auto", justifyContent: "space-between", alignItems: "center" }}>
         <Box sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, bgcolor: `${tokens.brick}10`, border: `1px solid ${tokens.brick}33`, borderRadius: 999, px: 1, py: 0.3 }}>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.brick, fontWeight: 700 }}>{loadTag}</Typography>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.brick, fontWeight: 700 }}>{loadTag}</Typography>
         </Box>
         <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.brick, fontWeight: 700 }}>{total}</Typography>
       </Stack>
@@ -504,13 +510,13 @@ export function AuditFindings({
   findings: { t: string; tag: string; red?: boolean }[]
   foot: string
 }) {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const ca = useLocale() === "ca"
   const tag = tagProp ?? (ca ? "auditoria · informe" : "auditoría · informe")
   return (
-    <ArtifactWindow tag={tag} ratio="16 / 10">
+    <ArtifactWindow tag={tag} ratio={{ xs: "auto", sm: "16 / 10" }}>
       <Box sx={{ height: "100%", display: "flex", flexDirection: "column" }}>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted, mb: 1.25 }}>{ca ? "troballes per impacte en vendes" : "hallazgos por impacto en ventas"}</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mb: 1.25 }}>{ca ? "troballes per impacte en vendes" : "hallazgos por impacto en ventas"}</Typography>
         <Stack spacing={0.9} sx={{ flex: 1, minHeight: 0 }}>
           {findings.map((f, i) => {
             const sev = f.red ? tokens.red : tokens.muted
@@ -518,13 +524,13 @@ export function AuditFindings({
               <Box key={f.t} component={motion.div} initial={reduce ? false : { opacity: 0, x: -8 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.09, duration: 0.3 }}
                 sx={{ display: "flex", alignItems: "center", gap: 1.25, bgcolor: tokens.win, border: `1px solid ${tokens.lineSoft}`, borderRadius: 1.5, px: 1.25, py: 0.85 }}>
                 <Box sx={{ width: 8, height: 8, borderRadius: 999, bgcolor: sev, flexShrink: 0 }} />
-                <Typography sx={{ fontSize: { xs: 12, md: 13 }, color: tokens.ink, flex: 1, minWidth: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{f.t}</Typography>
-                <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, fontWeight: 700, color: sev, bgcolor: `${sev}18`, borderRadius: 999, px: 0.9, py: 0.2, flexShrink: 0 }}>{f.tag}</Typography>
+                <Typography sx={{ fontSize: { xs: 12.5, md: 13 }, lineHeight: { xs: 1.35, sm: 1.65 }, color: tokens.ink, flex: 1, minWidth: 0, whiteSpace: { xs: "normal", sm: "nowrap" }, overflow: "hidden", textOverflow: "ellipsis" }}>{f.t}</Typography>
+                <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 700, color: sev, bgcolor: `${sev}18`, borderRadius: 999, px: 0.9, py: 0.2, flexShrink: 0 }}>{f.tag}</Typography>
               </Box>
             )
           })}
         </Stack>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.muted, mt: 1.25 }}>{foot}</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mt: 1.25 }}>{foot}</Typography>
       </Box>
     </ArtifactWindow>
   )
@@ -570,7 +576,7 @@ const PLATS: { name: string; path: string | null; hex: string | null; points: [s
 ]
 
 export function PlatformsInteractive() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const [sel, setSel] = useState(0)
   const ca = useLocale() === "ca"
   const cur = ca ? { ...PLATS[sel], points: PLATS_CA[sel] } : PLATS[sel]
@@ -594,7 +600,7 @@ export function PlatformsInteractive() {
               }}
             >
               {p.path ? <PIcon path={p.path} color={p.hex ? `#${p.hex}` : undefined} /> : (
-                <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, fontWeight: 700, color: "#EE672F", border: "1.5px solid #EE672F", borderRadius: 0.75, px: 0.4, lineHeight: 1.4 }}>M</Typography>
+                <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, fontWeight: 700, color: "#EE672F", border: "1.5px solid #EE672F", borderRadius: 0.75, px: 0.4, lineHeight: 1.4 }}>M</Typography>
               )}
               <Typography sx={{ fontSize: 13, fontWeight: 700 }}>{p.name}</Typography>
             </Box>
@@ -611,7 +617,7 @@ export function PlatformsInteractive() {
             <Box sx={{ width: { xs: 36, sm: 44 }, height: { xs: 36, sm: 44 }, borderRadius: 2, border: `1px solid ${tokens.line}`, bgcolor: tokens.win, display: "grid", placeItems: "center", color: tokens.ink }}>
               {cur.path ? <PIcon path={cur.path} size={24} color={cur.hex ? `#${cur.hex}` : undefined} /> : <Typography sx={{ fontFamily: fonts.serif, fontSize: 18, fontWeight: 700, color: "#EE672F" }}>M</Typography>}
             </Box>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 8.5, sm: 9.5 }, color: tokens.muted }}>{ca ? "la teva botiga" : "tu tienda"}</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted }}>{ca ? "la teva botiga" : "tu tienda"}</Typography>
           </Stack>
           <Box sx={{ position: "relative", flex: 1, maxWidth: 150, height: 2, bgcolor: tokens.line, borderRadius: 999 }}>
             <Box
@@ -625,7 +631,7 @@ export function PlatformsInteractive() {
             <Box sx={{ width: { xs: 36, sm: 44 }, height: { xs: 36, sm: 44 }, borderRadius: 2, border: `1.5px solid ${tokens.petrol}`, bgcolor: `${tokens.petrol}0D`, display: "grid", placeItems: "center" }}>
               <Typography sx={{ fontFamily: fonts.sans, fontSize: 15, fontWeight: 800, color: tokens.petrol }}>SO</Typography>
             </Box>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 8.5, sm: 9.5 }, color: tokens.muted }}>capa SEOscar</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted }}>capa SEOscar</Typography>
           </Stack>
         </Box>
         {/* puntos de integración en la terminología de la plataforma */}
@@ -633,11 +639,11 @@ export function PlatformsInteractive() {
           {cur.points.map(([k, v], i) => (
             <Box key={k} component={motion.div} initial={reduce ? false : { opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 + i * 0.08 }}
               sx={{ display: "flex", gap: 1.5, py: 1.1, borderTop: i === 0 ? "none" : `1px solid ${tokens.lineSoft}`, alignItems: "baseline" }}>
-              <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 10, sm: 11 }, fontWeight: 700, color: tokens.petrol, width: { xs: 76, sm: 96 }, flexShrink: 0 }}>{k}</Typography>
+              <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11, sm: 11 }, fontWeight: 700, color: tokens.petrol, width: { xs: 76, sm: 96 }, flexShrink: 0 }}>{k}</Typography>
               <Typography sx={{ fontSize: 13, color: tokens.body }}>{v}</Typography>
             </Box>
           ))}
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted, mt: 1.5 }}>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, mt: 1.5 }}>
             {ca ? "Sense migrar. El codi que afegeixo és teu." : "Sin migrar. El código que añado es tuyo."}
           </Typography>
         </Box>
@@ -663,7 +669,7 @@ function TypingDots() {
 }
 export function AgentChatRich() {
   const [ch, setCh] = useState<"web" | "whatsapp">("web")
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const ca = useLocale() === "ca"
   const bubble = (i: number) => reduce ? {} : { initial: { opacity: 0, y: 8 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { delay: 0.2 + i * 0.25 } }
   return (
@@ -677,14 +683,14 @@ export function AgentChatRich() {
             <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: tokens.ink, lineHeight: 1.1 }}>{ca ? "agent · catàleg real" : "agente · catálogo real"}</Typography>
             <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
               <Box sx={{ width: 6, height: 6, borderRadius: "50%", bgcolor: tokens.teal }} />
-              <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted }}>{ca ? "en línia" : "en línea"}</Typography>
+              <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted }}>{ca ? "en línia" : "en línea"}</Typography>
             </Stack>
           </Box>
         </Stack>
         <Stack direction="row" sx={{ bgcolor: "#F1F3EF", borderRadius: 999, p: 0.4 }}>
           {(["web", "whatsapp"] as const).map((c) => (
             <Box key={c} onClick={() => setCh(c)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter") setCh(c) }}
-              sx={{ cursor: "pointer", px: 1.1, py: 0.3, borderRadius: 999, fontFamily: fonts.mono, fontSize: 10.5, fontWeight: 700, color: ch === c ? tokens.ink : tokens.muted, bgcolor: ch === c ? tokens.win : "transparent", boxShadow: ch === c ? "0 1px 3px rgba(10,24,38,.12)" : "none", textTransform: "capitalize" }}>
+              sx={{ cursor: "pointer", px: 1.1, py: { xs: 0.9, md: 0.3 }, borderRadius: 999, fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 700, color: ch === c ? tokens.ink : tokens.muted, bgcolor: ch === c ? tokens.win : "transparent", boxShadow: ch === c ? "0 1px 3px rgba(10,24,38,.12)" : "none", textTransform: "capitalize" }}>
               {c === "whatsapp" ? "WhatsApp" : "Web"}
             </Box>
           ))}
@@ -734,14 +740,14 @@ export function AgentChatRich() {
             <Box sx={{ mt: 1, display: "inline-flex", alignItems: "center", gap: 0.75, bgcolor: tokens.teal, color: "#fff", borderRadius: 1.5, px: 1, py: 0.5 }}>
               <Typography sx={{ fontSize: 11, fontWeight: 700 }}>{ca ? "→ Afegir a la cistella" : "→ Añadir al carrito"}</Typography>
             </Box>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.muted, mt: 0.75 }}>{ca ? "font: catàleg · estoc en temps real" : "fuente: catálogo · stock en tiempo real"}</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, mt: 0.75 }}>{ca ? "font: catàleg · estoc en temps real" : "fuente: catálogo · stock en tiempo real"}</Typography>
           </Box>
         </motion.div>
       </Stack>
 
       <Box sx={{ px: 2, py: 1, borderTop: `1px solid ${tokens.lineSoft}`, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <TypingDots />
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted }}>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted }}>
           {ch === "whatsapp" ? (ca ? "via WhatsApp" : "vía WhatsApp") : (ca ? "al teu web" : "en tu web")}{ca ? " · 0 al·lucinacions" : " · 0 alucinación"}
         </Typography>
       </Box>
@@ -751,7 +757,7 @@ export function AgentChatRich() {
 
 /* ---- Scatter de herramientas (diagnóstico) ---- */
 export function ToolsScatter() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const ca = useLocale() === "ca"
   const tools = [
     { l: "Google Analytics 4", top: "12%", left: "6%", r: -6 },
@@ -761,9 +767,9 @@ export function ToolsScatter() {
     { l: "Semrush", top: "78%", left: "34%", r: 3 },
   ]
   const chip = (l: string) => (
-    <Box sx={{ display: "inline-flex", alignItems: "center", gap: 0.75, bgcolor: tokens.win, border: `1px solid ${tokens.line}`, borderRadius: 1.5, px: 1, py: 0.6, boxShadow: "0 6px 18px -12px rgba(10,24,38,.4)" }}>
+    <Box sx={{ display: "inline-flex", alignItems: "center", gap: 0.75, bgcolor: tokens.win, border: `1px solid ${tokens.line}`, borderRadius: 1.5, px: 1, py: { xs: 0.45, md: 0.6 }, boxShadow: "0 6px 18px -12px rgba(10,24,38,.4)" }}>
       <Box sx={{ width: 10, height: 10, borderRadius: 0.5, bgcolor: tokens.bronze, opacity: 0.7 }} />
-      <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.ink, whiteSpace: "nowrap" }}>{l}</Typography>
+      <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.ink, whiteSpace: "nowrap" }}>{l}</Typography>
     </Box>
   )
   const store = (
@@ -775,11 +781,11 @@ export function ToolsScatter() {
   return (
     <>
       {/* Móvil y tablet (<900px): composición ordenada, nada se solapa */}
-      <Box sx={{ display: { xs: "flex", md: "none" }, height: "100%", flexDirection: "column", alignItems: "center", justifyContent: "space-between", gap: 1.25, py: 0.5 }}>
+      <Box sx={{ display: { xs: "flex", md: "none" }, height: "100%", flexDirection: "column", alignItems: "center", justifyContent: "space-between", gap: 0.75, py: 0.25 }}>
         <Box sx={{ bgcolor: tokens.win, border: `1px solid ${tokens.line}`, borderRadius: 2, px: 2, py: 0.75 }}>
           <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted }}>{ca ? "Investigo amb…" : "Investigo con…"}</Typography>
         </Box>
-        <Box sx={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: 1.25 }}>
+        <Box sx={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: 0.9 }}>
           {tools.map((t, i) => (
             <Box key={t.l} component={motion.div}
               initial={reduce ? false : { opacity: 0, y: 6 }}
@@ -804,7 +810,7 @@ export function ToolsScatter() {
           <motion.div
             key={t.l}
             style={{ position: "absolute", top: t.top, left: t.left }}
-            initial={{ opacity: 0, scale: 0.85, rotate: t.r * 2 }}
+            initial={reduce ? { rotate: t.r } : { opacity: 0, scale: 0.85, rotate: t.r * 2 }}
             whileInView={{ opacity: 1, scale: 1, rotate: t.r }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 + i * 0.1, type: "spring", stiffness: 260, damping: 20 }}
@@ -820,6 +826,7 @@ export function ToolsScatter() {
 
 /* ---- Mock storefront WooCommerce (marea.es · surf) ---- */
 export function MareaMock() {
+  const reduce = useReducedMotionSafe()
   const ca = useLocale() === "ca"
   const prods = [
     { n: ca ? "Automàtic Acer" : "Automático Acero", p: "249€" },
@@ -832,7 +839,7 @@ export function MareaMock() {
       <Stack direction="row" spacing={1} sx={{ alignItems: "center", px: 1.5, py: 1, borderBottom: `1px solid ${tokens.lineSoft}`, bgcolor: "#FBFBF9" }}>
         <Stack direction="row" spacing={0.5}>{[0, 1, 2].map((d) => <Box key={d} sx={{ width: 7, height: 7, borderRadius: 999, bgcolor: "#D8DAD6" }} />)}</Stack>
         <Box sx={{ flex: 1, textAlign: "center" }}>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted }}>marea.es</Typography>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted }}>marea.es</Typography>
         </Box>
         <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
           <Box component="svg" viewBox="0 0 24 24" sx={{ width: 13, height: 13 }} aria-hidden><path d={siWoocommerce.path} fill={`#${siWoocommerce.hex}`} /></Box>
@@ -842,7 +849,7 @@ export function MareaMock() {
         <Typography sx={{ fontFamily: fonts.serif, fontSize: 15, fontWeight: 700, color: tokens.ink, mb: 1 }}>{ca ? "Rellotges per a cada moment." : "Relojes para cada momento."}</Typography>
         <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1 }}>
           {prods.map((pr, i) => (
-            <motion.div key={pr.n} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 + i * 0.08 }}>
+            <motion.div key={pr.n} initial={reduce ? false : { opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 + i * 0.08 }}>
               <Box sx={{ border: `1px solid ${tokens.lineSoft}`, borderRadius: 1.5, overflow: "hidden" }}>
                 <Box sx={{ aspectRatio: "16 / 9", bgcolor: "#EEF0EC", display: "grid", placeItems: "center" }}>
                   <Box component="svg" viewBox="0 0 40 40" sx={{ width: 26, height: 26 }} aria-hidden>
@@ -856,8 +863,8 @@ export function MareaMock() {
                   </Box>
                 </Box>
                 <Box sx={{ p: 0.75 }}>
-                  <Typography sx={{ fontSize: 10.5, fontWeight: 700, color: tokens.ink, lineHeight: 1.2 }}>{pr.n}</Typography>
-                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.ink, fontWeight: 700 }}>{pr.p}</Typography>
+                  <Typography sx={{ fontSize: 11.5, fontWeight: 700, color: tokens.ink, lineHeight: 1.2 }}>{pr.n}</Typography>
+                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.ink, fontWeight: 700 }}>{pr.p}</Typography>
                 </Box>
               </Box>
             </motion.div>
@@ -870,21 +877,22 @@ export function MareaMock() {
 
 /* ---- Mock web de ventanas a medida (Totfinestra) ---- */
 export function TotfinestraMock() {
+  const reduce = useReducedMotionSafe()
   const ca = useLocale() === "ca"
   return (
     <Box sx={{ height: "100%", width: "100%", bgcolor: tokens.win, borderRadius: 1.5, border: `1px solid ${tokens.lineSoft}`, overflow: "hidden", display: "flex", flexDirection: "column" }}>
       <Stack direction="row" spacing={1} sx={{ alignItems: "center", px: 1.5, py: 1, borderBottom: `1px solid ${tokens.lineSoft}`, bgcolor: "#FBFBF9" }}>
         <Stack direction="row" spacing={0.5}>{[0, 1, 2].map((d) => <Box key={d} sx={{ width: 7, height: 7, borderRadius: 999, bgcolor: "#D8DAD6" }} />)}</Stack>
-        <Box sx={{ flex: 1, textAlign: "center" }}><Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted }}>totfinestra.com</Typography></Box>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 9, color: tokens.bronze }}>Web nativa</Typography>
+        <Box sx={{ flex: 1, textAlign: "center" }}><Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted }}>totfinestra.com</Typography></Box>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.bronze }}>Web nativa</Typography>
       </Stack>
       <Box sx={{ p: 1.5, flex: 1, display: "flex", flexDirection: "column", gap: 1.25 }}>
         <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
           <Box sx={{ flex: 1 }}>
             <Typography sx={{ fontFamily: fonts.serif, fontSize: 15, fontWeight: 700, color: tokens.ink, lineHeight: 1.15 }}>{ca ? "Finestres d'alumini a mida." : "Ventanas de aluminio a medida."}</Typography>
-            <motion.div initial={{ opacity: 0, y: 6 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 }}>
+            <motion.div initial={reduce ? false : { opacity: 0, y: 6 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 }}>
               <Box sx={{ mt: 1, display: "inline-flex", alignItems: "center", gap: 0.5, bgcolor: tokens.bronze, color: "#fff", borderRadius: 1.5, px: 1, py: 0.5 }}>
-                <Typography sx={{ fontSize: 10, fontWeight: 700 }}>{ca ? "Demanar pressupost →" : "Pedir presupuesto →"}</Typography>
+                <Typography sx={{ fontSize: 11, fontWeight: 700 }}>{ca ? "Demanar pressupost →" : "Pedir presupuesto →"}</Typography>
               </Box>
             </motion.div>
           </Box>
@@ -897,7 +905,7 @@ export function TotfinestraMock() {
         </Stack>
         <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 0.75, mt: "auto" }}>
           {[0, 1, 2].map((i) => (
-            <motion.div key={i} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.15 + i * 0.1 }}>
+            <motion.div key={i} initial={reduce ? false : { opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.15 + i * 0.1 }}>
               <Box sx={{ aspectRatio: "4 / 3", borderRadius: 1, bgcolor: "#EEF0EC", border: `1px solid ${tokens.lineSoft}`, display: "grid", placeItems: "center" }}>
                 <Box component="svg" viewBox="0 0 40 40" sx={{ width: 22, height: 22 }} aria-hidden>
                   <rect x="7" y="6" width="26" height="28" rx="1.5" fill="#fff" stroke={tokens.muted} strokeWidth="2" />
@@ -908,7 +916,7 @@ export function TotfinestraMock() {
             </motion.div>
           ))}
         </Box>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 9, color: tokens.muted }}>{ca ? "projectes realitzats · autogestionable" : "proyectos realizados · autogestionable"}</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted }}>{ca ? "projectes realitzats · autogestionable" : "proyectos realizados · autogestionable"}</Typography>
       </Box>
     </Box>
   )

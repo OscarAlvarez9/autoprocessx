@@ -149,8 +149,8 @@ function Ventas() {
             <Reveal key={b.t} delay={i * 0.05}>
               <Paper elevation={0} sx={{ height: "100%", bgcolor: tokens.win, border: `1px solid ${tokens.line}`, borderRadius: 3, p: { xs: 3, md: 3.5 } }}>
                 <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.petrol, mb: 1.5 }}>{`0${i + 1}`}</Typography>
-                <Typography sx={{ fontFamily: fonts.serif, fontSize: 20, fontWeight: 600, color: tokens.ink, mb: 1 }}>{b.t}</Typography>
-                <Typography variant="body2" sx={{ color: tokens.body }}>{b.d}</Typography>
+                <Typography sx={{ fontFamily: fonts.serif, fontSize: 20, fontWeight: 600, lineHeight: 1.25, color: tokens.ink, mb: 1 }}>{b.t}</Typography>
+                <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: tokens.body }}>{b.d}</Typography>
               </Paper>
             </Reveal>
           ))}

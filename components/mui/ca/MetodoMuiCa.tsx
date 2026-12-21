@@ -89,7 +89,7 @@ function Hero() {
       ]}
       note="El pla del diagnòstic és teu, tant si continuem com si no."
       artifact={
-        <ArtifactWindow tag="diagnòstic · les teves eines" ratio="16 / 10">
+        <ArtifactWindow tag="diagnòstic · les teves eines" ratio={{ narrow: "4 / 3", xs: "16 / 10" }}>
           <ToolsScatter />
         </ArtifactWindow>
       }
@@ -117,7 +117,7 @@ function Entregables() {
             {"Què t'emportes de cada etapa."}
           </Typography>
         </Reveal>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: { xs: 3, md: 4 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1fr 1fr" }, gap: { xs: 3, md: 4 } }}>
           {ENTREGABLES.map(([n, t, d], i) => (
             <Reveal key={n} delay={(i % 2) * 0.06}>
               <Box sx={{ borderTop: `2px solid ${tokens.line}`, pt: 2.5 }}>
@@ -137,7 +137,7 @@ function DiagnosticoDetalle() {
   return (
     <Box component="section" id="auditoria" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}`, scrollMarginTop: 72 }}>
       <Container>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "0.95fr 1.05fr" }, gap: { xs: 5, md: 8 }, alignItems: "center" }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "0.95fr 1.05fr" }, gap: { xs: 5, md: 8 }, alignItems: "center" }}>
           <Reveal>
             <Box>
               <Typography variant="h2" sx={{ fontSize: { xs: 26, md: 38 }, color: tokens.ink, mb: 2, maxWidth: 440 }}>

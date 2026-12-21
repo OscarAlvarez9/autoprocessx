@@ -62,8 +62,8 @@ export default function NotFoundMui() {
       <SiteHeader />
       <Box component="main" sx={{ position: "relative", overflow: "hidden", flex: 1, display: "flex", alignItems: "center" }}>
         <Blueprint />
-        <Container sx={{ position: "relative", zIndex: 1, py: { xs: 10, md: 14 } }}>
-          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.1fr 0.9fr" }, gap: { xs: 6, md: 8 }, alignItems: "center" }}>
+        <Container sx={{ position: "relative", zIndex: 1, py: { xs: 7, md: 14 } }}>
+          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1.1fr 0.9fr" }, gap: { xs: 6, md: 8 }, alignItems: "center" }}>
             <HeroReveal>
               <Box>
                 <Typography variant="h1" sx={{ fontSize: { xs: 34, sm: 48, md: 60 }, letterSpacing: "-0.025em", color: tokens.ink, mb: 2.5 }}>
@@ -74,7 +74,7 @@ export default function NotFoundMui() {
                 </Typography>
                 <Stack direction={{ xs: "column", sm: "row" }} spacing={2.5} sx={{ alignItems: { sm: "center" } }}>
                   <PrimaryCTA />
-                  <Typography component={Link} href="/" sx={{ fontFamily: fonts.mono, fontSize: 13, fontWeight: 600, color: tokens.ink, textDecoration: "none", "&:hover": { color: tokens.petrol } }}>
+                  <Typography component={Link} href="/" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, minHeight: 44, fontFamily: fonts.mono, fontSize: 13, fontWeight: 600, color: tokens.ink, textDecoration: "none", "&:hover": { color: tokens.petrol } }}>
                     {t.home} <Box component="span" sx={{ color: tokens.petrol }}>↗</Box>
                   </Typography>
                 </Stack>
@@ -104,7 +104,7 @@ export default function NotFoundMui() {
                     >
                       <Typography sx={{ fontFamily: fonts.serif, fontSize: 17, fontWeight: 600, color: tokens.ink }}>{r.label}</Typography>
                       <Typography sx={{ fontSize: 12.5, color: tokens.muted, flex: 1, display: { xs: "none", sm: "block" } }}>{r.tag}</Typography>
-                      <Box className="nf-arrow" component="span" sx={{ color: tokens.petrol, fontFamily: fonts.mono, fontSize: 13, transition: "transform .2s", flexShrink: 0 }}>↗</Box>
+                      <Box className="nf-arrow" component="span" sx={{ color: tokens.petrol, fontFamily: fonts.mono, fontSize: 13, transition: "transform .2s", flexShrink: 0, ml: "auto" }}>↗</Box>
                     </Box>
                   ))}
                 </Stack>

@@ -80,14 +80,15 @@ const REVISO = [
 ]
 
 function SectorBars() {
+  // Ventana más alta en móvil: con 4:3 el contenido no cabía a 320-390 px y se montaba.
   return (
-    <ArtifactWindow tag="mataró · ocupació per sector" ratio="4 / 3">
+    <ArtifactWindow tag="mataró · ocupació per sector" ratio={{ narrow: "4 / 5", xs: "1 / 1", sm: "4 / 3" }}>
       <Box sx={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 1.5 }}>
         <Box>
           <Typography sx={{ fontFamily: fonts.serif, fontSize: { xs: 18, md: 20 }, fontWeight: 600, color: tokens.ink, lineHeight: 1.2 }}>
             43.950 afiliacions a empreses de Mataró
           </Typography>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted, mt: 0.5 }}>règim general · juny 2026 (p)</Typography>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mt: 0.5 }}>règim general · juny 2026 (p)</Typography>
         </Box>
         <Stack spacing={1.4}>
           {SECTORES.map((s) => (
@@ -102,7 +103,7 @@ function SectorBars() {
             </Box>
           ))}
         </Stack>
-        <Typography component="a" href={IDESCAT} target="_blank" rel="noopener" sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted, textDecoration: "underline", textDecorationColor: tokens.line }}>
+        <Typography component="a" href={IDESCAT} target="_blank" rel="noopener" sx={{ position: "relative", fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, textDecoration: "underline", textDecorationColor: tokens.line, "&::after": { content: '""', position: "absolute", left: 0, right: 0, top: -12, bottom: -12 } }}>
           font: Idescat, El municipi en xifres
         </Typography>
       </Box>
@@ -117,7 +118,7 @@ function Hero() {
       <Box sx={{ position: "relative", zIndex: 1 }}>
         <Crumbs items={[{ label: "SEO al Maresme", href: "/agencia-seo-maresme" }, { label: "Consultor SEO a Mataró" }]} />
         <Container sx={{ pt: { xs: 3, md: 4 }, pb: { xs: 8, md: 11 } }}>
-          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.1fr 0.9fr" }, gap: { xs: 5, md: 8 }, alignItems: "center" }}>
+          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1.1fr 0.9fr" }, gap: { xs: 5, md: 8 }, alignItems: "center" }}>
             <HeroReveal>
               <Box>
                 <Typography variant="h1" sx={{ fontSize: { xs: 34, sm: 46, md: 56 }, letterSpacing: "-0.025em", color: tokens.ink, mb: 3 }}>
@@ -161,7 +162,7 @@ function Datos() {
         <Box component="dl" sx={{ m: 0 }}>
           {DATOS.map((d, i) => (
             <Reveal key={d.dato} delay={i * 0.04}>
-              <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "0.75fr 0.55fr 1.4fr" }, gap: { xs: 0.75, md: 4 }, py: { xs: 3, md: 3.5 }, borderTop: `1px solid ${tokens.lineSoft}`, alignItems: "baseline" }}>
+              <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "0.75fr 0.55fr 1.4fr" }, gap: { xs: 0.75, md: 4 }, py: { xs: 3, md: 3.5 }, borderTop: `1px solid ${tokens.lineSoft}`, alignItems: "baseline" }}>
                 <Typography component="dt" sx={{ fontFamily: fonts.mono, fontSize: 12.5, color: tokens.muted }}>{d.dato}</Typography>
                 <Typography component="dd" sx={{ m: 0, fontFamily: fonts.serif, fontSize: { xs: 30, md: 36 }, fontWeight: 600, color: tokens.ink, lineHeight: 1.1 }}>{d.valor}</Typography>
                 <Typography component="dd" sx={{ m: 0, color: tokens.body }}>{d.lectura}</Typography>
@@ -187,7 +188,7 @@ function Frentes() {
             Posicionament web per a un negoci de Mataró
           </Typography>
         </Reveal>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, columnGap: { md: 7 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1fr 1fr" }, columnGap: { md: 7 } }}>
           {FRENTES.map(([t, d], i) => (
             <Reveal key={t} delay={i * 0.05}>
               <Box sx={{ py: { xs: 3, md: 4 }, borderTop: `2px solid ${i < 2 ? tokens.petrol : tokens.line}` }}>
@@ -206,7 +207,7 @@ function Reviso() {
   return (
     <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Container sx={{ maxWidth: 900 }}>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "0.8fr 1.2fr" }, gap: { xs: 3, md: 7 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "0.8fr 1.2fr" }, gap: { xs: 3, md: 7 } }}>
           <Reveal>
             <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 36 }, color: tokens.ink, mb: 2 }}>
               El que miro a la cerca local de Mataró

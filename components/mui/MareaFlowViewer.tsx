@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react"
-import { motion, useReducedMotion } from "motion/react"
+import { motion } from "motion/react"
+import { useReducedMotionSafe } from "@/components/mui/shared"
 import Box from "@mui/material/Box"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
@@ -91,7 +92,7 @@ function KindIcon({ k }: { k: FlowNodeKind }) {
     <g>
       <rect x={-15} y={-10} width={30} height={18} rx={4} fill={`#${siWoocommerce.hex}`} />
       <path d="M2,8 L7,13 L6,8 Z" fill={`#${siWoocommerce.hex}`} />
-      <text y={-1} textAnchor="middle" dominantBaseline="central" fontFamily={SANS} fontWeight={800} fontSize={10} fill="#fff">Woo</text>
+      <text y={-1} textAnchor="middle" dominantBaseline="central" fontFamily={SANS} fontWeight={800} fontSize={11} fill="#fff">Woo</text>
     </g>
   )
   const b = BRAND[k]
@@ -155,7 +156,8 @@ const MIN_COL = 116
 function useLayout(flowIndex: number, view: number) {
   const flow = MAREA_FLOWS[flowIndex]
   const cols = Math.max(...flow.nodes.map((n) => n.c)) + 1
-  const colW = Math.min(170, Math.max(MIN_COL, (view - PAD * 2) / cols))
+  // en móvil, columnas algo más estrechas: entran más nodos a la vista
+  const colW = Math.min(170, Math.max(view < 520 ? 100 : MIN_COL, (view - PAD * 2) / cols))
   const width = Math.max(view, cols * colW + PAD * 2)
   const offX = (width - cols * colW) / 2
   const minL = Math.min(...flow.nodes.map((n) => n.l))
@@ -168,11 +170,11 @@ function useLayout(flowIndex: number, view: number) {
 }
 
 function Canvas({ flowIndex, active, setActive, onMore }: { flowIndex: number; active: number | null; setActive: (i: number | null) => void; onMore: (more: boolean) => void }) {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const t = TXT[useLocale() === "ca" ? "ca" : "es"]
   const [ref, view] = useWidth<HTMLDivElement>(960)
   const { flow, pos, colW, bottom, width, height } = useLayout(flowIndex, view)
-  const maxChars = Math.floor((colW - 10) / 6.4)
+  const maxChars = Math.floor((colW - 10) / 6.7)
   let backN = 0
 
   // desplazamiento: fundido en los bordes, pista de "desliza" y arrastre con el ratón
@@ -230,7 +232,7 @@ function Canvas({ flowIndex, active, setActive, onMore }: { flowIndex: number; a
               <g key={`${flowIndex}-${k}`}>
                 <path d={right ? `M${x1},${p.y} L${lx - W / 2},${p.y}` : ortho([[x1, p.y], [x1 + 14, p.y], [x1 + 14, ly - 9]])} fill="none" stroke={on ? tokens.petrol : EDGE} strokeWidth={on ? 2 : 1.5} />
                 <rect x={lx - W / 2} y={ly - 9} width={W} height={18} rx={9} fill={tokens.win} stroke={on ? tokens.petrol : EDGE} />
-                <text x={lx} y={ly + 0.5} textAnchor="middle" dominantBaseline="central" fontFamily={MONO} fontSize={9.5} fill={on ? tokens.petrol : tokens.muted}>{t.back(b + 1)}</text>
+                <text x={lx} y={ly + 0.5} textAnchor="middle" dominantBaseline="central" fontFamily={MONO} fontSize={11.5} fill={on ? tokens.petrol : tokens.muted}>{t.back(b + 1)}</text>
               </g>
             )
           } else {
@@ -258,12 +260,12 @@ function Canvas({ flowIndex, active, setActive, onMore }: { flowIndex: number; a
               transition={{ duration: 0.3, delay: reduce ? 0 : Math.min(i, 24) * 0.025 }}
               onMouseEnter={() => setActive(i)} onMouseLeave={() => setActive(null)}>
               <g transform={`translate(${x} ${y})`}>
-                <text x={-h} y={-h - 7} fontFamily={MONO} fontSize={9.5} fill={on ? tokens.petrol : tokens.muted}>{String(i + 1).padStart(2, "0")}</text>
+                <text x={-h} y={-h - 7} fontFamily={MONO} fontSize={11.5} fill={on ? tokens.petrol : tokens.muted}>{String(i + 1).padStart(2, "0")}</text>
                 <path d={shape} fill={tokens.win} stroke={on ? tokens.petrol : "rgba(20,32,29,.22)"} strokeWidth={on ? 2 : 1.2} />
                 <KindIcon k={n.k} />
                 {n.k !== "trigger" && <circle cx={-h} cy={0} r={3.5} fill={tokens.win} stroke="rgba(20,32,29,.35)" strokeWidth={1.2} />}
                 <circle cx={h} cy={0} r={3.5} fill={tokens.win} stroke="rgba(20,32,29,.35)" strokeWidth={1.2} />
-                <text textAnchor="middle" y={h + 16} fontFamily={SANS} fontSize={11.5} fontWeight={600} fill={on ? tokens.petrol : tokens.ink}>
+                <text textAnchor="middle" y={h + 16} fontFamily={SANS} fontSize={12} fontWeight={600} fill={on ? tokens.petrol : tokens.ink}>
                   {lines.map((l, j) => <tspan key={j} x={0} dy={j === 0 ? 0 : 14}>{l}</tspan>)}
                 </text>
               </g>
@@ -303,7 +305,7 @@ export default function MareaFlowViewer() {
           return (
             <ButtonBase key={f.id} role="tab" aria-selected={on} id={`flow-tab-${f.id}`} aria-controls="flow-panel"
               onClick={() => { setSel(i); setActive(null) }}
-              sx={{ borderRadius: 999, px: 1.75, py: 0.8, border: `1px solid ${on ? tokens.ink : tokens.line}`, bgcolor: on ? tokens.ink : tokens.win, color: on ? tokens.paper : tokens.ink, fontSize: 14, fontWeight: 600, transition: "background-color .2s, color .2s", "&:hover": { borderColor: tokens.ink }, "&.Mui-focusVisible": { outline: `2px solid ${tokens.petrol}`, outlineOffset: 2 }, "@media (prefers-reduced-motion: reduce)": { transition: "none" } }}>
+              sx={{ borderRadius: 999, px: 1.75, py: 0.8, minHeight: 44, border: `1px solid ${on ? tokens.ink : tokens.line}`, bgcolor: on ? tokens.ink : tokens.win, color: on ? tokens.paper : tokens.ink, fontSize: 14, fontWeight: 600, transition: "background-color .2s, color .2s", "&:hover": { borderColor: tokens.ink }, "&.Mui-focusVisible": { outline: `2px solid ${tokens.petrol}`, outlineOffset: 2 }, "@media (prefers-reduced-motion: reduce)": { transition: "none" } }}>
               {t.tabs[f.id]?.[0] ?? f.name}
             </ButtonBase>
           )
@@ -313,12 +315,12 @@ export default function MareaFlowViewer() {
       <Paper id="flow-panel" role="tabpanel" aria-labelledby={`flow-tab-${flow.id}`} elevation={2} sx={{ borderRadius: 3, overflow: "hidden", border: `1px solid ${tokens.lineSoft}`, bgcolor: tokens.win }}>
         <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", px: 2, py: 1.25, borderBottom: `1px solid ${tokens.lineSoft}`, minWidth: 0 }}>
           <Box component="svg" viewBox="0 0 24 24" aria-hidden sx={{ width: 16, height: 16, flexShrink: 0 }}><path d={siN8n.path} fill={`#${siN8n.hex}`} /></Box>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.ink, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 }}>{flow.name}</Typography>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, ml: "auto !important", whiteSpace: "nowrap", display: { xs: "none", sm: "block" } }}>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.ink, width: 0, flexGrow: 1, minWidth: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{flow.name}</Typography>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, ml: "auto !important", whiteSpace: "nowrap", display: { xs: "none", sm: "block" } }}>
             {flow.nodes.length} {t.nodes} · {flow.edges.length} {t.links}
           </Typography>
           {more && (
-            <Typography aria-hidden sx={{ fontFamily: fonts.mono, fontSize: 10.5, fontWeight: 700, color: tokens.petrol, border: `1px solid ${tokens.line}`, borderRadius: 999, px: 1, py: 0.2, whiteSpace: "nowrap", ml: { xs: "auto !important", sm: 1.25 } }}>
+            <Typography aria-hidden sx={{ fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 700, color: tokens.petrol, border: `1px solid ${tokens.line}`, borderRadius: 999, px: 1, py: 0.2, whiteSpace: "nowrap", ml: { xs: "auto !important", sm: 1.25 } }}>
               {t.scroll}
             </Typography>
           )}
@@ -331,18 +333,18 @@ export default function MareaFlowViewer() {
         <Box sx={{ px: { xs: 2, md: 3 }, py: { xs: 2.5, md: 3 }, borderTop: `1px solid ${tokens.lineSoft}` }}>
           <Typography variant="h3" sx={{ fontFamily: fonts.serif, fontSize: 20, fontWeight: 600, color: tokens.ink, mb: 0.5 }}>{title}</Typography>
           <Typography variant="body1" sx={{ color: tokens.body, fontSize: 15, mb: 2.5, maxWidth: 720 }}>{desc}</Typography>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, mb: 1 }}>{t.listTitle}</Typography>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mb: 1 }}>{t.listTitle}</Typography>
           <Box component="ol" sx={{ listStyle: "none", p: 0, m: 0, columnCount: { xs: 1, sm: 2, md: 3 }, columnGap: 4 }}>
             {flow.nodes.map((n, i) => {
               const on = active === i
               return (
                 <Box component="li" key={`${flow.id}-${i}`} onMouseEnter={() => setActive(i)} onMouseLeave={() => setActive(null)}
                   sx={{ breakInside: "avoid", display: "grid", gridTemplateColumns: "26px 1fr auto", alignItems: "baseline", gap: 1, py: 0.6, px: 0.75, mx: -0.75, borderRadius: 1, bgcolor: on ? tokens.surface : "transparent" }}>
-                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, fontWeight: 700, color: on ? tokens.petrol : tokens.muted }}>{String(i + 1).padStart(2, "0")}</Typography>
+                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 700, color: on ? tokens.petrol : tokens.muted }}>{String(i + 1).padStart(2, "0")}</Typography>
                   <Typography sx={{ fontSize: 14, fontWeight: 600, color: tokens.ink, minWidth: 0 }}>{n.n}</Typography>
                   <Stack direction="row" spacing={0.6} sx={{ alignItems: "center" }}>
                     <Box sx={{ width: 6, height: 6, borderRadius: 999, bgcolor: kindColor(n.k), flexShrink: 0 }} />
-                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted, whiteSpace: "nowrap" }}>{t.kinds[n.k]}</Typography>
+                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, whiteSpace: "nowrap" }}>{t.kinds[n.k]}</Typography>
                   </Stack>
                 </Box>
               )
@@ -350,7 +352,7 @@ export default function MareaFlowViewer() {
           </Box>
         </Box>
       </Paper>
-      <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, mt: 1.5 }}>{t.note}</Typography>
+      <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mt: 1.5 }}>{t.note}</Typography>
     </Box>
   )
 }

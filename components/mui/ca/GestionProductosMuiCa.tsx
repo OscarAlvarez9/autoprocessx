@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Link from "@/components/LocaleLink"
-import { motion, useReducedMotion } from "motion/react"
+import { motion } from "motion/react"
 import Box from "@mui/material/Box"
 import Container from "@mui/material/Container"
 import Stack from "@mui/material/Stack"
@@ -12,7 +12,7 @@ import Accordion from "@mui/material/Accordion"
 import AccordionSummary from "@mui/material/AccordionSummary"
 import AccordionDetails from "@mui/material/AccordionDetails"
 import { tokens, fonts } from "@/lib/mui/theme"
-import { SiteHeader, SiteFooter, DiagnosticoCTA, ServiceHero, Reveal, ArtifactWindow, Crumbs } from "@/components/mui/shared"
+import { SiteHeader, SiteFooter, DiagnosticoCTA, ServiceHero, Reveal, ArtifactWindow, Crumbs, useReducedMotionSafe } from "@/components/mui/shared"
 import { casosDeepCa } from "@/lib/casesDeepCa"
 import { GESTION_PRODUCTOS_FAQS_CA } from "@/lib/gestionProductosFaqsCa"
 import MareaFlowViewer from "@/components/mui/MareaFlowViewer"
@@ -47,9 +47,10 @@ const REGISTRO: [string, string][] = [
 ]
 
 function RevisionQueueArt() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   // nre. de productes ja aprovats; amb moviment reduït es queda a mitges
-  const [ok, setOk] = useState(reduce ? 2 : 0)
+  const [okRaw, setOk] = useState(0)
+  const ok = reduce ? 2 : okRaw
   useEffect(() => {
     if (reduce) return
     const t = setInterval(() => setOk((v) => (v >= COLA.length ? 0 : v + 1)), 1600)
@@ -58,10 +59,10 @@ function RevisionQueueArt() {
   const pend = COLA.length - ok
   return (
     <ArtifactWindow tag="safata de revisió · productes nous" ratio="16 / 11">
-      <Box sx={{ height: "100%", display: "flex", flexDirection: "column" }}>
+      <Box sx={{ height: { xs: "auto", sm: "100%" }, minHeight: { xs: "100%", sm: 0 }, display: "flex", flexDirection: "column" }}>
         <Stack direction="row" sx={{ alignItems: "baseline", justifyContent: "space-between", mb: 1 }}>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.muted }}>preparat pel sistema · en esborrany</Typography>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, fontWeight: 700, color: pend ? tokens.ink : tokens.teal }}>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, sm: 9.5 }, color: tokens.muted }}>preparat pel sistema · en esborrany</Typography>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, sm: 9.5 }, fontWeight: 700, color: pend ? tokens.ink : tokens.teal, whiteSpace: "nowrap", flexShrink: 0, pl: 1 }}>
             {pend ? `${pend} per revisar` : "tot revisat"}
           </Typography>
         </Stack>
@@ -70,34 +71,34 @@ function RevisionQueueArt() {
             const done = i < ok
             return (
               <Box key={name} sx={{ display: "grid", gridTemplateColumns: { xs: "1fr auto", sm: "1fr auto auto" }, alignItems: "center", gap: 1, bgcolor: tokens.win, border: `1px solid ${done ? `${tokens.teal}44` : tokens.lineSoft}`, borderRadius: 1.5, px: 1, py: 0.7, transition: "border-color .3s", "@media (prefers-reduced-motion: reduce)": { transition: "none" } }}>
-                <Typography sx={{ fontSize: { xs: 11, md: 12 }, fontWeight: 600, color: tokens.ink, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{name}</Typography>
+                <Typography sx={{ fontSize: { xs: 12, md: 12 }, fontWeight: 600, color: tokens.ink, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{name}</Typography>
                 <Stack direction="row" spacing={0.5} sx={{ display: { xs: "none", sm: "flex" } }}>
                   {CHECKS.map((c) => (
-                    <Typography key={c} sx={{ fontFamily: fonts.mono, fontSize: 8.5, color: tokens.teal, border: `1px solid ${tokens.teal}33`, borderRadius: 999, px: 0.6, py: 0.1 }}>✓ {c}</Typography>
+                    <Typography key={c} sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, sm: 8.5 }, color: tokens.teal, border: `1px solid ${tokens.teal}33`, borderRadius: 999, px: 0.6, py: 0.1 }}>✓ {c}</Typography>
                   ))}
                 </Stack>
                 <Box component={motion.div} key={done ? "ok" : "rev"} initial={reduce ? false : { opacity: 0, y: 3 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}
                   sx={{ minWidth: 64, textAlign: "center", borderRadius: 999, px: 0.9, py: 0.2, bgcolor: done ? tokens.teal : "transparent", border: `1px solid ${done ? tokens.teal : tokens.line}` }}>
-                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 9, fontWeight: 700, color: done ? tokens.win : tokens.ink, whiteSpace: "nowrap" }}>{done ? "aprovat" : "revisar"}</Typography>
+                  <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, sm: 9 }, fontWeight: 700, color: done ? tokens.win : tokens.ink, whiteSpace: "nowrap" }}>{done ? "aprovat" : "revisar"}</Typography>
                 </Box>
               </Box>
             )
           })}
         </Stack>
         <Box sx={{ mt: 1.25, pt: 1, borderTop: `1px dashed ${tokens.line}`, display: "flex", justifyContent: "space-between", gap: 1 }}>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.muted }}>només es publica el que està aprovat i complet</Typography>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, fontWeight: 700, color: tokens.teal }}>{ok} a la botiga</Typography>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, sm: 9.5 }, color: tokens.muted }}>només es publica el que està aprovat i complet</Typography>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, sm: 9.5 }, fontWeight: 700, color: tokens.teal, whiteSpace: "nowrap", flexShrink: 0 }}>{ok} a la botiga</Typography>
         </Box>
         <Box sx={{ mt: 1.5, bgcolor: tokens.surface, borderRadius: 1.5, px: 1.25, py: 1 }}>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.muted, mb: 0.5 }}>el que el sistema ja ha fet avui</Typography>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, sm: 9.5 }, color: tokens.muted, mb: 0.5 }}>el que el sistema ja ha fet avui</Typography>
           {REGISTRO.map(([h, t]) => (
             <Stack key={h} direction="row" spacing={1.25} sx={{ py: 0.25 }}>
-              <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 9, md: 10 }, color: tokens.muted, flexShrink: 0 }}>{h}</Typography>
-              <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 9, md: 10 }, color: tokens.ink, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{t}</Typography>
+              <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, md: 10 }, color: tokens.muted, flexShrink: 0 }}>{h}</Typography>
+              <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, md: 10 }, color: tokens.ink, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{t}</Typography>
             </Stack>
           ))}
         </Box>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 9, color: tokens.muted, mt: "auto", pt: 1 }}>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, sm: 9 }, color: tokens.muted, mt: "auto", pt: 1 }}>
           esquema il·lustratiu · el sistema prepara, el teu equip decideix
         </Typography>
       </Box>
@@ -304,11 +305,11 @@ function Modulos() {
 }
 
 function CasosDeUso() {
-  const label = (t: string) => <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, fontWeight: 700, color: tokens.muted, mb: 0.5 }}>{t}</Typography>
+  const label = (t: string) => <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, sm: 11 }, fontWeight: 700, color: tokens.muted, mb: 0.5 }}>{t}</Typography>
   const flowLink = ([id, name]: [string, string]) => (
-    <Box key={id} component="a" href={`#flujo-${id}`} sx={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5, border: `1px solid ${tokens.line}`, borderRadius: 999, px: 1.25, py: 0.4, bgcolor: tokens.win, "&:hover": { borderColor: tokens.petrol } }}>
-      <Typography component="span" sx={{ fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 600, color: tokens.ink }}>{name}</Typography>
-      <Box component="span" sx={{ color: tokens.petrol, fontFamily: fonts.mono, fontSize: 11 }}>↓</Box>
+    <Box key={id} component="a" href={`#flujo-${id}`} sx={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5, border: `1px solid ${tokens.line}`, borderRadius: 999, px: 1.25, py: 0.4, minHeight: 44, bgcolor: tokens.win, "&:hover": { borderColor: tokens.petrol } }}>
+      <Typography component="span" sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, sm: 11.5 }, fontWeight: 600, color: tokens.ink }}>{name}</Typography>
+      <Box component="span" sx={{ color: tokens.petrol, fontFamily: fonts.mono, fontSize: { xs: 12, sm: 11 } }}>↓</Box>
     </Box>
   )
   return (
@@ -338,13 +339,13 @@ function CasosDeUso() {
                   </Box>
                 </Box>
                 {u.prueba && (
-                  <Typography variant="body2" sx={{ color: tokens.ink, fontSize: 14.5, fontWeight: 600, mb: 2 }}>
+                  <Typography variant="body2" sx={{ color: tokens.ink, fontSize: { xs: 15, md: 14.5 }, fontWeight: 600, mb: 2 }}>
                     {u.prueba}{" "}
                     <Box component={Link} href="/casos-de-exito/marea-es" sx={{ ...linkSx, fontWeight: 600 }}>Veure el cas</Box>
                   </Typography>
                 )}
                 {u.leer && (
-                  <Typography variant="body2" sx={{ color: tokens.muted, fontSize: 14, mb: 2 }}>
+                  <Typography variant="body2" sx={{ color: tokens.muted, fontSize: { xs: 15, md: 14 }, mb: 2 }}>
                     Per llegir:{" "}
                     {u.leer.map(([href, txt], j) => (
                       <Box component="span" key={href}>
@@ -357,11 +358,11 @@ function CasosDeUso() {
                 <Box sx={{ mt: "auto", pt: 2, borderTop: `1px dashed ${tokens.line}` }}>
                   {u.flujos.length > 0 && (
                     <Stack direction="row" sx={{ flexWrap: "wrap", alignItems: "center", gap: 1 }}>
-                      <Typography component="span" sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, mr: 0.5 }}>flux real</Typography>
+                      <Typography component="span" sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, sm: 11 }, color: tokens.muted, mr: 0.5 }}>flux real</Typography>
                       {u.flujos.map(flowLink)}
                     </Stack>
                   )}
-                  {u.base && <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mt: u.flujos.length ? 1.25 : 0 }}>{u.base}</Typography>}
+                  {u.base && <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, sm: 11.5 }, color: tokens.muted, mt: u.flujos.length ? 1.25 : 0 }}>{u.base}</Typography>}
                 </Box>
               </Box>
             </Reveal>
@@ -413,12 +414,12 @@ function ComoFunciona() {
                   <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 1.5 }}>
                     <Typography sx={{ fontFamily: fonts.serif, fontSize: 30, fontWeight: 600, lineHeight: 1, color: tokens.petrol }}>{i + 1}</Typography>
                     <Box sx={{ borderRadius: 999, px: 1, py: 0.2, bgcolor: equipo ? tokens.ink : "transparent", border: `1px solid ${equipo ? tokens.ink : tokens.line}` }}>
-                      <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, fontWeight: 700, color: equipo ? tokens.accentSoft : tokens.muted }}>{quien}</Typography>
+                      <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, sm: 10.5 }, fontWeight: 700, color: equipo ? tokens.accentSoft : tokens.muted }}>{quien}</Typography>
                     </Box>
                   </Stack>
                   <Typography variant="h3" sx={{ fontFamily: fonts.serif, fontSize: 19, fontWeight: 600, color: tokens.ink, mb: 0.75 }}>{t}</Typography>
                   <Typography variant="body1" sx={{ color: tokens.body, fontSize: 15 }}>{d}</Typography>
-                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mt: 1.25, pt: 1, borderTop: `1px dashed ${tokens.line}` }}>{donde}</Typography>
+                  <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, sm: 11.5 }, color: tokens.muted, mt: 1.25, pt: 1, borderTop: `1px dashed ${tokens.line}` }}>{donde}</Typography>
                 </Reveal>
               </Box>
             )
@@ -487,11 +488,11 @@ function EnProduccion() {
                   <Box key={m.label} sx={{ pl: i % 2 === 0 ? 0 : 3, borderLeft: i % 2 === 0 ? "none" : `1px solid ${tokens.lineSoft}` }}>
                     <Typography sx={{ fontFamily: fonts.serif, fontSize: { xs: 34, md: 42 }, fontWeight: 600, lineHeight: 1, color: tokens.petrol }}>{m.value}</Typography>
                     <Typography sx={{ fontSize: 14.5, fontWeight: 700, color: tokens.ink, mt: 1 }}>{m.label}</Typography>
-                    {m.note && <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, mt: 0.4 }}>{m.note}</Typography>}
+                    {m.note && <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, sm: 11 }, color: tokens.muted, mt: 0.4 }}>{m.note}</Typography>}
                   </Box>
                 ))}
               </Box>
-              <Button component={Link} href="/casos-de-exito/marea-es" sx={{ color: tokens.ink, fontWeight: 700, px: 0, mt: { xs: 3.5, md: 4.5 }, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
+              <Button component={Link} href="/casos-de-exito/marea-es" sx={{ color: tokens.ink, fontWeight: 700, px: 0, minHeight: 44, mt: { xs: 3.5, md: 4.5 }, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
                 {"Veure el cas d'èxit de Marea"} <Box component="span" sx={{ color: tokens.petrol, ml: 0.5 }}>↗</Box>
               </Button>
             </Box>
@@ -509,7 +510,7 @@ function SobreTuTienda() {
     { title: "On es publica", body: "Avui en producció sobre WooCommerce. A Shopify o Magento canvien els connectors, no la lògica.", items: [["WooCommerce", "/agencia-woocommerce"], ["Shopify", "/agencia-shopify"]] },
   ]
   const chip = ([label, href]: [string, string?]) => {
-    const sx = { textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5, border: `1px solid ${tokens.line}`, borderRadius: 999, px: 1.5, py: 0.6, bgcolor: tokens.win } as const
+    const sx = { textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5, border: `1px solid ${tokens.line}`, borderRadius: 999, px: 1.5, py: 0.6, minHeight: 44, bgcolor: tokens.win } as const
     const text = <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: tokens.ink }}>{label}</Typography>
     if (!href) return <Box key={label} sx={sx}>{text}</Box>
     return (
@@ -542,7 +543,7 @@ function SobreTuTienda() {
           ))}
         </Box>
         <Reveal delay={0.1}>
-          <Typography variant="body2" sx={{ color: tokens.muted, mt: { xs: 6, md: 8 }, textAlign: "center", maxWidth: 640, mx: "auto" }}>
+          <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: tokens.muted, mt: { xs: 6, md: 8 }, textAlign: "center", maxWidth: 640, mx: "auto" }}>
             Si a més vols automatitzar comandes, feeds o reporting, això és l&apos;
             <Box component={Link} href="/servicios/automatizaciones" sx={linkSx}>automatització de l&apos;operativa</Box>. I si busques trànsit i conversió sobre aquest catàleg, el{" "}
             <Box component={Link} href="/servicios/crecimiento-ecommerce" sx={linkSx}>pack Creixement ecommerce</Box>.

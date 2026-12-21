@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { motion, useReducedMotion } from "motion/react"
+import { motion, MotionConfig } from "motion/react"
+import { useReducedMotionSafe } from "@/components/mui/shared"
 import Box from "@mui/material/Box"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
@@ -34,21 +35,23 @@ function WatchGlyph({ size = 26, hand = tokens.bronze }: { size?: number; hand?:
 // Ventana de artefacto autocontenida (barra + tag + slot derecho opcional).
 function Frame({ tag, right, minH, children }: { tag: string; right?: React.ReactNode; minH?: number; children: React.ReactNode }) {
   return (
-    <Paper elevation={2} sx={{ borderRadius: 3, overflow: "hidden", border: `1px solid ${tokens.lineSoft}`, bgcolor: tokens.win }}>
-      <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", px: 2, py: 1.25, borderBottom: `1px solid ${tokens.lineSoft}` }}>
-        <Stack direction="row" spacing={0.75}>
-          {[0, 1, 2].map((d) => <Box key={d} sx={{ width: 9, height: 9, borderRadius: 999, bgcolor: "#D8DAD6" }} />)}
+    <MotionConfig reducedMotion="user">
+      <Paper elevation={2} sx={{ borderRadius: 3, overflow: "hidden", border: `1px solid ${tokens.lineSoft}`, bgcolor: tokens.win }}>
+        <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", px: 2, py: 1.25, borderBottom: `1px solid ${tokens.lineSoft}` }}>
+          <Stack direction="row" spacing={0.75}>
+            {[0, 1, 2].map((d) => <Box key={d} sx={{ width: 9, height: 9, borderRadius: 999, bgcolor: "#D8DAD6" }} />)}
+          </Stack>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, width: 0, flexGrow: 1, minWidth: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{tag}</Typography>
+          {right && <Box sx={{ ml: "auto", flexShrink: 0 }}>{right}</Box>}
         </Stack>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted }}>{tag}</Typography>
-        {right && <Box sx={{ ml: "auto" }}>{right}</Box>}
-      </Stack>
-      <Box sx={{ minHeight: minH }}>{children}</Box>
-    </Paper>
+        <Box sx={{ minHeight: minH }}>{children}</Box>
+      </Paper>
+    </MotionConfig>
   )
 }
 
 function Dots() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   return (
     <Stack direction="row" spacing={0.5} sx={{ px: 1.5, py: 1.25 }}>
       {[0, 1, 2].map((d) => (
@@ -88,10 +91,10 @@ function ProductCard({ id }: { id: string }) {
       </Box>
       <Box sx={{ flex: 1, minWidth: 0 }}>
         <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: tokens.ink, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{p.n}</Typography>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted }}>{p.p}</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted }}>{p.p}</Typography>
       </Box>
       <Box sx={{ border: `1px solid ${tokens.red}`, color: tokens.red, borderRadius: 1.5, px: 1, py: 0.35 }}>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, fontWeight: 700 }}>{ca ? "Afegir" : "Añadir"}</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 700 }}>{ca ? "Afegir" : "Añadir"}</Typography>
       </Box>
     </Stack>
   )
@@ -145,10 +148,10 @@ const SCRIPT_CA: Step[] = [
 ]
 
 export function AgentChatSimulator() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const ca = useLocale() === "ca"
   const script = ca ? SCRIPT_CA : SCRIPT
-  const [i, setI] = useState(reduce ? SCRIPT.length : 1)
+  const [i, setI] = useState(1)
   const [paused, setPaused] = useState(false)
   const scRef = useRef<HTMLDivElement>(null)
 
@@ -158,11 +161,12 @@ export function AgentChatSimulator() {
     return () => clearInterval(t)
   }, [reduce, paused])
 
+  const shown = reduce ? script.filter((s) => s.k !== "typing") : script.slice(0, i)
+  const count = shown.length
+
   useEffect(() => {
     if (scRef.current) scRef.current.scrollTop = scRef.current.scrollHeight
-  }, [i])
-
-  const shown = reduce ? script.filter((s) => s.k !== "typing") : script.slice(0, i)
+  }, [count])
   const cart = shown.filter((s) => s.k === "cart").length
 
   const cartBadge = (
@@ -170,7 +174,7 @@ export function AgentChatSimulator() {
       <Box component="span" sx={{ fontSize: 13 }}>🛒</Box>
       {cart > 0 && (
         <Box component={motion.span} key={cart} initial={reduce ? false : { scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 400, damping: 18 }}
-          sx={{ minWidth: 16, height: 16, px: 0.5, borderRadius: 999, bgcolor: tokens.red, color: "#fff", fontFamily: fonts.mono, fontSize: 10, fontWeight: 700, display: "grid", placeItems: "center" }}>
+          sx={{ minWidth: 16, height: 16, px: 0.5, borderRadius: 999, bgcolor: tokens.red, color: "#fff", fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 700, display: "grid", placeItems: "center" }}>
           {cart}
         </Box>
       )}
@@ -180,7 +184,10 @@ export function AgentChatSimulator() {
   return (
     <Box onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <Frame tag={ca ? "agent · catàleg real" : "agente · catálogo real"} right={cartBadge} minH={0}>
-        <Box ref={scRef} sx={{ height: { xs: 300, sm: 340 }, overflowY: "auto", p: 2, display: "flex", flexDirection: "column", gap: 1.1 }}>
+        <Box ref={scRef} sx={{ height: { xs: 320, sm: 340 }, overflowY: "auto", p: 2, display: "flex", flexDirection: "column", gap: 1.1,
+          // el chat arranca desplazado al último mensaje: el de arriba se funde en
+          // vez de verse cortado en seco
+          maskImage: "linear-gradient(to bottom, transparent 0, #000 28px)", WebkitMaskImage: "linear-gradient(to bottom, transparent 0, #000 28px)" }}>
           {shown.map((s, idx) => {
             if (s.k === "typing") {
               if (idx !== shown.length - 1) return null
@@ -190,7 +197,7 @@ export function AgentChatSimulator() {
               return (
                 <Box key={idx} component={motion.div} initial={reduce ? false : { scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
                   sx={{ alignSelf: "center", display: "inline-flex", alignItems: "center", gap: 0.75, bgcolor: tokens.teal, color: "#fff", borderRadius: 1.5, px: 1.25, py: 0.5 }}>
-                  <Typography sx={{ fontSize: 11, fontWeight: 700 }}>✓ {s.text}</Typography>
+                  <Typography sx={{ fontSize: 11.5, fontWeight: 700 }}>✓ {s.text}</Typography>
                 </Box>
               )
             }
@@ -209,7 +216,7 @@ export function AgentChatSimulator() {
           })}
         </Box>
         <Box sx={{ borderTop: `1px solid ${tokens.lineSoft}`, px: 2, py: 1 }}>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted }}>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted }}>
             {ca ? `// ancorat al catàleg · si no sé l'estoc, ho dic` : `// anclado al catálogo · si no sé el stock, lo digo`}
           </Typography>
         </Box>
@@ -223,7 +230,7 @@ export function AgentChatSimulator() {
    ============================================================ */
 
 export function GroundingViz() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const [mode, setMode] = useState<"in" | "out">("in")
   const usedId = "acero"
   const ca = useLocale() === "ca"
@@ -235,7 +242,7 @@ export function GroundingViz() {
         <Stack direction="row" spacing={1} sx={{ mb: 2 }}>
           {(["in", "out"] as const).map((m) => (
             <Button key={m} onClick={() => setMode(m)} disableRipple
-              sx={{ px: { xs: 1, sm: 1.5 }, py: 0.5, borderRadius: 999, minWidth: 0, fontFamily: fonts.mono, fontSize: { xs: 10.5, sm: 11.5 }, fontWeight: 600, textTransform: "none",
+              sx={{ px: { xs: 1.25, sm: 1.5 }, py: 0.5, minHeight: { xs: 44, md: 32 }, borderRadius: 999, minWidth: 0, fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 600, textTransform: "none",
                 color: mode === m ? "#fff" : tokens.body, bgcolor: mode === m ? tokens.petrol : "transparent", border: `1px solid ${mode === m ? tokens.petrol : tokens.line}`,
                 "&:hover": { bgcolor: mode === m ? tokens.petrol : tokens.surface } }}>
               {m === "in" ? (ca ? "Al catàleg" : "En catálogo") : (ca ? "Fora de catàleg" : "Fuera de catálogo")}
@@ -253,7 +260,7 @@ export function GroundingViz() {
 
           {/* Catálogo */}
           <Box sx={{ border: `1px solid ${tokens.line}`, borderRadius: 2, overflow: "hidden" }}>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted, px: 1.25, py: 0.75, borderBottom: `1px solid ${tokens.lineSoft}`, bgcolor: tokens.surface }}>{ca ? "catàleg · temps real" : "catálogo · tiempo real"}</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, px: 1.25, py: 0.75, borderBottom: `1px solid ${tokens.lineSoft}`, bgcolor: tokens.surface }}>{ca ? "catàleg · temps real" : "catálogo · tiempo real"}</Typography>
             {catalog.map((c) => {
               const on = mode === "in" && c.id === usedId
               return (
@@ -261,8 +268,8 @@ export function GroundingViz() {
                   sx={{ display: "flex", alignItems: "center", gap: 1, px: 1.25, py: 0.85, borderBottom: `1px solid ${tokens.lineSoft}`, borderLeft: `2px solid ${on ? tokens.teal : "transparent"}` }}>
                   <WatchGlyph size={18} />
                   <Typography sx={{ fontSize: 11.5, color: tokens.ink, flex: 1 }}>{c.n}</Typography>
-                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.body }}>{c.p}</Typography>
-                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: c.ok ? tokens.teal : tokens.muted, width: 42, textAlign: "right" }}>{c.stock}</Typography>
+                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.body }}>{c.p}</Typography>
+                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: c.ok ? tokens.teal : tokens.muted, width: 42, textAlign: "right" }}>{c.stock}</Typography>
                 </Box>
               )
             })}
@@ -274,7 +281,7 @@ export function GroundingViz() {
               <Typography sx={{ fontSize: 13, color: tokens.ink }}>
                 {ca ? <>Sí: l&apos;<b>Automàtic Acer</b> a 249€, en queden 3 u. Te&apos;l deixo a la cistella.</> : <>Sí: el <b>Automático Acero</b> a 249€, quedan 3 uds. Te lo dejo en el carrito.</>}
               </Typography>
-              <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.teal, mt: 0.75 }}>{ca ? "font: catàleg · fila utilitzada" : "fuente: catálogo · fila usada"}</Typography>
+              <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.teal, mt: 0.75 }}>{ca ? "font: catàleg · fila utilitzada" : "fuente: catálogo · fila usada"}</Typography>
             </Bubble>
           ) : (
             <Box>
@@ -282,10 +289,10 @@ export function GroundingViz() {
                 <Typography sx={{ fontSize: 13, color: tokens.ink }}>
                   {ca ? "Ara mateix no tinc aquesta dada. Te la confirmo amb l'equip abans de prometre't res." : "No tengo ese dato ahora mismo. Te lo confirmo con el equipo antes de prometerte nada."}
                 </Typography>
-                <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.muted, mt: 0.75 }}>{ca ? "sense coincidència al catàleg · no s'inventa res" : "sin coincidencia en catálogo · no inventa"}</Typography>
+                <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mt: 0.75 }}>{ca ? "sense coincidència al catàleg · no s'inventa res" : "sin coincidencia en catálogo · no inventa"}</Typography>
               </Bubble>
               <Box sx={{ mt: 1, display: "inline-flex", alignItems: "center", gap: 0.75, border: `1px solid ${tokens.petrol}`, color: tokens.petrol, borderRadius: 1.5, px: 1, py: 0.5 }}>
-                <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, fontWeight: 700 }}>{ca ? "→ derivar a una persona" : "→ derivar a humano"}</Typography>
+                <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 700 }}>{ca ? "→ derivar a una persona" : "→ derivar a humano"}</Typography>
               </Box>
             </Box>
           )}
@@ -311,7 +318,7 @@ const DUAL_MSGS_CA: typeof DUAL_MSGS = [
 
 export function DualChannel() {
   const [ch, setCh] = useState<"web" | "wa">("web")
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const ca = useLocale() === "ca"
   const wa = ch === "wa"
   return (
@@ -320,7 +327,7 @@ export function DualChannel() {
       right={
         <Stack direction="row" spacing={0.5} sx={{ bgcolor: tokens.surface, borderRadius: 999, p: 0.4 }}>
           {(["web", "wa"] as const).map((c) => (
-            <Button key={c} onClick={() => setCh(c)} disableRipple sx={{ minWidth: 0, px: 1.25, py: 0.25, borderRadius: 999, fontFamily: fonts.mono, fontSize: 10.5, fontWeight: 600, textTransform: "none", color: ch === c ? "#fff" : tokens.muted, bgcolor: ch === c ? (c === "wa" ? WA : tokens.petrol) : "transparent" }}>
+            <Button key={c} onClick={() => setCh(c)} disableRipple sx={{ minWidth: 0, px: 1.25, py: 0.25, position: "relative", "&::after": { content: '""', position: "absolute", inset: "-10px -2px" }, borderRadius: 999, fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 600, textTransform: "none", color: ch === c ? "#fff" : tokens.muted, bgcolor: ch === c ? (c === "wa" ? WA : tokens.petrol) : "transparent" }}>
               {c === "web" ? "Web" : "WhatsApp"}
             </Button>
           ))}
@@ -342,7 +349,7 @@ export function DualChannel() {
               <WatchGlyph size={15} />
             </Box>
             <Typography sx={{ fontSize: 12, fontWeight: 700, color: wa ? "#fff" : tokens.ink }}>marea.es</Typography>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: wa ? "#ffffffcc" : tokens.muted, ml: "auto" }}>{wa ? (ca ? "en línia" : "en línea") : (ca ? "assistent · web" : "asistente · web")}</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: wa ? "#ffffffcc" : tokens.muted, ml: "auto" }}>{wa ? (ca ? "en línia" : "en línea") : (ca ? "assistent · web" : "asistente · web")}</Typography>
           </Stack>
           <Stack spacing={1} sx={{ p: 1.5, minHeight: 150 }}>
             {(ca ? DUAL_MSGS_CA : DUAL_MSGS).map((m, k) => (
@@ -350,15 +357,15 @@ export function DualChannel() {
                 <Box sx={{ px: 1.25, py: 0.85, borderRadius: 2, bgcolor: wa ? (m.side === "user" ? "#DCF8C6" : "#fff") : (m.side === "user" ? "#EEF0EC" : "#F4FAF7"), border: wa ? "none" : `1px solid ${m.side === "user" ? "transparent" : `${tokens.teal}22`}` }}>
                   <Typography sx={{ fontSize: 12.5, color: tokens.ink }}>{m.text}</Typography>
                   <Stack direction="row" spacing={0.5} sx={{ justifyContent: "flex-end", alignItems: "center", mt: 0.25 }}>
-                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 8.5, color: tokens.muted }}>{k === 0 ? "12:04" : "12:04"}</Typography>
-                    {wa && m.side === "user" && <Box component="span" sx={{ fontSize: 10, color: "#34B7F1", lineHeight: 1 }}>✓✓</Box>}
+                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted }}>{k === 0 ? "12:04" : "12:04"}</Typography>
+                    {wa && m.side === "user" && <Box component="span" sx={{ fontSize: 11, color: "#34B7F1", lineHeight: 1 }}>✓✓</Box>}
                   </Stack>
                 </Box>
               </Box>
             ))}
           </Stack>
         </Box>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted, mt: 1.5 }}>{ca ? `// mateix cervell, dos canals` : `// mismo cerebro, dos canales`}</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mt: 1.5 }}>{ca ? `// mateix cervell, dos canals` : `// mismo cerebro, dos canales`}</Typography>
       </Box>
     </Frame>
   )
@@ -369,7 +376,7 @@ export function DualChannel() {
    ============================================================ */
 
 function Meter({ tag, before, after, lift, fill }: { tag: string; before: string; after: string; lift: string; fill: number }) {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const ca = useLocale() === "ca"
   return (
     <Frame tag={tag}>
@@ -385,7 +392,7 @@ function Meter({ tag, before, after, lift, fill }: { tag: string; before: string
         <Box sx={{ height: 8, borderRadius: 999, bgcolor: tokens.surface, overflow: "hidden" }}>
           <Box component={motion.div} initial={reduce ? false : { width: 0 }} whileInView={{ width: `${fill}%` }} viewport={{ once: true }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }} sx={{ height: "100%", bgcolor: tokens.teal }} />
         </Box>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted, mt: 1.5 }}>{ca ? `// il·lustratiu, no una promesa · dada real al diagnòstic` : `// ilustrativo, no una promesa · dato real en el diagnóstico`}</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mt: 1.5 }}>{ca ? `// il·lustratiu, no una promesa · dada real al diagnòstic` : `// ilustrativo, no una promesa · dato real en el diagnóstico`}</Typography>
       </Box>
     </Frame>
   )
@@ -423,7 +430,7 @@ const RECOVERY_CA: typeof RECOVERY = [
 ]
 
 export function CartRecovery() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const ca = useLocale() === "ca"
   const recovery = ca ? RECOVERY_CA : RECOVERY
   return (
@@ -434,7 +441,7 @@ export function CartRecovery() {
             return (
               <Box key={k} component={motion.div} initial={reduce ? false : { opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: k * 0.5 }}
                 sx={{ alignSelf: "center", bgcolor: tokens.surface, border: `1px solid ${tokens.lineSoft}`, borderRadius: 1.5, px: 1.25, py: 0.5 }}>
-                <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted }}>{m.text}</Typography>
+                <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted }}>{m.text}</Typography>
               </Box>
             )
           }
@@ -443,7 +450,7 @@ export function CartRecovery() {
               sx={{ alignSelf: m.side === "user" ? "flex-end" : "flex-start", maxWidth: "86%" }}>
               <Box sx={{ px: 1.5, py: 1, borderRadius: m.side === "user" ? "14px 14px 4px 14px" : "14px 14px 14px 4px", bgcolor: m.side === "user" ? "#EEF0EC" : "#F4FAF7", border: m.side === "user" ? "none" : `1px solid ${tokens.teal}22` }}>
                 <Typography sx={{ fontSize: 13, color: tokens.ink }}>{m.text}</Typography>
-                <Typography sx={{ fontFamily: fonts.mono, fontSize: 8.5, color: tokens.muted, textAlign: "right", mt: 0.25 }}>{m.t}</Typography>
+                <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, textAlign: "right", mt: 0.25 }}>{m.t}</Typography>
               </Box>
             </Box>
           )
@@ -474,7 +481,7 @@ const MISSED_CA: typeof MISSED = [
 ]
 
 export function MissedSalesTimeline() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const ca = useLocale() === "ca"
   const missed = ca ? MISSED_CA : MISSED
   return (
@@ -486,8 +493,8 @@ export function MissedSalesTimeline() {
             <Box sx={{ px: 1.5, py: 1, borderRadius: "14px 14px 14px 4px", bgcolor: tokens.surface, border: `1px solid ${tokens.lineSoft}` }}>
               <Typography sx={{ fontSize: 13, color: tokens.ink }}>{m.text}</Typography>
               <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", mt: 0.35 }}>
-                <Typography sx={{ fontFamily: fonts.mono, fontSize: 8.5, color: tokens.muted }}>{m.t}</Typography>
-                <Typography sx={{ fontFamily: fonts.mono, fontSize: 8.5, color: tokens.brick }}>{ca ? "· vist, sense resposta" : "· visto, sin respuesta"}</Typography>
+                <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted }}>{m.t}</Typography>
+                <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.brick }}>{ca ? "· vist, sense resposta" : "· visto, sin respuesta"}</Typography>
               </Stack>
             </Box>
           </Box>
@@ -498,7 +505,7 @@ export function MissedSalesTimeline() {
             <Box sx={{ flex: 1, height: 6, borderRadius: 999, bgcolor: tokens.surface, overflow: "hidden" }}>
               <Box component={motion.div} initial={reduce ? false : { width: "90%" }} whileInView={{ width: "22%" }} viewport={{ once: true }} transition={{ duration: 1.2, delay: MISSED.length * 0.4 }} sx={{ height: "100%", bgcolor: tokens.brick }} />
             </Box>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.brick }}>{ca ? "cistella refredant-se" : "carrito enfriándose"}</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.brick }}>{ca ? "cistella refredant-se" : "carrito enfriándose"}</Typography>
           </Stack>
         </Box>
       </Box>
@@ -550,7 +557,7 @@ const DEMO_QA_CA: typeof DEMO_QA = [
 ]
 
 export function AgentDemo() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const ca = useLocale() === "ca"
   const demoQa = ca ? DEMO_QA_CA : DEMO_QA
   const [msgs, setMsgs] = useState<{ side: "user" | "agent"; text: string; src?: string }[]>([
@@ -571,7 +578,7 @@ export function AgentDemo() {
           <Box key={k} component={motion.div} initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} sx={{ display: "flex", flexDirection: "column", alignItems: m.side === "user" ? "flex-end" : "flex-start" }}>
             <Bubble side={m.side}>
               <Typography sx={{ fontSize: 13.5, color: tokens.ink }}>{m.text}</Typography>
-              {m.src && <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: m.src === "catálogo" || m.src === "catàleg" ? tokens.teal : tokens.muted, mt: 0.5 }}>{ca ? "font: " : "fuente: "}{m.src}</Typography>}
+              {m.src && <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: m.src === "catálogo" || m.src === "catàleg" ? tokens.teal : tokens.muted, mt: 0.5 }}>{ca ? "font: " : "fuente: "}{m.src}</Typography>}
             </Bubble>
           </Box>
         ))}
@@ -579,12 +586,12 @@ export function AgentDemo() {
       <Box sx={{ borderTop: `1px solid ${tokens.lineSoft}`, p: 1.5 }}>
         <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", gap: 1 }}>
           {demoQa.map((qa) => (
-            <Button key={qa.q} onClick={() => ask(qa)} disableRipple sx={{ textTransform: "none", borderRadius: 999, border: `1px solid ${tokens.line}`, color: tokens.body, fontFamily: fonts.sans, fontSize: 12, px: 1.5, py: 0.5, "&:hover": { borderColor: tokens.petrol, bgcolor: "transparent", color: tokens.ink } }}>
+            <Button key={qa.q} onClick={() => ask(qa)} disableRipple sx={{ textTransform: "none", borderRadius: 999, border: `1px solid ${tokens.line}`, color: tokens.body, fontFamily: fonts.sans, fontSize: { xs: 13, md: 12 }, px: 1.5, py: 0.5, minHeight: { xs: 44, md: 32 }, "&:hover": { borderColor: tokens.petrol, bgcolor: "transparent", color: tokens.ink } }}>
               {qa.q}
             </Button>
           ))}
         </Stack>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted, mt: 1.5 }}>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mt: 1.5 }}>
           {ca ? `// demo guiada · la versió real es connecta al teu catàleg` : `// demo guiada · la versión real se conecta a tu catálogo`}
         </Typography>
       </Box>

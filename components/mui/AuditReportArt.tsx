@@ -1,11 +1,11 @@
 "use client"
 
-import { motion, useReducedMotion } from "motion/react"
+import { motion } from "motion/react"
 import Box from "@mui/material/Box"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
 import { tokens, fonts } from "@/lib/mui/theme"
-import { ArtifactWindow } from "@/components/mui/shared"
+import { ArtifactWindow, useReducedMotionSafe } from "@/components/mui/shared"
 import { useLocale } from "@/components/LocaleProvider"
 
 // Hero de Auditoría: el entregable dibujado a mano. Un informe de ejemplo con
@@ -49,7 +49,7 @@ const TXT = {
 export default function AuditReportArt() {
   const locale = useLocale()
   const t = locale === "ca" ? TXT.ca : TXT.es
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   let row = 0
   return (
     <ArtifactWindow tag={t.tag} ratio="auto">
@@ -57,14 +57,14 @@ export default function AuditReportArt() {
         <Stack direction="row" sx={{ alignItems: "flex-end", justifyContent: "space-between", gap: 1.5, pb: 1.25, borderBottom: `1px solid ${tokens.lineSoft}` }}>
           <Box sx={{ minWidth: 0 }}>
             <Typography sx={{ fontFamily: fonts.serif, fontSize: { xs: 18, md: 21 }, fontWeight: 600, color: tokens.ink, lineHeight: 1.15 }}>{t.title}</Typography>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted, mt: 0.4 }}>{t.store}</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mt: 0.4 }}>{t.store}</Typography>
           </Box>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted, border: `1px dashed ${tokens.line}`, borderRadius: 999, px: 1, py: 0.25, flexShrink: 0 }}>{t.example}</Typography>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, border: `1px dashed ${tokens.line}`, borderRadius: 999, px: 1, py: 0.25, flexShrink: 0 }}>{t.example}</Typography>
         </Stack>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted }}>{t.order}</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted }}>{t.order}</Typography>
         {t.groups.map((g) => (
           <Box key={g.area}>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, fontWeight: 700, color: tokens.petrol, mb: 0.6 }}>{g.area}</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 700, color: tokens.petrol, mb: 0.6 }}>{g.area}</Typography>
             <Stack spacing={0.6}>
               {g.items.map(([label, sev]) => {
                 const i = row++
@@ -80,14 +80,14 @@ export default function AuditReportArt() {
                   >
                     <Box sx={{ width: 7, height: 7, borderRadius: 999, bgcolor: SEV_COLOR[sev], flexShrink: 0 }} />
                     <Typography sx={{ fontSize: { xs: 12.5, md: 13.5 }, color: tokens.ink, flex: 1, minWidth: 0 }}>{label}</Typography>
-                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, fontWeight: 700, color: SEV_COLOR[sev], bgcolor: `${SEV_COLOR[sev]}18`, borderRadius: 999, px: 0.8, py: 0.2, flexShrink: 0 }}>{t.sev[sev]}</Typography>
+                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, fontWeight: 700, color: SEV_COLOR[sev], bgcolor: `${SEV_COLOR[sev]}18`, borderRadius: 999, px: 0.8, py: 0.2, flexShrink: 0 }}>{t.sev[sev]}</Typography>
                   </Box>
                 )
               })}
             </Stack>
           </Box>
         ))}
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted, pt: 0.5 }}>{t.foot}</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, pt: 0.5 }}>{t.foot}</Typography>
       </Stack>
     </ArtifactWindow>
   )

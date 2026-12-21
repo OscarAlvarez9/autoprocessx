@@ -1,13 +1,13 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useRef, useState, useSyncExternalStore } from "react"
 import { usePathname } from "next/navigation"
 import { useLocale } from "@/components/LocaleProvider"
 import { hasCatalan, localizePath, stripLocale, type Locale } from "@/lib/i18n"
 import Link from "@/components/LocaleLink"
 import NextLink from "next/link"
 import Image from "next/image"
-import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { AnimatePresence, MotionConfig, motion } from "motion/react"
 import emailjs from "@emailjs/browser"
 import Box from "@mui/material/Box"
 import Container from "@mui/material/Container"
@@ -184,7 +184,12 @@ function LangSwitch({ onClick }: { onClick?: () => void }) {
       aria-label={t.langSwitch}
       title={t.langSwitch}
       onClick={onClick}
-      sx={{ fontFamily: fonts.mono, fontSize: 12, fontWeight: 700, color: tokens.body, textDecoration: "none", border: `1px solid ${tokens.line}`, borderRadius: 999, px: 1, py: 0.35, "&:hover": { color: tokens.ink, borderColor: tokens.petrol } }}
+      sx={{
+        position: "relative", fontFamily: fonts.mono, fontSize: 12, fontWeight: 700, color: tokens.body, textDecoration: "none", border: `1px solid ${tokens.line}`, borderRadius: 999, px: 1, py: 0.35,
+        // zona táctil de 44px sin agrandar la píldora
+        "&::after": { content: '""', position: "absolute", inset: "-10px -6px" },
+        "&:hover": { color: tokens.ink, borderColor: tokens.petrol },
+      }}
     >
       {t.langLabel}
     </Box>
@@ -284,30 +289,30 @@ export function ServiceHero({ title, sub, specs, note, artifact }: {
                 {title}
               </Typography>
             </HeroReveal>
-            <Reveal delay={0.06}>
+            <HeroReveal delay={0.06}>
               <Box>
                 <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 17 }, color: tokens.body, maxWidth: 540, mb: { xs: 3, md: 3.5 } }}>{sub}</Typography>
                 <PrimaryCTA />
               </Box>
-            </Reveal>
+            </HeroReveal>
           </Box>
           <Box sx={{ minWidth: 0, gridColumn: { md: 2 }, gridRow: { md: "1 / span 2" }, alignSelf: { md: "center" } }}>
-            <Reveal delay={0.16}>
-              <Box sx={{ minWidth: 0 }}>{artifact}</Box>
-            </Reveal>
+            <HeroReveal delay={0.12}>
+              <Box sx={{ minWidth: 0 }}><MotionConfig reducedMotion="user">{artifact}</MotionConfig></Box>
+            </HeroReveal>
           </Box>
           <Box sx={{ minWidth: 0, gridColumn: { md: 1 }, gridRow: { md: 2 }, alignSelf: { md: "start" } }}>
-            <Reveal delay={0.12}>
+            <HeroReveal delay={0.18}>
               <Box component="dl" sx={{ m: 0, mt: { md: 4.5 }, borderTop: { md: `1px solid ${tokens.line}` }, maxWidth: { md: 540 } }}>
                 {specs.map(([k, v], i) => (
                   <Box key={k} sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "92px minmax(0, 1fr)" }, gap: { xs: 0.4, md: 2 }, py: { xs: 1.5, md: 1.1 }, borderTop: { xs: i === 0 ? "none" : `1px solid ${tokens.lineSoft}`, md: "none" }, borderBottom: { md: `1px solid ${tokens.lineSoft}` } }}>
-                    <Typography component="dt" sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, pt: { md: 0.35 } }}>{k}</Typography>
-                    <Typography component="dd" sx={{ m: 0, fontSize: { xs: 14.5, md: 14 }, fontWeight: 600, color: tokens.ink }}>{v}</Typography>
+                    <Typography component="dt" sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted, pt: { md: 0.35 } }}>{k}</Typography>
+                    <Typography component="dd" sx={{ m: 0, fontSize: { xs: 15, md: 14 }, fontWeight: 600, color: tokens.ink }}>{v}</Typography>
                   </Box>
                 ))}
               </Box>
-              <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, mt: { xs: 2, md: 1.75 }, maxWidth: 540 }}>{note}</Typography>
-            </Reveal>
+              <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted, mt: { xs: 2, md: 1.75 }, maxWidth: 540 }}>{note}</Typography>
+            </HeroReveal>
           </Box>
         </Box>
       </Container>
@@ -344,11 +349,11 @@ export function Crumbs({ items }: { items: { label: string; href?: string }[] })
               <Stack key={`${c.label}-${i}`} direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
                 {i > 0 && <Box component="span" aria-hidden sx={{ fontSize: 11, color: tokens.muted }}>/</Box>}
                 {c.href && !last ? (
-                  <Typography component={Link} href={c.href} sx={{ fontSize: 12.5, color: tokens.muted, textDecoration: "none", "&:hover": { color: tokens.petrol } }}>
+                  <Typography component={Link} href={c.href} sx={{ fontSize: 13, color: tokens.muted, textDecoration: "none", display: "inline-block", py: 1.5, my: -1.5, ...(i === 0 ? { px: 0.75, mx: -0.75 } : null), "&:hover": { color: tokens.petrol } }}>
                     {c.label}
                   </Typography>
                 ) : (
-                  <Typography aria-current={last ? "page" : undefined} sx={{ fontSize: 12.5, color: last ? tokens.ink : tokens.muted, fontWeight: last ? 600 : 400 }}>
+                  <Typography aria-current={last ? "page" : undefined} sx={{ fontSize: 13, color: last ? tokens.ink : tokens.muted, fontWeight: last ? 600 : 400 }}>
                     {c.label}
                   </Typography>
                 )}
@@ -380,18 +385,22 @@ export function HeroReveal({ children, delay = 0 }: { children: React.ReactNode;
   )
 }
 
+// Mismo árbol en servidor y cliente: antes, con "reducir movimiento" activo,
+// el servidor pintaba el motion.div y el cliente un fragmento, y React tiraba
+// la hidratación de toda la página. Ahora el movimiento reducido se resuelve
+// con CSS: el contenido se ve al instante y sin desplazamiento.
 export function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
-  const reduce = useReducedMotion()
-  if (reduce) return <>{children}</>
   return (
-    <motion.div
+    <Box
+      component={motion.div}
       initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+      sx={{ "@media (prefers-reduced-motion: reduce)": { opacity: "1 !important", transform: "none !important" } }}
     >
       {children}
-    </motion.div>
+    </Box>
   )
 }
 
@@ -419,18 +428,45 @@ export function PrimaryCTA({ variant = "solid", href = "/diagnostico" }: { varia
   )
 }
 
+/* ---------- movimiento reducido sin romper la hidratación ---------- */
+
+// useReducedMotion de motion devuelve null en el servidor y true en el cliente
+// para quien tiene "reducir movimiento" activo, así que cualquier
+// initial={reduce ? false : {...}} pintaba un HTML distinto en cada lado y
+// React avisaba de hidratación. Este hook da false en el servidor y durante la
+// hidratación (mismo HTML) y el valor real justo después. Lo que ya estaba
+// montado lo neutraliza MotionConfig reducedMotion="user" (sin desplazamientos);
+// lo que se monta después respeta el branch directamente.
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)"
+function subscribeReducedMotion(onChange: () => void) {
+  const mq = window.matchMedia(REDUCED_MOTION_QUERY)
+  mq.addEventListener("change", onChange)
+  return () => mq.removeEventListener("change", onChange)
+}
+export function useReducedMotionSafe(): boolean {
+  return useSyncExternalStore(subscribeReducedMotion, () => window.matchMedia(REDUCED_MOTION_QUERY).matches, () => false)
+}
+
 /* ---------- ventana de artefacto ---------- */
 
-export function ArtifactWindow({ tag, children, ratio = "4 / 3" }: { tag: string; children: React.ReactNode; ratio?: string }) {
+// ratio admite un valor por breakpoint ({ xs: "5 / 4", md: "16 / 10" }) para
+// dar más alto al artefacto en móvil, donde la ventana es más estrecha; narrow
+// se aplica solo en móviles de menos de 360px.
+type WindowRatio = string | { xs?: string; sm?: string; md?: string; lg?: string; narrow?: string }
+export function ArtifactWindow({ tag, children, ratio = "4 / 3" }: { tag: string; children: React.ReactNode; ratio?: WindowRatio }) {
+  const { narrow, ...byBreakpoint } = typeof ratio === "string" ? { narrow: undefined } : ratio
+  const aspect = typeof ratio === "string" ? ratio : byBreakpoint
   return (
     <Paper elevation={2} sx={{ borderRadius: 3, overflow: "hidden", border: `1px solid ${tokens.lineSoft}`, bgcolor: tokens.win }}>
       <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", px: 2, py: 1.25, borderBottom: `1px solid ${tokens.lineSoft}` }}>
         <Stack direction="row" spacing={0.75}>
           {[0, 1, 2].map((d) => <Box key={d} sx={{ width: 9, height: 9, borderRadius: 999, bgcolor: "#D8DAD6" }} />)}
         </Stack>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted }}>{tag}</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, width: 0, flexGrow: 1, minWidth: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{tag}</Typography>
       </Stack>
-      <Box sx={{ aspectRatio: ratio, p: 2 }}>{children}</Box>
+      <Box sx={{ aspectRatio: aspect, p: { xs: 1.5, sm: 2 }, ...(narrow ? { "@media (max-width: 359px)": { aspectRatio: narrow } } : null) }}>
+        <MotionConfig reducedMotion="user">{children}</MotionConfig>
+      </Box>
     </Paper>
   )
 }
@@ -442,8 +478,8 @@ export function ArtifactWindow({ tag, children, ratio = "4 / 3" }: { tag: string
 function Logo() {
   const t = useT()
   return (
-    <Box component={Link} href="/" aria-label={t.logoAria} sx={{ display: "inline-flex", alignItems: "center", "&:focus-visible": { outline: `2px solid ${tokens.petrol}`, outlineOffset: 3, borderRadius: 1 } }}>
-      <Image src="/logo-seoscar.png" alt="SEOscar" width={380} height={112} priority style={{ height: 30, width: "auto" }} />
+    <Box component={Link} href="/" aria-label={t.logoAria} sx={{ display: "inline-flex", alignItems: "center", minHeight: 44, my: -0.875, "&:focus-visible": { outline: `2px solid ${tokens.petrol}`, outlineOffset: 3, borderRadius: 1 } }}>
+      <Image src="/logo-seoscar.png" alt="SEOscar" width={102} height={30} priority style={{ height: 30, width: "auto" }} />
     </Box>
   )
 }
@@ -514,7 +550,7 @@ function ServicesMenu() {
 
 // Hamburguesa → X con motion (respeta prefers-reduced-motion).
 function MenuToggleIcon({ open }: { open: boolean }) {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const t = { duration: reduce ? 0 : 0.22, ease: "easeInOut" as const }
   const bar = { position: "absolute" as const, left: 3, right: 3, height: "2px", borderRadius: 2, bgcolor: tokens.ink }
   return (
@@ -529,7 +565,7 @@ function MenuToggleIcon({ open }: { open: boolean }) {
 export function SiteHeader() {
   const t = useT()
   const [open, setOpen] = useState(false)
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const close = () => setOpen(false)
   return (
     <>
@@ -588,7 +624,7 @@ export function SiteHeader() {
             aria-label={t.openMenu}
             aria-expanded={open}
             aria-controls="mobile-nav-drawer"
-            sx={{ display: { md: "none" }, ml: "auto", color: tokens.ink }}
+            sx={{ display: { md: "none" }, ml: "auto", color: tokens.ink, width: 44, height: 44 }}
           >
             <MenuToggleIcon open={open} />
           </IconButton>
@@ -601,20 +637,20 @@ export function SiteHeader() {
         open={open}
         onClose={close}
         keepMounted
-        slotProps={{ paper: { sx: { width: "min(84vw, 340px)", bgcolor: tokens.paper, borderLeft: `1px solid ${tokens.line}`, px: 3, py: 2.5, display: "flex", flexDirection: "column" } } }}
+        slotProps={{ paper: { sx: { width: "min(86vw, 340px)", bgcolor: tokens.paper, borderLeft: `1px solid ${tokens.line}`, px: { xs: 2, sm: 3 }, py: 2.5, pb: "max(20px, env(safe-area-inset-bottom))", display: "flex", flexDirection: "column", overscrollBehavior: "contain" } } }}
       >
         <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 2 }}>
           <Logo />
           <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
           <LangSwitch onClick={close} />
-          <IconButton onClick={close} aria-label={t.closeMenu} sx={{ color: tokens.ink }}>
+          <IconButton onClick={close} aria-label={t.closeMenu} sx={{ color: tokens.ink, width: 44, height: 44, mr: -1 }}>
             <MenuToggleIcon open />
           </IconButton>
           </Stack>
         </Stack>
         <Divider sx={{ borderColor: tokens.lineSoft, mb: 1 }} />
         <List sx={{ py: 0 }}>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, px: 2, pt: 1, pb: 0.5 }}>{t.servicesMobile}</Typography>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted, px: 2, pt: 1, pb: 0.5 }}>{t.servicesMobile}</Typography>
           {t.packs.map((p, i) => (
             <Box
               key={p.href}
@@ -623,8 +659,8 @@ export function SiteHeader() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: reduce ? 0 : 0.06 + i * 0.05, duration: 0.24 }}
             >
-              <ListItemButton component={Link} href={p.href} onClick={close} sx={{ borderRadius: 2, py: 1 }}>
-                <ListItemText primary={p.label} slotProps={{ primary: { sx: { fontFamily: fonts.serif, fontSize: 18, fontWeight: 600, color: tokens.ink } } }} />
+              <ListItemButton component={Link} href={p.href} onClick={close} sx={{ borderRadius: 2, py: 1, minHeight: 48 }}>
+                <ListItemText primary={p.label} slotProps={{ primary: { sx: { fontFamily: fonts.serif, fontSize: 18, fontWeight: 600, lineHeight: 1.25, color: tokens.ink } } }} />
                 <Box component="span" sx={{ color: tokens.petrol, fontFamily: fonts.mono, fontSize: 14 }}>↗</Box>
               </ListItemButton>
             </Box>
@@ -638,8 +674,8 @@ export function SiteHeader() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: reduce ? 0 : 0.06 + (t.packs.length + i) * 0.05, duration: 0.24 }}
             >
-              <ListItemButton component={Link} href={l.href} onClick={close} sx={{ borderRadius: 2, py: 1 }}>
-                <ListItemText primary={l.label} slotProps={{ primary: { sx: { fontFamily: fonts.serif, fontSize: 18, fontWeight: 600, color: tokens.ink } } }} />
+              <ListItemButton component={Link} href={l.href} onClick={close} sx={{ borderRadius: 2, py: 1, minHeight: 48 }}>
+                <ListItemText primary={l.label} slotProps={{ primary: { sx: { fontFamily: fonts.serif, fontSize: 18, fontWeight: 600, lineHeight: 1.25, color: tokens.ink } } }} />
                 <Box component="span" sx={{ color: tokens.petrol, fontFamily: fonts.mono, fontSize: 14 }}>↗</Box>
               </ListItemButton>
             </Box>
@@ -658,6 +694,8 @@ export function SiteHeader() {
 
 const fieldSx = {
   "& .MuiOutlinedInput-root": {
+    minHeight: 48,
+    fontSize: 16, // 16px evita el zoom automático de iOS al enfocar
     bgcolor: tokens.win,
     borderRadius: 2,
     "& fieldset": { borderColor: tokens.line },
@@ -679,15 +717,15 @@ function ChoiceButton({ label, sub, onClick }: { label: string; sub?: string; on
       onClick={onClick}
       sx={{
         width: "100%", textAlign: "left", cursor: "pointer", font: "inherit",
-        display: "flex", alignItems: "center", gap: 1.5, px: 2, py: 1.5, borderRadius: 2,
+        display: "flex", alignItems: "center", gap: 1.5, px: 2, py: 1.5, minHeight: 52, borderRadius: 2,
         bgcolor: tokens.win, border: `1px solid ${tokens.line}`, transition: "all .18s",
         "&:hover": { borderColor: tokens.cobalt, bgcolor: tokens.surface, transform: "translateY(-1px)" },
         "&:hover .cb-arrow": { opacity: 1, transform: "translateX(0)" },
       }}
     >
       <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Typography sx={{ fontSize: 14.5, fontWeight: 600, color: tokens.ink }}>{label}</Typography>
-        {sub && <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, mt: 0.25 }}>{sub}</Typography>}
+        <Typography sx={{ fontSize: { xs: 15, md: 14.5 }, fontWeight: 600, color: tokens.ink }}>{label}</Typography>
+        {sub && <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted, mt: 0.25 }}>{sub}</Typography>}
       </Box>
       <Box className="cb-arrow" component="span" sx={{ color: tokens.cobalt, fontFamily: fonts.mono, fontSize: 14, opacity: 0.4, transform: "translateX(-3px)", transition: "all .18s", flexShrink: 0 }}>↗</Box>
     </Box>
@@ -702,14 +740,17 @@ const TOTAL_PASOS = 4
 export function DiagnosticoFlow() {
   const t = useT()
   const locale = useLocale()
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const [form, setForm] = useState({ web: "", email: "", facturacion: "", freno: "" })
   const [step, setStep] = useState(0)
   const [dir, setDir] = useState(1)
+  // La primera pregunta se pinta tal cual desde el servidor (sin opacidad 0
+  // esperando a hidratar); la transición solo entra al cambiar de paso.
+  const [moved, setMoved] = useState(false)
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle")
   const hp = useRef<HTMLInputElement>(null)
 
-  const go = (n: number) => { setDir(n > step ? 1 : -1); setStatus("idle"); setStep(n) }
+  const go = (n: number) => { setDir(n > step ? 1 : -1); setStatus("idle"); setStep(n); setMoved(true) }
   const choose = (k: "freno" | "facturacion", v: string) => { setForm((f) => ({ ...f, [k]: v })); go(step + 1) }
   const set = (k: "web" | "email") => (e: React.ChangeEvent<HTMLInputElement>) => setForm((f) => ({ ...f, [k]: e.target.value }))
 
@@ -738,8 +779,8 @@ export function DiagnosticoFlow() {
   const question = t.questions[step]
 
   return (
-    <Paper elevation={2} sx={{ position: "relative", p: { xs: 3, md: 4 }, borderRadius: 3, border: `1px solid ${tokens.lineSoft}`, minHeight: { md: 360 }, display: "flex", flexDirection: "column", justifyContent: "center" }}>
-            <Box aria-hidden sx={{ position: "absolute", left: -9999 }}><input ref={hp} tabIndex={-1} autoComplete="off" /></Box>
+    <Paper elevation={2} sx={{ position: "relative", p: { xs: 2.5, sm: 3, md: 4 }, borderRadius: 3, border: `1px solid ${tokens.lineSoft}`, minHeight: { md: 360 }, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+            <Box aria-hidden sx={{ position: "absolute", left: -9999, width: 1, height: 1, overflow: "hidden" }}><input ref={hp} tabIndex={-1} autoComplete="off" /></Box>
             {status === "done" ? (
               <Box sx={{ textAlign: "center", py: 2 }}>
                 <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.teal, mb: 1 }}>{t.doneTag}</Typography>
@@ -752,7 +793,7 @@ export function DiagnosticoFlow() {
                 <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 1.25 }}>
                   <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted }}>{t.step(step + 1, TOTAL_PASOS)}</Typography>
                   {step > 0 && (
-                    <Box component="button" type="button" onClick={() => go(step - 1)} sx={{ font: "inherit", cursor: "pointer", bgcolor: "transparent", border: "none", p: 0, fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, "&:hover": { color: tokens.ink } }}>
+                    <Box component="button" type="button" onClick={() => go(step - 1)} sx={{ font: "inherit", cursor: "pointer", bgcolor: "transparent", border: "none", px: 1, py: 1.25, my: -1.25, mr: -1, fontFamily: fonts.mono, fontSize: 12, color: tokens.muted, "&:hover": { color: tokens.ink } }}>
                       {t.back}
                     </Box>
                   )}
@@ -765,9 +806,9 @@ export function DiagnosticoFlow() {
                   <Stack direction="row" spacing={0.75} sx={{ flexWrap: "wrap", rowGap: 0.75, mb: 2 }}>
                     {recap.map((r) => (
                       <Box key={r.at} component="button" type="button" onClick={() => go(r.at)}
-                        sx={{ font: "inherit", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 0.5, maxWidth: 200, px: 1, py: 0.35, borderRadius: 999, border: `1px solid ${tokens.lineSoft}`, bgcolor: tokens.win, "&:hover": { borderColor: tokens.cobalt } }}>
-                        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.body, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.label}</Typography>
-                        <Box component="span" sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted }}>✎</Box>
+                        sx={{ font: "inherit", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 0.5, maxWidth: 220, minHeight: 32, px: 1.25, py: 0.5, borderRadius: 999, border: `1px solid ${tokens.lineSoft}`, bgcolor: tokens.win, "&:hover": { borderColor: tokens.cobalt } }}>
+                        <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.body, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.label}</Typography>
+                        <Box component="span" sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted }}>✎</Box>
                       </Box>
                     ))}
                   </Stack>
@@ -778,7 +819,7 @@ export function DiagnosticoFlow() {
                     key={step}
                     component={motion.div}
                     custom={dir}
-                    initial={reduce ? false : { opacity: 0, x: dir * 26 }}
+                    initial={reduce || !moved ? false : { opacity: 0, x: dir * 26 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={reduce ? { opacity: 0 } : { opacity: 0, x: dir * -26 }}
                     transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
@@ -862,8 +903,10 @@ export function SiteFooter() {
   const EMPRESA = t.footCompany
   const LEGAL = t.footLegal
   const focus = { "&:focus-visible": { outline: `2px solid ${cream}`, outlineOffset: 2, borderRadius: 2 } }
-  const linkSx = { color: cream, textDecoration: "none", fontSize: 14, lineHeight: 2.1, transition: "color .15s", "&:hover": { color: tokens.accentSoft }, ...focus }
-  const colTitleSx = { fontFamily: fonts.mono, fontSize: 11, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase" as const, color: tokens.onDarkMuted, mb: 1.5 }
+  // En móvil cada enlace ocupa 44px de alto (zona táctil); desde md vuelve
+  // al interlineado compacto de columna.
+  const linkSx = { color: cream, textDecoration: "none", fontSize: { xs: 15, md: 14 }, lineHeight: { xs: 1.35, md: 2.1 }, display: "flex", alignItems: "center", minHeight: { xs: 44, md: 0 }, width: "fit-content", transition: "color .15s", "&:hover": { color: tokens.accentSoft }, ...focus }
+  const colTitleSx = { fontFamily: fonts.mono, fontSize: 12, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase" as const, color: tokens.onDarkMuted, mb: 1.5 }
   const linkCol = (links: [string, string][]) => (
     <Stack>
       {links.map(([l, h]) => (
@@ -877,15 +920,15 @@ export function SiteFooter() {
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "1.5fr 1fr 1.1fr 1.2fr" }, gap: { xs: 5, md: 5 } }}>
           {/* Columna 1 · marca y contacto (NAP) */}
           <Box sx={{ order: { md: 1 } }}>
-            <Box component={Link} href="/" aria-label={t.logoAria} sx={{ display: "inline-flex", alignItems: "center", ...focus }}>
-              <Image src="/logo-seoscar-cream.png" alt="SEOscar" width={380} height={112} style={{ height: 32, width: "auto" }} />
+            <Box component={Link} href="/" aria-label={t.logoAria} sx={{ display: "inline-flex", alignItems: "center", minHeight: 44, my: -0.75, ...focus }}>
+              <Image src="/logo-seoscar-cream.png" alt="SEOscar" width={109} height={32} style={{ height: 32, width: "auto" }} />
             </Box>
             <Typography sx={{ color: tokens.onDarkMuted, fontSize: 14, mt: 1.5, maxWidth: 320, lineHeight: 1.6 }}>
               {t.footTagline}
             </Typography>
             <Stack spacing={0.75} sx={{ mt: 2.5 }}>
-              <Typography sx={{ fontFamily: fonts.mono, fontSize: 12.5, color: tokens.onDarkMuted }}>Sant Andreu de Llavaneres, Barcelona</Typography>
-              <Typography component="a" href="mailto:contacta@seoscar.com" sx={{ fontFamily: fonts.mono, fontSize: 12.5, color: cream, textDecoration: "none", width: "fit-content", transition: "color .15s", "&:hover": { color: tokens.accentSoft }, ...focus }}>contacta@seoscar.com</Typography>
+              <Typography sx={{ fontFamily: fonts.mono, fontSize: 13, color: tokens.onDarkMuted }}>Sant Andreu de Llavaneres, Barcelona</Typography>
+              <Typography component="a" href="mailto:contacta@seoscar.com" sx={{ fontFamily: fonts.mono, fontSize: 13, color: cream, textDecoration: "none", width: "fit-content", display: "inline-flex", alignItems: "center", minHeight: { xs: 44, md: 0 }, my: { xs: -1, md: 0 }, transition: "color .15s", "&:hover": { color: tokens.accentSoft }, ...focus }}>contacta@seoscar.com</Typography>
             </Stack>
           </Box>
 
@@ -893,7 +936,7 @@ export function SiteFooter() {
           <Box sx={{ order: { md: 4 } }}>
             <Typography component="p" sx={{ fontFamily: fonts.serif, fontSize: { xs: 22, md: 24 }, fontWeight: 600, color: cream, mb: 1.25, lineHeight: 1.2 }}>{t.footCtaTitle}</Typography>
             <Typography sx={{ color: tokens.onDarkMuted, fontSize: 14, mb: 2.5, maxWidth: 300, lineHeight: 1.6 }}>{t.footCtaBody}</Typography>
-            <Button component={Link} href="/diagnostico" disableElevation sx={{ bgcolor: tokens.accentSoft, color: tokens.petrol, fontWeight: 700, borderRadius: 2, px: 2.5, py: 1, textTransform: "none", "&:hover": { bgcolor: "#FFDA5C" }, "&:focus-visible": { outline: `2px solid ${cream}`, outlineOffset: 2 } }}>
+            <Button component={Link} href="/diagnostico" disableElevation sx={{ bgcolor: tokens.accentSoft, color: tokens.petrol, fontWeight: 700, borderRadius: 2, px: 2.5, py: 1, minHeight: 46, width: { xs: "100%", sm: "auto" }, textTransform: "none", "&:hover": { bgcolor: "#FFDA5C" }, "&:focus-visible": { outline: `2px solid ${cream}`, outlineOffset: 2 } }}>
               {t.cta} <Box component="span" sx={{ ml: 0.75 }}>→</Box>
             </Button>
           </Box>
@@ -913,12 +956,12 @@ export function SiteFooter() {
 
         {/* Barra inferior */}
         <Box sx={{ mt: { xs: 5, md: 7 }, pt: 3, borderTop: `1px solid ${tokens.paper}1f`, display: "flex", flexDirection: { xs: "column", sm: "row" }, gap: 2, justifyContent: "space-between", alignItems: { sm: "center" } }}>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.onDarkMuted }}>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 12.5, color: tokens.onDarkMuted }}>
             {`${t.madeByHand} © ${new Date().getFullYear()} SEOscar`}
           </Typography>
           <Stack direction="row" spacing={2.5} sx={{ flexWrap: "wrap" }}>
             {LEGAL.map(([l, h]) => (
-              <Typography key={h} component={Link} href={h} sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.onDarkMuted, textDecoration: "none", transition: "color .15s", "&:hover": { color: tokens.accentSoft }, ...focus }}>{l}</Typography>
+              <Typography key={h} component={Link} href={h} sx={{ fontFamily: fonts.mono, fontSize: 12.5, color: tokens.onDarkMuted, textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: { xs: 44, sm: 0 }, transition: "color .15s", "&:hover": { color: tokens.accentSoft }, ...focus }}>{l}</Typography>
             ))}
           </Stack>
         </Box>

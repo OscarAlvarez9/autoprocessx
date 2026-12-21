@@ -63,14 +63,15 @@ const ARRANQUE: [string, string][] = [
 ]
 
 function SizeBar() {
+  // Ventana más alta en móvil: con 4:3 el contenido no cabía a 320-390 px y se montaba.
   return (
-    <ArtifactWindow tag="granollers · mida d'empresa" ratio="4 / 3">
+    <ArtifactWindow tag="granollers · mida d'empresa" ratio={{ narrow: "4 / 5", xs: "1 / 1", sm: "4 / 3" }}>
       <Box sx={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 2 }}>
         <Box>
           <Typography sx={{ fontFamily: fonts.serif, fontSize: { xs: 18, md: 20 }, fontWeight: 600, color: tokens.ink, lineHeight: 1.25 }}>
             Un de cada tres assalariats treballa en una empresa de 250 persones o més
           </Typography>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted, mt: 0.5 }}>afiliacions per mida del compte · juny 2026 (p)</Typography>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mt: 0.5 }}>afiliacions per mida del compte · juny 2026 (p)</Typography>
         </Box>
         <Box>
           <Box sx={{ display: "flex", height: 34, borderRadius: 1.5, overflow: "hidden", border: `1px solid ${tokens.line}` }}>
@@ -87,7 +88,7 @@ function SizeBar() {
             ))}
           </Box>
         </Box>
-        <Typography component="a" href={IDESCAT} target="_blank" rel="noopener" sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted, textDecoration: "underline", textDecorationColor: tokens.line }}>
+        <Typography component="a" href={IDESCAT} target="_blank" rel="noopener" sx={{ position: "relative", fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, textDecoration: "underline", textDecorationColor: tokens.line, "&::after": { content: '""', position: "absolute", left: 0, right: 0, top: -12, bottom: -12 } }}>
           font: Idescat, El municipi en xifres
         </Typography>
       </Box>
@@ -102,7 +103,7 @@ function Hero() {
       <Box sx={{ position: "relative", zIndex: 1 }}>
         <Crumbs items={[{ label: "SEO al Vallès Oriental", href: "/consultor-seo-valles-oriental" }, { label: "Consultor SEO a Granollers" }]} />
         <Container sx={{ pt: { xs: 3, md: 4 }, pb: { xs: 8, md: 11 } }}>
-          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.05fr 0.95fr" }, gap: { xs: 5, md: 8 }, alignItems: "center" }}>
+          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1.05fr 0.95fr" }, gap: { xs: 5, md: 8 }, alignItems: "center" }}>
             <HeroReveal>
               <Box>
                 <Typography variant="h1" sx={{ fontSize: { xs: 34, sm: 46, md: 56 }, letterSpacing: "-0.025em", color: tokens.ink, mb: 3 }}>
@@ -132,7 +133,7 @@ function Perfil() {
   return (
     <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Container>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "0.85fr 1.15fr" }, gap: { xs: 4, md: 8 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "0.85fr 1.15fr" }, gap: { xs: 4, md: 8 } }}>
           <Reveal>
             <Box sx={{ position: { md: "sticky" }, top: { md: 96 } }}>
               <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, mb: 2 }}>
@@ -174,7 +175,7 @@ function DosCaminos() {
             Dues maneres de posicionar una empresa de Granollers
           </Typography>
         </Reveal>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: { xs: 3, md: 3 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1fr 1fr" }, gap: { xs: 3, md: 3 } }}>
           {DOS.map((col, i) => (
             <Reveal key={col.t} delay={i * 0.06}>
               <Box sx={{ bgcolor: tokens.win, border: `1px solid ${tokens.lineSoft}`, borderRadius: 3, p: { xs: 3, md: 4 }, height: "100%" }}>

@@ -117,7 +117,7 @@ function Metodo() {
           ))}
         </Box>
         <Reveal delay={0.1}>
-          <Typography sx={{ mt: { xs: 4, md: 5 }, fontFamily: fonts.serif, fontSize: { xs: 20, md: 24 }, fontWeight: 600, color: tokens.ink, maxWidth: 760 }}>
+          <Typography sx={{ mt: { xs: 4, md: 5 }, fontFamily: fonts.serif, fontSize: { xs: 20, md: 24 }, fontWeight: 600, lineHeight: 1.35, color: tokens.ink, maxWidth: 760 }}>
             {"No és automatitzar per automatitzar, com fa molta gent. És automatitzar el que el teu negoci necessita, en l'ordre correcte."}
           </Typography>
         </Reveal>
@@ -141,11 +141,13 @@ function Diferenciador() {
               </Typography>
             </Box>
           </Reveal>
-          <Reveal delay={0.1}>
-            <Box sx={{ position: "relative", borderRadius: 3, overflow: "hidden", border: `1px solid ${tokens.line}`, aspectRatio: "16 / 10" }}>
-              <Image src="/assets/gen/photo-pizarra.png" alt="Dissenyant el flux d'una automatització a la pissarra" fill sizes="(max-width: 900px) 100vw, 44vw" style={{ objectFit: "cover" }} />
-            </Box>
-          </Reveal>
+          <Box sx={{ order: { xs: -1, md: 0 }, minWidth: 0 }}>
+            <Reveal delay={0.1}>
+              <Box sx={{ position: "relative", borderRadius: 3, overflow: "hidden", border: `1px solid ${tokens.line}`, aspectRatio: "16 / 10" }}>
+                <Image src="/assets/gen/photo-pizarra.png" alt="Dissenyant el flux d'una automatització a la pissarra" fill sizes="(max-width: 900px) 100vw, 44vw" style={{ objectFit: "cover" }} />
+              </Box>
+            </Reveal>
+          </Box>
         </Box>
         <Reveal delay={0.1}>
           <CodeNodeReveal />
@@ -172,15 +174,15 @@ function QueAutomatizamos() {
             <Reveal key={u.title} delay={(i % 2) * 0.06}>
               <Box sx={{ height: "100%", display: "flex", flexDirection: "column", borderRadius: 3, border: `1px solid ${tokens.line}`, bgcolor: tokens.win, overflow: "hidden" }}>
                 <Box sx={{ p: { xs: 2.5, md: 3 } }}>
-                  <Typography sx={{ fontFamily: fonts.serif, fontSize: 20, fontWeight: 600, color: tokens.ink, mb: 0.5 }}>{u.title}</Typography>
-                  <Typography variant="body2" sx={{ color: tokens.body, maxWidth: 420 }}>{u.desc}</Typography>
+                  <Typography sx={{ fontFamily: fonts.serif, fontSize: 20, fontWeight: 600, lineHeight: 1.25, color: tokens.ink, mb: 0.5 }}>{u.title}</Typography>
+                  <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: tokens.body, maxWidth: 420 }}>{u.desc}</Typography>
                   {u.href && (
-                    <Box component={Link} href={u.href} sx={{ display: "inline-block", mt: 1, fontSize: 14, fontWeight: 700, color: tokens.ink, textDecoration: "underline", textDecorationColor: tokens.line, "&:hover": { textDecorationColor: tokens.petrol } }}>
+                    <Box component={Link} href={u.href} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, minHeight: 44, mt: 0.5, fontSize: 14, fontWeight: 700, color: tokens.ink, textDecoration: "underline", textDecorationColor: tokens.line, "&:hover": { textDecorationColor: tokens.petrol } }}>
                       {u.link} <Box component="span" sx={{ color: tokens.petrol }}>↗</Box>
                     </Box>
                   )}
                 </Box>
-                <Box sx={{ mt: "auto", p: { xs: 2, md: 2.5 }, pt: 0, minWidth: 0 }}>
+                <Box sx={{ mt: "auto", p: { xs: 1.25, md: 2.5 }, pt: 0, minWidth: 0 }}>
                   <Box sx={{ minWidth: 0, "& > *": { width: "100%" } }}>{u.el}</Box>
                 </Box>
               </Box>
@@ -197,9 +199,11 @@ function Fiabilidad() {
     <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Container>
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.05fr 0.95fr" }, gap: { xs: 5, md: 8 }, alignItems: "center" }}>
-          <Reveal delay={0.1}>
-            <RunLogConsole />
-          </Reveal>
+          <Box sx={{ order: { xs: 2, md: 0 }, minWidth: 0 }}>
+            <Reveal delay={0.1}>
+              <RunLogConsole />
+            </Reveal>
+          </Box>
           <Reveal>
             <Box>
               <Typography variant="h2" component="p" sx={{ fontSize: { xs: 26, md: 38 }, color: tokens.ink, mb: 2, maxWidth: 440 }}>

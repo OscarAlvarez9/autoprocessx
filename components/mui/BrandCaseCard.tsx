@@ -42,7 +42,7 @@ export default function BrandCaseCard({ name, vertical, href, photo, ratio = "4 
       {/* pie: vertical + flecha */}
       {footer && (
         <Box sx={{ position: "absolute", left: 0, right: 0, bottom: 0, px: 2, py: 1.6, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1 }}>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: "#C9D0D6" }}>{vertical}</Typography>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: "#C9D0D6" }}>{vertical}</Typography>
           <Box className="brand-arrow" component="span" sx={{ color: "#F7F8F8", fontSize: 14, opacity: 0.55, transform: "translate(-2px,2px)", transition: "all .25s", flexShrink: 0 }}>↗</Box>
         </Box>
       )}

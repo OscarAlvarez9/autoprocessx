@@ -1,13 +1,13 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { motion, useReducedMotion } from "motion/react"
+import { motion } from "motion/react"
 import Box from "@mui/material/Box"
 import Container from "@mui/material/Container"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
 import { tokens, fonts } from "@/lib/mui/theme"
-import { ArtifactWindow } from "@/components/mui/shared"
+import { ArtifactWindow, useReducedMotionSafe } from "@/components/mui/shared"
 
 export interface ScrollStep {
   label: string
@@ -34,7 +34,7 @@ export default function ScrollSteps({
 }) {
   const [active, setActive] = useState(0)
   const refs = useRef<(HTMLDivElement | null)[]>([])
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
 
   useEffect(() => {
     const obs = new IntersectionObserver(
@@ -90,7 +90,7 @@ export default function ScrollSteps({
                       {s.title}{s.meta && <Box component="span" sx={{ color: tokens.muted, fontFamily: fonts.mono, fontSize: "0.6em", fontWeight: 400 }}> ({s.meta})</Box>}
                     </Typography>
                     <Typography variant="body1" sx={{ color: tokens.body, mb: s.artifact ? { xs: 2.5, md: 3 } : 0, maxWidth: { md: 480 } }}>{s.desc}</Typography>
-                    {s.artifact && <ArtifactWindow tag={s.tag} ratio="16 / 10">{s.artifact}</ArtifactWindow>}
+                    {s.artifact && <ArtifactWindow tag={s.tag} ratio={{ xs: "5 / 4", sm: "16 / 10", narrow: "7 / 8" }}>{s.artifact}</ArtifactWindow>}
                   </Box>
                 </Box>
               )

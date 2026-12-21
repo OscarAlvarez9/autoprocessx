@@ -126,10 +126,10 @@ export default function CookieConsent() {
                     role="dialog"
                     aria-label={t.aria}
                     style={{ fontFamily: sans }}
-                    className="fixed inset-x-0 bottom-0 z-[100] p-4 md:p-6"
+                    className="fixed inset-x-0 bottom-0 z-[100] p-3 md:p-6"
                 >
                     <div
-                        className="mx-auto max-w-3xl rounded-2xl p-5 md:p-6 backdrop-blur-md"
+                        className="mx-auto max-w-3xl rounded-2xl p-4 md:p-6 backdrop-blur-md"
                         style={{
                             background: "rgba(254,253,249,.97)",
                             border: "1px solid rgba(20,32,29,.16)",
@@ -151,7 +151,7 @@ export default function CookieConsent() {
                             <div className="flex shrink-0 gap-2.5">
                                 <button
                                     onClick={() => decide("denied")}
-                                    className="h-10 px-5 rounded-xl text-sm font-semibold transition-colors"
+                                    className="h-11 flex-1 md:flex-none px-5 rounded-xl text-sm font-semibold transition-colors"
                                     style={{ border: "1px solid rgba(20,32,29,.16)", color: "#14201D", background: "transparent" }}
                                     onMouseEnter={(e) => { e.currentTarget.style.borderColor = "#013E37"; e.currentTarget.style.color = "#013E37" }}
                                     onMouseLeave={(e) => { e.currentTarget.style.borderColor = "rgba(20,32,29,.16)"; e.currentTarget.style.color = "#14201D" }}
@@ -160,7 +160,7 @@ export default function CookieConsent() {
                                 </button>
                                 <button
                                     onClick={() => decide("granted")}
-                                    className="h-10 px-5 rounded-xl text-sm font-semibold transition-colors"
+                                    className="h-11 flex-1 md:flex-none px-5 rounded-xl text-sm font-semibold transition-colors"
                                     style={{ background: "#013E37", color: "#FFEFB3" }}
                                     onMouseEnter={(e) => { e.currentTarget.style.background = "#012A25" }}
                                     onMouseLeave={(e) => { e.currentTarget.style.background = "#013E37" }}

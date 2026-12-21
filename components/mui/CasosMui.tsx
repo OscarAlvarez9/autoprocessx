@@ -102,7 +102,7 @@ function Hero() {
           </Typography>
           <Stack component="nav" aria-label={t.nav} direction="row" sx={{ flexWrap: "wrap", gap: 1, mt: { xs: 4, md: 5 } }}>
             {grupos.map((g) => (
-              <Box key={g.key} component="a" href={`#${g.id}`} sx={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.75, border: `1px solid ${tokens.line}`, borderRadius: 999, px: 1.5, py: 0.6, bgcolor: tokens.win, "&:hover": { borderColor: tokens.petrol } }}>
+              <Box key={g.key} component="a" href={`#${g.id}`} sx={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.75, minHeight: { xs: 44, md: 0 }, border: `1px solid ${tokens.line}`, borderRadius: 999, px: 1.5, py: 0.6, bgcolor: tokens.win, "&:hover": { borderColor: tokens.petrol } }}>
                 <Typography component="span" sx={{ fontSize: 13.5, fontWeight: 600, color: tokens.ink }}>{g.label}</Typography>
                 <Typography component="span" sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted }}>{g.casos.length}</Typography>
               </Box>
@@ -116,20 +116,29 @@ function Hero() {
 
 /* ---------- piezas de la tarjeta ---------- */
 
-const visuallyHidden = { position: "absolute", width: 1, height: 1, p: 0, m: "-1px", overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap", border: 0 } as const
+// Ojo: en sx, width: 1 es 100%, no 1px. Con 1 el h3 oculto medía lo que su
+// contenedor y desbordaba la página en móvil.
+const visuallyHidden = { position: "absolute", width: "1px", height: "1px", p: 0, m: "-1px", overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap", border: 0 } as const
+
+// Zona de toque de 44px sin agrandar la pieza: el ::after amplía el área
+// pulsable en vertical, que es lo que falla con el dedo en el móvil.
+const hit44 = { position: "relative", "&::after": { content: '""', position: "absolute", left: 0, right: 0, top: "50%", height: 44, transform: "translateY(-50%)" } } as const
+
+// Enlace de texto suelto ("Ver el caso"): 44px de alto en táctil.
+const linkTap = { display: "inline-flex", alignItems: "center", gap: 0.5, minHeight: { xs: 44, md: 0 } } as const
 
 function Etiqueta({ children }: { children: React.ReactNode }) {
-  return <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, fontWeight: 700, color: tokens.muted, mb: 0.6 }}>{children}</Typography>
+  return <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, fontWeight: 700, color: tokens.muted, mb: 0.6 }}>{children}</Typography>
 }
 
 function Servicios({ caso }: { caso: Caso }) {
   const locale = useLocale()
   return (
-    <Stack direction="row" sx={{ flexWrap: "wrap", gap: 0.75 }}>
+    <Stack direction="row" sx={{ flexWrap: "wrap", columnGap: 0.75, rowGap: 1.25 }}>
       {serviciosDe(caso, locale).map((s) => (
-        <Box key={s.label} component={Link} href={s.href} sx={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5, border: `1px solid ${tokens.line}`, borderRadius: 999, px: 1.25, py: 0.4, bgcolor: tokens.win, "&:hover": { borderColor: tokens.petrol } }}>
-          <Typography component="span" sx={{ fontSize: 12.5, fontWeight: 600, color: tokens.ink }}>{s.label}</Typography>
-          <Box component="span" sx={{ color: tokens.petrol, fontFamily: fonts.mono, fontSize: 11 }}>↗</Box>
+        <Box key={s.label} component={Link} href={s.href} sx={{ ...hit44, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5, border: `1px solid ${tokens.line}`, borderRadius: 999, px: 1.25, py: 0.4, bgcolor: tokens.win, "&:hover": { borderColor: tokens.petrol } }}>
+          <Typography component="span" sx={{ fontSize: 13, fontWeight: 600, color: tokens.ink }}>{s.label}</Typography>
+          <Box component="span" sx={{ color: tokens.petrol, fontFamily: fonts.mono, fontSize: 12 }}>↗</Box>
         </Box>
       ))}
     </Stack>
@@ -145,7 +154,7 @@ function Cifras({ caso, big }: { caso: Caso; big?: boolean }) {
         <Box key={m.label} sx={{ pl: i === 0 ? 0 : big ? 3 : 2, borderLeft: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` }}>
           <Typography sx={{ fontFamily: fonts.serif, fontSize: big ? { xs: 30, md: 36 } : 24, fontWeight: 600, lineHeight: 1.05, color: tokens.petrol }}>{m.value}</Typography>
           <Typography sx={{ fontSize: big ? 14.5 : 13, fontWeight: 700, color: tokens.ink, mt: 0.75, lineHeight: 1.35 }}>{m.label}</Typography>
-          {big && m.note && <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, mt: 0.4 }}>{m.note}</Typography>}
+          {big && m.note && <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted, mt: 0.4 }}>{m.note}</Typography>}
         </Box>
       ))}
     </Box>
@@ -159,7 +168,7 @@ function CasoDestacado({ caso, flip }: { caso: Caso; flip: boolean }) {
   const t = T[locale]
   const cifras = cifrasPublicadas(caso)
   return (
-    <Box component="article" sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: flip ? "1.25fr 0.75fr" : "0.75fr 1.25fr" }, gap: { xs: 3, md: 7 }, alignItems: "start", py: { xs: 5, md: 7 }, borderTop: `1px solid ${tokens.lineSoft}` }}>
+    <Box component="article" sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: flip ? "1.25fr 0.75fr" : "0.75fr 1.25fr" }, gap: { xs: 3, md: 7 }, alignItems: "start", py: { xs: 5, md: 7 }, borderTop: `1px solid ${tokens.lineSoft}` }}>
       <Box sx={{ order: { md: flip ? 2 : 1 }, maxWidth: { xs: 420, md: "none" } }}>
         <Reveal>
           <BrandCaseCard name={caso.client} vertical={caseVertical(caso, locale)} href={`/casos-de-exito/${caso.slug}`} photo={casePhoto(caso)} ratio="1 / 1" footer={false} />
@@ -197,7 +206,7 @@ function CasoDestacado({ caso, flip }: { caso: Caso; flip: boolean }) {
               <Etiqueta>{t.servicio}</Etiqueta>
               <Servicios caso={caso} />
             </Box>
-            <Typography component={Link} href={`/casos-de-exito/${caso.slug}`} sx={{ fontWeight: 700, fontSize: 15, color: tokens.ink, textDecoration: "none", whiteSpace: "nowrap", "&:hover": { color: tokens.petrol } }}>
+            <Typography component={Link} href={`/casos-de-exito/${caso.slug}`} sx={{ ...linkTap, fontWeight: 700, fontSize: 15, color: tokens.ink, textDecoration: "none", whiteSpace: "nowrap", "&:hover": { color: tokens.petrol } }}>
               {t.verCasoCompleto} <Box component="span" sx={{ color: tokens.petrol }}>↗</Box>
             </Typography>
           </Stack>
@@ -240,7 +249,7 @@ function CasoTarjeta({ caso }: { caso: Caso }) {
         )}
         <Box sx={{ mt: "auto", pt: 2, borderTop: `1px solid ${tokens.lineSoft}`, display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 1.5 }}>
           <Servicios caso={caso} />
-          <Typography component={Link} href={`/casos-de-exito/${caso.slug}`} sx={{ fontFamily: fonts.mono, fontSize: 12.5, fontWeight: 600, color: tokens.ink, textDecoration: "none", whiteSpace: "nowrap", "&:hover": { color: tokens.petrol } }}>
+          <Typography component={Link} href={`/casos-de-exito/${caso.slug}`} sx={{ ...linkTap, fontFamily: fonts.mono, fontSize: 13, fontWeight: 600, color: tokens.ink, textDecoration: "none", whiteSpace: "nowrap", "&:hover": { color: tokens.petrol } }}>
             {t.verCaso} <Box component="span" sx={{ color: tokens.petrol }}>↗</Box>
           </Typography>
         </Box>
@@ -267,7 +276,7 @@ function Grupo({ grupo }: { grupo: ReturnType<typeof casosAgrupados>[number] }) 
         {destacado ? (
           grupo.casos.map((c, i) => <CasoDestacado key={c.slug} caso={c} flip={i % 2 === 1} />)
         ) : (
-          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: `repeat(${cols}, 1fr)` }, columnGap: { xs: 2.5, md: 4 }, rowGap: { xs: 5, md: 6 }, mt: { xs: 1, md: 2 } }}>
+          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "1fr 1fr", md: `repeat(${cols}, 1fr)` }, columnGap: { xs: 2.5, md: 4 }, rowGap: { xs: 5, md: 6 }, mt: { xs: 1, md: 2 } }}>
             {grupo.casos.map((c, i) => (
               <Reveal key={c.slug} delay={(i % 3) * 0.06}>
                 <CasoTarjeta caso={c} />
