@@ -64,7 +64,7 @@ const organizationSchema = {
   founder: { "@id": FOUNDER_ID },
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Premià de Mar",
+    addressLocality: "Sant Andreu de Llavaneres",
     addressRegion: "Barcelona, Cataluña",
     addressCountry: "ES",
   },
@@ -146,7 +146,7 @@ const websiteSchema = {
   "@id": `${SITE_URL}/#website`,
   name: "SEOscar",
   url: SITE_URL,
-  description: "Consultoría SEO para tiendas online y negocios locales de Óscar Álvarez, desde Premià de Mar: SEO, GEO, CRO y automatización.",
+  description: "Consultoría SEO para tiendas online y negocios locales de Óscar Álvarez, desde Sant Andreu de Llavaneres: SEO, GEO, CRO y automatización.",
   inLanguage: ["es-ES", "ca-ES"],
   publisher: { "@id": ORG_ID },
 };

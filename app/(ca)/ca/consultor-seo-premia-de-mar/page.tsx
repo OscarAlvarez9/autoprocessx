@@ -37,7 +37,7 @@ const serviceSchema = {
   "@id": `${URL}/#service`,
   name: "Consultor SEO a Premià de Mar",
   description:
-    "SEO local, posicionament web i visibilitat a ChatGPT per a autònoms i petits negocis de Premià de Mar i del Maresme, des de la base del consultor al mateix municipi.",
+    "SEO local, posicionament web i visibilitat a ChatGPT per a autònoms i petits negocis de Premià de Mar i del Maresme, des de la base del consultor a Sant Andreu de Llavaneres, a la mateixa comarca.",
   serviceType: "Local SEO",
   provider: { "@id": ORG_ID },
   areaServed: [

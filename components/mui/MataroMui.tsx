@@ -125,7 +125,7 @@ function Hero() {
                   Mataró es la capital del Maresme y concentra casi el 30 % de los empleadores de la comarca. Eso quiere decir más gente buscando, pero también más competencia en cada búsqueda que lleva el nombre de la ciudad.
                 </Typography>
                 <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body, maxWidth: 540, mb: 3.5 }}>
-                  Soy Óscar y trabajo desde Premià de Mar. Me encargo de que tu negocio salga en Google, en el mapa y en las respuestas de ChatGPT, y hablas siempre conmigo.
+                  Soy Óscar y trabajo desde Sant Andreu de Llavaneres, al lado de Mataró. Me encargo de que tu negocio salga en Google, en el mapa y en las respuestas de ChatGPT, y hablas siempre conmigo.
                 </Typography>
                 <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ alignItems: { sm: "center" }, flexWrap: "wrap", rowGap: 1 }}>
                   <PrimaryCTA />
@@ -238,7 +238,7 @@ function Cerca() {
             ¿Tu negocio no está en Mataró?
           </Typography>
           <Typography variant="body1" sx={{ color: tokens.body }}>
-            Si estás en otro pueblo de la comarca, mira cómo trabajo el <Box component={Link} href="/agencia-seo-maresme" sx={linkSx}>SEO en el Maresme</Box>. Si estás al lado de mi base, tienes la página de <Box component={Link} href="/consultor-seo-premia-de-mar" sx={linkSx}>consultor SEO en Premià de Mar</Box>. Y si tu mercado es la capital, la de <Box component={Link} href="/consultor-seo-barcelona" sx={linkSx}>consultor SEO en Barcelona</Box>.
+            Si estás en otro pueblo de la comarca, mira cómo trabajo el <Box component={Link} href="/agencia-seo-maresme" sx={linkSx}>SEO en el Maresme</Box>. Si estás en Premià, tienes la página de <Box component={Link} href="/consultor-seo-premia-de-mar" sx={linkSx}>consultor SEO en Premià de Mar</Box>. Y si tu mercado es la capital, la de <Box component={Link} href="/consultor-seo-barcelona" sx={linkSx}>consultor SEO en Barcelona</Box>.
           </Typography>
         </Reveal>
       </Container>

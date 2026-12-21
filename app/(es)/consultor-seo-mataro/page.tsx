@@ -7,7 +7,7 @@ import { ORG_ID, SITE_URL } from "@/lib/seo"
 
 const TITLE = "Consultor SEO en Mataró: más clientes en Google | SEOscar"
 const DESCRIPTION =
-  "Consultor SEO en Mataró desde Premià de Mar. Posiciono tu negocio en Google, en el mapa y en ChatGPT, con trato directo. Diagnóstico gratis."
+  "Consultor SEO en Mataró desde Sant Andreu de Llavaneres, al lado. Posiciono tu negocio en Google, en el mapa y en ChatGPT, con trato directo. Diagnóstico gratis."
 const URL = `${SITE_URL}/consultor-seo-mataro`
 
 // Publicada el 14-oct-2026 con el visto bueno de Óscar.

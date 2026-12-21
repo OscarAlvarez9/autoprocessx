@@ -163,7 +163,7 @@ const TRABAJO: readonly (readonly [string, React.ReactNode, GlyphName])[] = [
 ]
 
 const AREA: [string, string][] = [
-  ["base", "Premià de Mar, al Maresme (Barcelona)"],
+  ["base", "Sant Andreu de Llavaneres, al Maresme (Barcelona)"],
   ["en persona", "Barcelona i rodalia, quan la reunió s'ho val"],
   ["en remot", "el dia a dia, i qualsevol botiga d'Espanya"],
   ["accés", "un compte propi a la teva Shopify, sense demanar-te la contrasenya"],
@@ -178,7 +178,7 @@ const PASOS: [string, string][] = [
 
 const FAQS = [
   { q: "Ets una agència Shopify o treballes sol?", a: "Treballo sol. La pàgina es diu agència Shopify perquè així es busca el servei, però qui analitza la teva botiga, prepara el pla i fa els canvis al tema soc jo, l'Óscar. Parles sempre amb qui fa la feina." },
-  { q: "Ens podem reunir en persona a Barcelona?", a: "Sí. Tinc la base a Premià de Mar i em desplaço a Barcelona i rodalia per a les reunions que s'ho valen: l'arrencada, la revisió del pla o una decisió important. La feina diària és en remot, i amb botigues de la resta d'Espanya tot va per videotrucada." },
+  { q: "Ens podem reunir en persona a Barcelona?", a: "Sí. Tinc la base a Sant Andreu de Llavaneres i em desplaço a Barcelona i rodalia per a les reunions que s'ho valen: l'arrencada, la revisió del pla o una decisió important. La feina diària és en remot, i amb botigues de la resta d'Espanya tot va per videotrucada." },
   { q: "He de migrar o canviar de tema?", a: "No. Treballo sobre la teva Shopify i el teu tema actuals. Una migració és cara, arriscada per al SEO i gairebé mai no és el coll d'ampolla; el més habitual és que hi hagi més marge en el que ja tens." },
   { q: "Què necessites de la meva botiga per començar?", a: "Per al diagnòstic n'hi ha prou amb l'URL de la teva botiga i unes poques preguntes. Si continuem, necessito accés a Search Console i a l'analítica, i un compte propi a la teva Shopify per implementar els canvis." },
   { q: "Necessito Shopify Plus per millorar la conversió?", a: "Per a la majoria de botigues, no. Plus desbloqueja la personalització del checkout, però gairebé tot el marge de conversió és abans del checkout: fitxa, cistella, confiança i velocitat. Primer s'exprimeix això; Plus es planteja quan els números ho justifiquen." },
@@ -192,7 +192,7 @@ function Hero() {
   return (
     <ServiceHero
       title="Agència Shopify a Barcelona: més vendes amb la botiga que ja tens."
-      sub="Soc l'Óscar Álvarez i treballo sol: analitzo les dades de la teva botiga Shopify i faig jo els canvis al tema, al catàleg i al procés de compra, sense migrar. Des de Premià de Mar, amb reunions a Barcelona i en remot per a tot Espanya."
+      sub="Soc l'Óscar Álvarez i treballo sol: analitzo les dades de la teva botiga Shopify i faig jo els canvis al tema, al catàleg i al procés de compra, sense migrar. Des de Sant Andreu de Llavaneres, amb reunions a Barcelona i en remot per a tot Espanya."
       specs={[
         ["plataforma", "Shopify i Shopify Plus"],
         ["fronts", "SEO tècnic · CRO · catàleg"],
@@ -360,7 +360,7 @@ function Barcelona() {
                 Agència Shopify a Barcelona: com treballo amb botigues de la zona.
               </Typography>
               <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body, mb: 2 }}>
-                Tinc la base a Premià de Mar, al Maresme. No tinc oficina a Barcelona ni equip comercial: si la teva botiga Shopify és a Barcelona o rodalia, ens podem veure en persona per arrencar, revisar el pla o prendre una decisió important, i qui ve a la reunió és qui després toca la teva botiga.
+                Tinc la base a Sant Andreu de Llavaneres, al Maresme. No tinc oficina a Barcelona ni equip comercial: si la teva botiga Shopify és a Barcelona o rodalia, ens podem veure en persona per arrencar, revisar el pla o prendre una decisió important, i qui ve a la reunió és qui després toca la teva botiga.
               </Typography>
               <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body }}>
                 La resta és en remot, també per a botigues de qualsevol altre punt d&apos;Espanya: videotrucada, accés propi a la teva Shopify i canvis que pots revisar en previsualització abans de publicar-los.

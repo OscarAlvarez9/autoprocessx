@@ -454,7 +454,7 @@ const ZONAS = [
   { t: "el Maresme", d: "Toda la comarca, de Montgat a Malgrat de Mar.", href: "/agencia-seo-maresme" },
   { t: "el Vallès Oriental", d: "Granollers, Mollet, Cardedeu y el resto de la comarca.", href: "/consultor-seo-valles-oriental" },
   { t: "Mataró", d: "Capital del Maresme: en Google, en el mapa y en ChatGPT.", href: "/consultor-seo-mataro" },
-  { t: "Premià de Mar", d: "Donde tengo la base, en el Maresme.", href: "/consultor-seo-premia-de-mar" },
+  { t: "Premià de Mar", d: "En el Maresme, cerca de mi base.", href: "/consultor-seo-premia-de-mar" },
   { t: "Granollers", d: "Comercio, servicios e industria del Vallès.", href: "/consultor-seo-granollers" },
 ]
 
@@ -468,7 +468,7 @@ function DondeTrabajo() {
             Consultor SEO en Barcelona, el Maresme y el Vallès.
           </Typography>
           <Typography variant="body1" sx={{ color: tokens.body, mb: { xs: 4, md: 5 }, maxWidth: 600 }}>
-            Trabajo desde Premià de Mar para tiendas online y negocios locales. Que te encuentren en Google, en el mapa y en ChatGPT cuando buscan lo que haces cerca de ellos.
+            Trabajo desde Sant Andreu de Llavaneres para tiendas online y negocios locales. Que te encuentren en Google, en el mapa y en ChatGPT cuando buscan lo que haces cerca de ellos.
           </Typography>
         </Reveal>
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "repeat(3, 1fr)" }, gap: 2 }}>

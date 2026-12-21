@@ -196,7 +196,7 @@ const FAQS = [
   { q: "¿Implementas tú o solo das recomendaciones?", a: "Implemento. Trabajo sobre una copia de la tienda (staging) y, cuando está todo revisado y lo has confirmado, lo subimos a la tienda real. Las recomendaciones sin ejecutar se quedan en un PDF; lo que vende es lo que llega a producción." },
   { q: "¿Por qué mi tienda WooCommerce va lenta?", a: "Casi siempre por una combinación de hosting justo, plugins acumulados, un tema o maquetador pesado y una base de datos sin mantenimiento. En el diagnóstico mido cada capa por separado y te digo cuál pesa más en tu caso concreto, con números." },
   { q: "Uso Cloudflare. ¿Puede estar bloqueando a ChatGPT?", a: "Puede, y pasa a menudo: las protecciones anti-bot bloquean por defecto a los rastreadores de IA. Lo verifico contra tu dominio real y, si están bloqueados, se permite el paso a los bots legítimos de IA sin bajar la guardia frente al scraping malicioso." },
-  { q: "¿Trabajas con tiendas WooCommerce de Barcelona?", a: "Sí. Vivo en Premià de Mar, en el Maresme, así que con tiendas de Barcelona y alrededores las reuniones clave pueden ser en persona. La parte técnica es remota, y para el resto de España funciona igual por videollamada." },
+  { q: "¿Trabajas con tiendas WooCommerce de Barcelona?", a: "Sí. Vivo en Sant Andreu de Llavaneres, en el Maresme, así que con tiendas de Barcelona y alrededores las reuniones clave pueden ser en persona. La parte técnica es remota, y para el resto de España funciona igual por videollamada." },
   { q: "¿Tengo que migrar de WooCommerce para crecer?", a: "No. Si tu tienda ya factura en WooCommerce, migrar es el camino largo y caro. El corto es afinar lo que tienes: velocidad, rastreo, conversión y catálogo sobre tu instalación actual." },
   { q: "¿Cuánto cuesta?", a: "No hay tarifa pública porque cada instalación es distinta: no es lo mismo limpiar plugins que conectar un ERP. Trabajo con precio cerrado tras el diagnóstico, así sabes lo que pagas antes de empezar." },
 ]
@@ -211,7 +211,7 @@ function Hero() {
       specs={[
         ["plataforma", "WooCommerce sobre tu WordPress"],
         ["frentes", "SEO técnico · rendimiento · catálogo"],
-        ["zona", "Premià de Mar (Barcelona) · toda España"],
+        ["zona", "Sant Andreu de Llavaneres (Barcelona) · toda España"],
       ]}
       note="La plataforma más flexible, y también la más fácil de estropear."
       artifact={<PluginWeight />}

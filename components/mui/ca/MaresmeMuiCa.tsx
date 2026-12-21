@@ -68,7 +68,7 @@ const FAQS: [string, React.ReactNode][] = [
   ],
   [
     "Ens podem veure en persona?",
-    "Sí. Soc a Premià de Mar i em moc per la comarca, així que per al que és important ens veiem. I si ho prefereixes, tot per videotrucada, que el SEO no necessita cotxe.",
+    "Sí. Soc a Sant Andreu de Llavaneres i em moc per la comarca, així que per al que és important ens veiem. I si ho prefereixes, tot per videotrucada, que el SEO no necessita cotxe.",
   ],
 ]
 
@@ -249,7 +249,7 @@ function Comarca() {
                 Viure aquí no és un detall de màrqueting: és saber com compra la gent de la comarca, què busca i qui ja coneix. Aquest avantatge es nota a cada projecte, tant si tens una botiga a peu de carrer a Mataró com si vens a tot Espanya des d&apos;un local a Vilassar.
               </Typography>
               <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body, maxWidth: 520 }}>
-                Treballo amb negocis de <Box component={Link} href="/consultor-seo-mataro" sx={linkSx}>Mataró</Box> i de <Box component={Link} href="/consultor-seo-premia-de-mar" sx={linkSx}>Premià de Mar</Box>, on visc, i de la resta de la comarca. A sota, una dada de cada municipi amb la seva font oficial, i el que significa per al teu SEO.
+                Treballo amb negocis de <Box component={Link} href="/consultor-seo-mataro" sx={linkSx}>Mataró</Box> i de <Box component={Link} href="/consultor-seo-premia-de-mar" sx={linkSx}>Premià de Mar</Box>, i de la resta de la comarca. Visc a Sant Andreu de Llavaneres. A sota, una dada de cada municipi amb la seva font oficial, i el que significa per al teu SEO.
               </Typography>
             </Box>
           </Reveal>

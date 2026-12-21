@@ -31,7 +31,7 @@ export const founderSchema = {
   description: "Consultor SEO desde 2022, especializado en ecommerce. Máster en Machine Learning y en Big Data. Creador de OpoAI.",
   knowsLanguage: ["es", "ca", "en"],
   worksFor: { "@id": ORG_ID },
-  address: { "@type": "PostalAddress", addressLocality: "Premià de Mar", addressRegion: "Barcelona", addressCountry: "ES" },
+  address: { "@type": "PostalAddress", addressLocality: "Sant Andreu de Llavaneres", addressRegion: "Barcelona", addressCountry: "ES" },
   url: `${SITE_URL}/sobre-nosotros`,
   sameAs: FOUNDER_PROFILES,
 }

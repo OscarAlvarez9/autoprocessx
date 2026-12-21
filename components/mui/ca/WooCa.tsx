@@ -196,7 +196,7 @@ const FAQS = [
   { q: "Implementes tu o només dones recomanacions?", a: "Implemento. Treballo sobre una còpia de la botiga (staging) i, quan tot està revisat i ho has confirmat, ho pugem a la botiga real. Les recomanacions sense executar es queden en un PDF; el que ven és el que arriba a producció." },
   { q: "Per què la meva botiga WooCommerce va lenta?", a: "Gairebé sempre per una combinació de hosting just, plugins acumulats, un tema o maquetador pesat i una base de dades sense manteniment. Al diagnòstic mesuro cada capa per separat i et dic quina pesa més en el teu cas concret, amb números." },
   { q: "Faig servir Cloudflare. Pot estar bloquejant ChatGPT?", a: "Pot ser, i passa sovint: les proteccions anti-bot bloquegen per defecte els rastrejadors d'IA. Ho verifico contra el teu domini real i, si estan bloquejats, es deixa passar els bots legítims d'IA sense abaixar la guàrdia davant l'scraping maliciós." },
-  { q: "Treballes amb botigues WooCommerce de Barcelona?", a: "Sí. Visc a Premià de Mar, al Maresme, així que amb botigues de Barcelona i rodalia les reunions clau poden ser en persona. La part tècnica és en remot, i per a la resta d'Espanya funciona igual per videotrucada." },
+  { q: "Treballes amb botigues WooCommerce de Barcelona?", a: "Sí. Visc a Sant Andreu de Llavaneres, al Maresme, així que amb botigues de Barcelona i rodalia les reunions clau poden ser en persona. La part tècnica és en remot, i per a la resta d'Espanya funciona igual per videotrucada." },
   { q: "He de migrar de WooCommerce per créixer?", a: "No. Si la teva botiga ja factura amb WooCommerce, migrar és el camí llarg i car. El curt és afinar el que tens: velocitat, rastreig, conversió i catàleg sobre la teva instal·lació actual." },
   { q: "Quant costa?", a: "No hi ha tarifa pública perquè cada instal·lació és diferent: no és el mateix netejar plugins que connectar un ERP. Treballo amb preu tancat després del diagnòstic, així saps què pagues abans de començar." },
 ]
@@ -211,7 +211,7 @@ function Hero() {
       specs={[
         ["plataforma", "WooCommerce sobre el teu WordPress"],
         ["fronts", "SEO tècnic · rendiment · catàleg"],
-        ["zona", "Premià de Mar (Barcelona) · tot Espanya"],
+        ["zona", "Sant Andreu de Llavaneres (Barcelona) · tot Espanya"],
       ]}
       note="La plataforma més flexible, i també la més fàcil d'espatllar."
       artifact={<PluginWeight />}

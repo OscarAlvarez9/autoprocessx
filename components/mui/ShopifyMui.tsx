@@ -163,7 +163,7 @@ const TRABAJO: readonly (readonly [string, React.ReactNode, GlyphName])[] = [
 ]
 
 const AREA: [string, string][] = [
-  ["base", "Premià de Mar, en el Maresme (Barcelona)"],
+  ["base", "Sant Andreu de Llavaneres, en el Maresme (Barcelona)"],
   ["en persona", "Barcelona y alrededores, cuando la reunión lo merece"],
   ["en remoto", "el día a día, y cualquier tienda de España"],
   ["acceso", "una cuenta propia en tu Shopify, sin pedirte la contraseña"],
@@ -178,7 +178,7 @@ const PASOS: [string, string][] = [
 
 const FAQS = [
   { q: "¿Eres una agencia Shopify o trabajas solo?", a: "Trabajo solo. La página se llama agencia Shopify porque así se busca el servicio, pero quien analiza tu tienda, prepara el plan y hace los cambios en el tema soy yo, Óscar. Hablas siempre con quien hace el trabajo." },
-  { q: "¿Podemos reunirnos en persona en Barcelona?", a: "Sí. Tengo la base en Premià de Mar y me desplazo a Barcelona y alrededores para las reuniones que lo merecen: el arranque, la revisión del plan o una decisión importante. El trabajo diario es remoto, y con tiendas del resto de España todo va por videollamada." },
+  { q: "¿Podemos reunirnos en persona en Barcelona?", a: "Sí. Tengo la base en Sant Andreu de Llavaneres y me desplazo a Barcelona y alrededores para las reuniones que lo merecen: el arranque, la revisión del plan o una decisión importante. El trabajo diario es remoto, y con tiendas del resto de España todo va por videollamada." },
   { q: "¿Tengo que migrar o cambiar de tema?", a: "No. Trabajo sobre tu Shopify y tu tema actuales. Una migración es cara, arriesgada para el SEO y casi nunca es el cuello de botella; lo habitual es que haya más margen en lo que ya tienes." },
   { q: "¿Qué necesitas de mi tienda para empezar?", a: "Para el diagnóstico basta con la URL de tu tienda y unas pocas preguntas. Si seguimos, necesito acceso a Search Console y a la analítica, y una cuenta propia en tu Shopify para implementar los cambios." },
   { q: "¿Necesito Shopify Plus para mejorar la conversión?", a: "Para la mayoría de tiendas, no. Plus desbloquea la personalización del checkout, pero casi todo el margen de conversión está antes del checkout: ficha, carrito, confianza y velocidad. Primero se exprime eso; Plus se plantea cuando los números lo justifican." },
@@ -192,7 +192,7 @@ function Hero() {
   return (
     <ServiceHero
       title="Agencia Shopify en Barcelona: más ventas con la tienda que ya tienes."
-      sub="Soy Óscar Álvarez y trabajo solo: analizo los datos de tu tienda Shopify y hago yo los cambios en el tema, el catálogo y el proceso de compra, sin migrar. Desde Premià de Mar, con reuniones en Barcelona y en remoto para toda España."
+      sub="Soy Óscar Álvarez y trabajo solo: analizo los datos de tu tienda Shopify y hago yo los cambios en el tema, el catálogo y el proceso de compra, sin migrar. Desde Sant Andreu de Llavaneres, con reuniones en Barcelona y en remoto para toda España."
       specs={[
         ["plataforma", "Shopify y Shopify Plus"],
         ["frentes", "SEO técnico · CRO · catálogo"],
@@ -360,7 +360,7 @@ function Barcelona() {
                 Agencia Shopify en Barcelona: cómo trabajo con tiendas de la zona.
               </Typography>
               <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body, mb: 2 }}>
-                Tengo la base en Premià de Mar, en el Maresme. No tengo oficina en Barcelona ni equipo comercial: si tu tienda Shopify está en Barcelona o alrededores, podemos vernos en persona para arrancar, revisar el plan o tomar una decisión importante, y quien viene a la reunión es quien después toca tu tienda.
+                Tengo la base en Sant Andreu de Llavaneres, en el Maresme. No tengo oficina en Barcelona ni equipo comercial: si tu tienda Shopify está en Barcelona o alrededores, podemos vernos en persona para arrancar, revisar el plan o tomar una decisión importante, y quien viene a la reunión es quien después toca tu tienda.
               </Typography>
               <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body }}>
                 El resto es remoto, también para tiendas de cualquier otro punto de España: videollamada, acceso propio a tu Shopify y cambios que puedes revisar en vista previa antes de publicarlos.

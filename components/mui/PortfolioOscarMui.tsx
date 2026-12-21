@@ -276,7 +276,7 @@ function CierreFooter() {
           </Stack>
         </Reveal>
         <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted, mt: { xs: 6, md: 8 } }}>
-          Óscar Álvarez · Premià de Mar, Barcelona · portfolio personal, no indexado
+          Óscar Álvarez · Sant Andreu de Llavaneres, Barcelona · portfolio personal, no indexado
         </Typography>
       </Container>
     </Box>

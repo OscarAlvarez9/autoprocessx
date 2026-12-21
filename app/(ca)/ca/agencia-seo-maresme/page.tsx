@@ -39,7 +39,7 @@ const serviceSchema = {
   "@id": `${SITE_URL}/ca/agencia-seo-maresme/#service`,
   name: "Consultor SEO al Maresme",
   description:
-    "SEO local per a negocis del Maresme, des de Premià de Mar: Google Business i ressenyes, contingut orientat a les cerques del teu poble, SEO tècnic i de conversió, i el pont amb l'ecommerce. Tracte directe amb el fundador, atenció en català i en castellà.",
+    "SEO local per a negocis del Maresme, des de Sant Andreu de Llavaneres: Google Business i ressenyes, contingut orientat a les cerques del teu poble, SEO tècnic i de conversió, i el pont amb l'ecommerce. Tracte directe amb el fundador, atenció en català i en castellà.",
   serviceType: "Local SEO",
   provider: { "@id": ORG_ID },
   areaServed: [
@@ -89,7 +89,7 @@ const faqSchema = {
       name: "Ens podem veure en persona?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Sí. Soc a Premià de Mar i em moc per la comarca, així que per al que és important ens veiem. I si ho prefereixes, tot per videotrucada, que el SEO no necessita cotxe.",
+        text: "Sí. Soc a Sant Andreu de Llavaneres i em moc per la comarca, així que per al que és important ens veiem. I si ho prefereixes, tot per videotrucada, que el SEO no necessita cotxe.",
       },
     },
   ],

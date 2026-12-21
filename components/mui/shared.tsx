@@ -888,7 +888,7 @@ export function SiteFooter() {
               {t.footTagline}
             </Typography>
             <Stack spacing={0.75} sx={{ mt: 2.5 }}>
-              <Typography sx={{ fontFamily: fonts.mono, fontSize: 12.5, color: tokens.onDarkMuted }}>Premià de Mar, Barcelona</Typography>
+              <Typography sx={{ fontFamily: fonts.mono, fontSize: 12.5, color: tokens.onDarkMuted }}>Sant Andreu de Llavaneres, Barcelona</Typography>
               <Typography component="a" href="mailto:contacta@seoscar.com" sx={{ fontFamily: fonts.mono, fontSize: 12.5, color: cream, textDecoration: "none", width: "fit-content", transition: "color .15s", "&:hover": { color: tokens.accentSoft }, ...focus }}>contacta@seoscar.com</Typography>
             </Stack>
           </Box>

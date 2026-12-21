@@ -7,7 +7,7 @@ import { ORG_ID, SITE_URL } from "@/lib/seo"
 
 const TITLE = "Consultor SEO en Premià de Mar: SEO local y web | SEOscar"
 const DESCRIPTION =
-  "Consultor SEO con base en Premià de Mar: posiciono negocios del Maresme en Google, en el mapa y en ChatGPT, con trato directo. Diagnóstico gratis."
+  "Consultor SEO en Premià de Mar, desde el Maresme: posiciono negocios del Maresme en Google, en el mapa y en ChatGPT, con trato directo. Diagnóstico gratis."
 const URL = `${SITE_URL}/consultor-seo-premia-de-mar`
 
 // Publicada el 14-oct-2026 con el visto bueno de Óscar.
@@ -40,7 +40,7 @@ const serviceSchema = {
   "@id": `${URL}/#service`,
   name: "Consultor SEO en Premià de Mar",
   description:
-    "SEO local, posicionamiento web y visibilidad en ChatGPT para autónomos y pequeños negocios de Premià de Mar y del Maresme, desde la base del consultor en el propio municipio.",
+    "SEO local, posicionamiento web y visibilidad en ChatGPT para autónomos y pequeños negocios de Premià de Mar y del Maresme, desde la base del consultor en Sant Andreu de Llavaneres, en la misma comarca.",
   serviceType: "Local SEO",
   provider: { "@id": ORG_ID },
   areaServed: [

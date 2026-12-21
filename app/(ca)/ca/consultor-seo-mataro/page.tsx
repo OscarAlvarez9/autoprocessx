@@ -7,7 +7,7 @@ import { ORG_ID, SITE_URL } from "@/lib/seo"
 
 const TITLE = "Consultor SEO a Mataró: més clients a Google | SEOscar"
 const DESCRIPTION =
-  "Consultor SEO a Mataró des de Premià de Mar: posicionament web del teu negoci a Google, al mapa i a ChatGPT, amb tracte directe. Diagnòstic gratuït."
+  "Consultor SEO a Mataró des de Sant Andreu de Llavaneres, al costat: posicionament web del teu negoci a Google, al mapa i a ChatGPT, amb tracte directe. Diagnòstic gratuït."
 const URL = `${SITE_URL}/ca/consultor-seo-mataro`
 
 export const metadata: Metadata = {

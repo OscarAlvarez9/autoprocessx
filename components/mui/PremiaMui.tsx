@@ -80,7 +80,7 @@ function Hero() {
                   Consultor SEO en <Box component="em" sx={{ fontStyle: "italic", color: tokens.petrol }}>Premià de Mar</Box>
                 </Typography>
                 <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body, maxWidth: 520, mb: 3.5 }}>
-                  Premià de Mar es mi base. Desde aquí ayudo a autónomos, comercios y pequeñas empresas a que los encuentren cuando alguien busca lo que hacen, en Google, en el mapa y en ChatGPT. Sin intermediarios: el trabajo lo hago yo.
+                  Vivo en Sant Andreu de Llavaneres, en la misma comarca. Desde aquí ayudo a autónomos, comercios y pequeñas empresas a que los encuentren cuando alguien busca lo que hacen, en Google, en el mapa y en ChatGPT. Sin intermediarios: el trabajo lo hago yo.
                 </Typography>
                 <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ alignItems: { sm: "center" }, flexWrap: "wrap", rowGap: 1 }}>
                   <PrimaryCTA />
