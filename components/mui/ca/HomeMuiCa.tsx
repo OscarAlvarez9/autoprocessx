@@ -807,21 +807,21 @@ function Faq() {
 }
 
 /* ---------- Sobre l'Òscar ---------- */
-// Mateixos fets que la versió en castellà (màster, base a Premià). Sense anys ni
+// Mateixos fets que la versió en castellà (màster, base al Maresme). Sense anys ni
 // xifres noves.
 function SobreMi() {
   const files: [string, string][] = [
     ["formació", "Analista de dades, amb un màster en Big Data."],
     ["feina", "SEO, analítica, CRO i desenvolupament d'automatitzacions i integracions."],
     ["com", "Sol, sense gestors de compte: parles amb qui implementa."],
-    ["on", "Des de Premià de Mar, per a botigues de tot Espanya."],
+    ["on", "Des de Sant Andreu de Llavaneres, per a botigues de tot Espanya."],
   ]
   return (
     <Box component="section" id="sobre-mi" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}`, scrollMarginTop: 72 }}>
       <Container>
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "320px 1fr" }, gap: { xs: 4, md: 8 }, alignItems: "start" }}>
           <Reveal>
-            <FounderPhoto alt="Òscar Álvarez, analista de dades i consultor SEO d'ecommerce, darrere de SEOscar" caption="Òscar Álvarez · Premià de Mar" maxWidth={320} />
+            <FounderPhoto alt="Òscar Álvarez, analista de dades i consultor SEO d'ecommerce, darrere de SEOscar" caption="Òscar Álvarez · Sant Andreu de Llavaneres" maxWidth={320} />
           </Reveal>
           <Reveal delay={0.08}>
             <Box>

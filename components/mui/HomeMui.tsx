@@ -518,21 +518,21 @@ function DondeTrabajo() {
 }
 
 /* ---------- Sobre Óscar ---------- */
-// Solo hechos publicados en el portfolio (máster, base en Premià). Sin años ni
+// Solo hechos publicados en el portfolio (máster, base en el Maresme). Sin años ni
 // cifras nuevas.
 function SobreMi() {
   const filas: [string, string][] = [
     ["formación", "Analista de datos, con un máster en Big Data."],
     ["trabajo", "SEO, analítica, CRO y desarrollo de automatizaciones e integraciones."],
     ["cómo", "Solo, sin gestores de cuenta: hablas con quien implementa."],
-    ["dónde", "Desde Premià de Mar, para tiendas de toda España."],
+    ["dónde", "Desde Sant Andreu de Llavaneres, para tiendas de toda España."],
   ]
   return (
     <Box component="section" id="sobre-mi" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}`, scrollMarginTop: 72 }}>
       <Container>
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "320px 1fr" }, gap: { xs: 4, md: 8 }, alignItems: "start" }}>
           <Reveal>
-            <FounderPhoto alt="Óscar Álvarez, analista de datos y consultor SEO de ecommerce, detrás de SEOscar" caption="Óscar Álvarez · Premià de Mar" maxWidth={320} />
+            <FounderPhoto alt="Óscar Álvarez, analista de datos y consultor SEO de ecommerce, detrás de SEOscar" caption="Óscar Álvarez · Sant Andreu de Llavaneres" maxWidth={320} />
           </Reveal>
           <Reveal delay={0.08}>
             <Box>

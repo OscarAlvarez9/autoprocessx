@@ -93,7 +93,7 @@ function FounderNote() {
       <Container sx={{ maxWidth: 1080 }}>
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "300px 1fr" }, gap: { xs: 4, md: 7 }, alignItems: "start" }}>
           <Reveal>
-            <FounderPhoto alt="Óscar Álvarez, fundador de SEOscar" caption="Óscar Álvarez · Premià de Mar" maxWidth={300} />
+            <FounderPhoto alt="Óscar Álvarez, fundador de SEOscar" caption="Óscar Álvarez · Sant Andreu de Llavaneres" maxWidth={300} />
           </Reveal>
           <Reveal delay={0.08}>
             <Box>
