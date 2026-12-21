@@ -14,12 +14,12 @@ const FEATURED_SLUG = "rag-en-produccion-arquitectura-real"
 export const metadata: Metadata = {
     title: { absolute: "Blog de e-commerce: SEO, GEO y CRO para negocios online" },
     description:
-        "SEO y GEO para tiendas online: cómo posicionar en Google y ChatGPT, CRO y automatización, explicado por quien lo implementa. Casos y datos reales.",
+        "Blog de e-commerce: SEO y GEO para tiendas online, cómo posicionar en Google y ChatGPT, CRO y automatización, contado por quien lo implementa. Con casos reales.",
     alternates: { canonical: `${SITE_URL}/blog` },
     openGraph: {
             images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SEOscar, agencia de ecommerce en Barcelona" }],
         title: "Blog de e-commerce: SEO, GEO y CRO para negocios online",
-        description: "SEO y GEO para tiendas online: cómo posicionar en Google y ChatGPT, CRO y automatización, explicado por quien lo implementa. Casos y datos reales.",
+        description: "Blog de e-commerce: SEO y GEO para tiendas online, cómo posicionar en Google y ChatGPT, CRO y automatización, contado por quien lo implementa. Con casos reales.",
         type: "website",
         url: `${SITE_URL}/blog`,
     },
