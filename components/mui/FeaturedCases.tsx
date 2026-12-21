@@ -27,7 +27,7 @@ export default function FeaturedCases({ id, title, sub, slugs }: {
         <Reveal>
           <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", justifyContent: "space-between", gap: 2, mb: sub ? 2 : { xs: 4, md: 5 } }}>
             <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, maxWidth: 640 }}>{title}</Typography>
-            <Typography component={Link} href="/casos-de-exito" sx={{ fontFamily: fonts.mono, fontSize: 12.5, fontWeight: 600, color: tokens.ink, textDecoration: "none", whiteSpace: "nowrap", "&:hover": { color: tokens.petrol } }}>
+            <Typography component={Link} href="/casos-de-exito" sx={{ fontFamily: fonts.mono, fontSize: 13, fontWeight: 600, color: tokens.ink, textDecoration: "none", whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: 0.5, minHeight: 44, my: -1.25, "&:hover": { color: tokens.petrol } }}>
               {locale === "ca" ? "Veure tots els casos" : "Ver todos los casos"} <Box component="span" sx={{ color: tokens.petrol }}>↗</Box>
             </Typography>
           </Box>
@@ -40,9 +40,11 @@ export default function FeaturedCases({ id, title, sub, slugs }: {
           display: { xs: "flex", md: "grid" },
           gridTemplateColumns: { md: `repeat(${casos.length}, 1fr)` },
           gap: { xs: 2, md: 2.5 },
-          px: { xs: 3, md: "max(24px, calc((100vw - 1120px) / 2 + 24px))" },
+          px: { xs: 2, sm: 3, md: "max(24px, calc((100vw - 1120px) / 2 + 24px))" },
           overflowX: { xs: "auto", md: "visible" },
+          overscrollBehaviorX: "contain",
           scrollSnapType: { xs: "x mandatory", md: "none" },
+          scrollPaddingInline: { xs: "16px", sm: "24px" },
           pb: { xs: 1, md: 0 },
           scrollbarWidth: "none",
           "&::-webkit-scrollbar": { display: "none" },

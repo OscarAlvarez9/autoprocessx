@@ -44,12 +44,12 @@ function BarcelonaMap() {
       </Box>
       <Box sx={{ position: "absolute", left: 14, bottom: 14 }}>
         <Typography sx={{ fontFamily: fonts.serif, fontSize: 22, fontWeight: 700, color: tokens.ink, lineHeight: 1 }}>Barcelona</Typography>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted, mt: 0.5 }}>41.39° N · 2.16° E</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mt: 0.5 }}>41.39° N · 2.16° E</Typography>
       </Box>
       <Box component={Link} href="https://www.google.com/maps/place/Barcelona" target="_blank" rel="noopener"
-        sx={{ position: "absolute", top: 12, right: 12, display: "inline-flex", alignItems: "center", gap: 0.5, textDecoration: "none", bgcolor: `${tokens.win}dd`, border: `1px solid ${tokens.lineSoft}`, borderRadius: 999, px: 1.1, py: 0.4, "&:hover": { borderColor: tokens.petrol } }}>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, fontWeight: 600, color: tokens.ink }}>abrir en Maps</Typography>
-        <Box component="span" sx={{ color: tokens.petrol, fontSize: 11 }}>↗</Box>
+        sx={{ position: "absolute", top: 12, right: 12, display: "inline-flex", alignItems: "center", gap: 0.5, textDecoration: "none", bgcolor: `${tokens.win}dd`, border: `1px solid ${tokens.lineSoft}`, borderRadius: 999, px: 1.1, py: 0.4, "&::after": { content: '""', position: "absolute", inset: "-9px -4px" }, "&:hover": { borderColor: tokens.petrol } }}>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 600, color: tokens.ink }}>abrir en Maps</Typography>
+        <Box component="span" sx={{ color: tokens.petrol, fontSize: 12 }}>↗</Box>
       </Box>
     </Box>
   )
@@ -93,7 +93,7 @@ function FounderNote() {
   return (
     <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Container sx={{ maxWidth: 1080 }}>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "300px 1fr" }, gap: { xs: 4, md: 7 }, alignItems: "start" }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "300px 1fr" }, gap: { xs: 4, md: 7 }, alignItems: "start" }}>
           <Reveal>
             <FounderPhoto alt="Óscar Álvarez, fundador de SEOscar" caption="Óscar Álvarez · Sant Andreu de Llavaneres" maxWidth={300} />
           </Reveal>
@@ -131,7 +131,7 @@ function Principios() {
             En qué creo, y qué me niego a hacer.
           </Typography>
         </Reveal>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: { xs: 3, md: 4 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1fr 1fr" }, gap: { xs: 3, md: 4 } }}>
           {PRINCIPIOS.map((p, i) => (
             <Reveal key={p.t} delay={i * 0.05}>
               <Box sx={{ borderTop: `2px solid ${tokens.line}`, pt: 2.5, position: "relative" }}>
@@ -193,7 +193,7 @@ function Fortalezas() {
   return (
     <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Container>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "0.85fr 1.15fr" }, gap: { xs: 5, md: 9 }, alignItems: "start" }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "0.85fr 1.15fr" }, gap: { xs: 5, md: 9 }, alignItems: "start" }}>
           {/* Izquierda sticky: titular + ficha técnica mono */}
           <Box sx={{ position: { md: "sticky" }, top: 96 }}>
             <Reveal>
@@ -207,7 +207,7 @@ function Fortalezas() {
                   <Stack direction="row" spacing={0.55}>
                     {[0, 1, 2].map((d) => <Box key={d} sx={{ width: 7, height: 7, borderRadius: 999, bgcolor: "#D8DAD6" }} />)}
                   </Stack>
-                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted }}>ficha · oscar álvarez</Typography>
+                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted }}>ficha · oscar álvarez</Typography>
                 </Box>
                 {FICHA.map(([k, v], i) => (
                   <Box key={k} sx={{ display: "flex", justifyContent: "space-between", gap: 2, px: 2, py: 1.1, borderBottom: i < FICHA.length - 1 ? `1px solid ${tokens.lineSoft}` : "none" }}>
@@ -248,12 +248,12 @@ function Donde() {
           <Box sx={{ position: "relative", borderRadius: 3, overflow: "hidden", border: `1px solid ${tokens.line}`, aspectRatio: "21 / 9", mb: { xs: 4, md: 6 } }}>
             <Image src="/assets/gen/photo-estudio.png" alt="El estudio de SEOscar trabajando" fill sizes="(max-width: 820px) 100vw, 820px" style={{ objectFit: "cover" }} />
             <Box sx={{ position: "absolute", bottom: 10, left: 10, bgcolor: `${tokens.win}cc`, border: `1px solid ${tokens.lineSoft}`, borderRadius: 1, px: 0.75, py: 0.25 }}>
-              <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.muted }}>ambiente de estudio · foto real, pronto</Typography>
+              <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted }}>ambiente de estudio · foto real, pronto</Typography>
             </Box>
           </Box>
         </Reveal>
         <Reveal>
-          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "0.95fr 1.05fr" }, gap: { xs: 4, md: 6 }, alignItems: "center" }}>
+          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "0.95fr 1.05fr" }, gap: { xs: 4, md: 6 }, alignItems: "center" }}>
             {/* mapa de Barcelona, hecho a mano */}
             <Box sx={{ borderRadius: 3, overflow: "hidden", border: `1px solid ${tokens.line}`, aspectRatio: "4 / 3" }}>
               <BarcelonaMap />

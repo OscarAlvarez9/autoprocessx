@@ -66,7 +66,7 @@ function Cuando() {
           {CUANDO.map(([t, d], i) => (
             <Reveal key={t} delay={(i % 2) * 0.06}>
               <Box sx={{ borderTop: `2px solid ${tokens.line}`, pt: 2.5 }}>
-                <Typography sx={{ fontFamily: fonts.serif, fontSize: 22, fontWeight: 600, color: tokens.ink, mb: 1 }}>{t}</Typography>
+                <Typography sx={{ fontFamily: fonts.serif, fontSize: 22, fontWeight: 600, lineHeight: 1.25, color: tokens.ink, mb: 1 }}>{t}</Typography>
                 <Typography variant="body1" sx={{ color: tokens.body, maxWidth: 460 }}>{d}</Typography>
               </Box>
             </Reveal>
@@ -119,7 +119,7 @@ function MetodoLink() {
           <Typography variant="body1" sx={{ color: tokens.body, mb: 3 }}>
             Diagnòstic amb les teves dades, pla per fases i mòduls, implementació i seguiment. Sense sorpreses d&apos;abast a mig projecte.
           </Typography>
-          <Button component={Link} href="/metodo" sx={{ color: tokens.ink, fontWeight: 700, px: 0, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
+          <Button component={Link} href="/metodo" sx={{ color: tokens.ink, fontWeight: 700, px: 0, minHeight: 44, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
             Veure el mètode complet <Box component="span" sx={{ color: tokens.petrol, ml: 0.5 }}>↗</Box>
           </Button>
         </Reveal>

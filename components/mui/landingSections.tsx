@@ -37,16 +37,16 @@ export function FrenosSection({ title, intro, rows, pair, closing }: {
           {rows.map((r, i) => {
             const artLeft = i % 2 === 1 // filas impares: artefacto a la izquierda en desktop
             return (
-              <Box key={r.t} sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: { xs: 3, md: 6 }, alignItems: "center" }}>
-                <Box sx={{ order: { md: artLeft ? 2 : 1 } }}>
+              <Box key={r.t} sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 1fr) minmax(0, 1fr)" }, gap: { xs: 3, md: 6 }, alignItems: "center" }}>
+                <Box sx={{ minWidth: 0, order: { md: artLeft ? 2 : 1 } }}>
                   <Reveal>
                     <Box>
-                      <Typography sx={{ fontFamily: fonts.serif, fontSize: { xs: 22, md: 26 }, fontWeight: 600, color: tokens.ink, mb: 1.5 }}>{r.t}</Typography>
+                      <Typography sx={{ fontFamily: fonts.serif, fontSize: { xs: 22, md: 26 }, fontWeight: 600, lineHeight: 1.2, color: tokens.ink, mb: 1.5 }}>{r.t}</Typography>
                       <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 17 }, color: tokens.body, maxWidth: 480 }}>{r.d}</Typography>
                     </Box>
                   </Reveal>
                 </Box>
-                <Box sx={{ order: { md: artLeft ? 1 : 2 } }}>
+                <Box sx={{ minWidth: 0, order: { md: artLeft ? 1 : 2 } }}>
                   <Reveal delay={0.08}>{r.artifact}</Reveal>
                 </Box>
               </Box>
@@ -54,12 +54,12 @@ export function FrenosSection({ title, intro, rows, pair, closing }: {
           })}
         </Stack>
 
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: { xs: 3, md: 4 }, mt: { xs: 5, md: 9 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 1fr) minmax(0, 1fr)" }, gap: { xs: 3, md: 4 }, mt: { xs: 5, md: 9 } }}>
           {pair.map((p) => (
             <Reveal key={p.t}>
               <Box sx={{ borderTop: `2px solid ${tokens.line}`, pt: 2.5 }}>
                 <Box sx={{ mb: 1.75 }}><BlockGlyph name={p.g} /></Box>
-                <Typography sx={{ fontFamily: fonts.serif, fontSize: 21, fontWeight: 600, color: tokens.ink, mb: 1 }}>{p.t}</Typography>
+                <Typography sx={{ fontFamily: fonts.serif, fontSize: 21, fontWeight: 600, lineHeight: 1.25, color: tokens.ink, mb: 1 }}>{p.t}</Typography>
                 <Typography variant="body1" sx={{ color: tokens.body }}>{p.d}</Typography>
               </Box>
             </Reveal>

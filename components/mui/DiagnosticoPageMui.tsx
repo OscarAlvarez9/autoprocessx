@@ -48,16 +48,40 @@ export default function DiagnosticoPageMui() {
         <Box component="section" sx={{ position: "relative", overflow: "hidden", pt: { xs: 4, md: 6 }, pb: { xs: 8, md: 12 } }}>
           <Blueprint />
           <Container sx={{ position: "relative", zIndex: 1 }}>
-            <Crumbs items={[{ label: "Diagnóstico" }]} />
-            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.02fr 0.98fr" }, gap: { xs: 5, md: 8 }, alignItems: "center", mt: { xs: 2, md: 3 } }}>
+            {/* Crumbs ya trae su Container: sin anular el margen, las migas salían con doble sangría. */}
+            <Box sx={{ mx: { xs: -2, sm: -3 } }}>
+              <Crumbs items={[{ label: "Diagnóstico" }]} />
+            </Box>
+            {/* En móvil el formulario va justo después del titular y la entradilla:
+                es la acción de la página y antes quedaba debajo de la lista y los
+                sellos, fuera de la primera pantalla. En escritorio, igual que antes:
+                texto a la izquierda y formulario a la derecha. */}
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1.02fr 0.98fr" },
+                gridTemplateAreas: { xs: '"intro" "form" "extra"', md: '". form" "intro form" "extra form" ". form"' },
+                gridTemplateRows: { md: "1fr auto auto 1fr" },
+                columnGap: 8,
+                rowGap: { xs: 4, md: 0 },
+                mt: { xs: 2, md: 3 },
+              }}
+            >
+              <Box sx={{ gridArea: "intro" }}>
               <HeroReveal>
                 <Box>
                   <Typography variant="h1" sx={{ fontSize: { xs: 32, sm: 44, md: 54 }, letterSpacing: "-0.025em", color: tokens.ink, mb: 2.5 }}>
                     Reserva tu <Box component="em" sx={{ fontStyle: "italic", color: tokens.petrol }}>diagnóstico</Box> de ecommerce.
                   </Typography>
-                  <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body, maxWidth: 480, mb: 3.5 }}>
+                  <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body, maxWidth: 480, mb: { xs: 0, md: 3.5 } }}>
                     Cuatro respuestas rápidas, a un clic. Con eso miro tu tienda y te digo dónde se te escapan las ventas, con un plan claro de tráfico, conversión y automatización.
                   </Typography>
+                </Box>
+              </HeroReveal>
+              </Box>
+              <Box sx={{ gridArea: "extra" }}>
+              <HeroReveal delay={0.05}>
+                <Box>
                   <Stack spacing={1.5} sx={{ mb: 4 }}>
                     {LLEVAS.map((l) => (
                       <Stack key={l} direction="row" spacing={1.25} sx={{ alignItems: "flex-start" }}>
@@ -66,16 +90,19 @@ export default function DiagnosticoPageMui() {
                       </Stack>
                     ))}
                   </Stack>
-                  <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", rowGap: 1 }}>
+                  <Stack direction="row" sx={{ flexWrap: "wrap", columnGap: 1, rowGap: 1 }}>
                     {TRUST.map((t) => (
                       <Typography key={t} sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.body, px: 1.25, py: 0.5, borderRadius: 999, border: `1px solid ${tokens.lineSoft}`, bgcolor: tokens.win }}>{t}</Typography>
                     ))}
                   </Stack>
                 </Box>
               </HeroReveal>
-              <Reveal delay={0.1}>
-                <DiagnosticoFlow />
-              </Reveal>
+              </Box>
+              <Box sx={{ gridArea: "form", alignSelf: { md: "center" }, minWidth: 0 }}>
+                <Reveal delay={0.1}>
+                  <DiagnosticoFlow />
+                </Reveal>
+              </Box>
             </Box>
           </Container>
         </Box>
@@ -88,7 +115,7 @@ export default function DiagnosticoPageMui() {
                 Qué pasa cuando lo envías.
               </Typography>
             </Reveal>
-            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "repeat(4, 1fr)" }, gap: { xs: 3, md: 3.5 } }}>
+            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "1fr 1fr", md: "repeat(4, 1fr)" }, gap: { xs: 3, md: 3.5 } }}>
               {PASOS.map((p, i) => (
                 <Reveal key={p.n} delay={i * 0.07}>
                   <Box sx={{ borderTop: `2px solid ${tokens.petrol}`, pt: 2 }}>

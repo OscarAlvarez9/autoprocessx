@@ -31,7 +31,7 @@ export default function QuickAnswers({ title, intro, items, tag = "respuesta dir
                 <Box>
                   <Typography component="h3" sx={{ fontFamily: fonts.serif, fontWeight: 600, fontSize: { xs: 19, md: 21 }, lineHeight: 1.25, color: tokens.ink, mb: 1.25 }}>{it.q}</Typography>
                   <Typography sx={{ fontSize: { xs: 15.5, md: 16 }, lineHeight: 1.65, color: tokens.body }}>{it.a}</Typography>
-                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted, mt: 1.75, letterSpacing: "0.02em" }}>{tag}</Typography>
+                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mt: 1.75, letterSpacing: "0.02em" }}>{tag}</Typography>
                 </Box>
               </Box>
             </Reveal>

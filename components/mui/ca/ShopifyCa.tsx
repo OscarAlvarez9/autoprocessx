@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import Link from "@/components/LocaleLink"
 import Image from "next/image"
-import { motion, useReducedMotion } from "motion/react"
+import { motion } from "motion/react"
 import Box from "@mui/material/Box"
 import Container from "@mui/material/Container"
 import Stack from "@mui/material/Stack"
@@ -16,7 +16,7 @@ import { siShopify } from "simple-icons"
 import { tokens, fonts } from "@/lib/mui/theme"
 import BrandCaseCard from "@/components/mui/BrandCaseCard"
 import { getCase, casePhoto, caseVertical } from "@/lib/casesEcom"
-import { SiteHeader, SiteFooter, DiagnosticoCTA, ServiceHero, StatementBand, Reveal, ArtifactWindow, Crumbs } from "@/components/mui/shared"
+import { SiteHeader, SiteFooter, DiagnosticoCTA, ServiceHero, StatementBand, Reveal, ArtifactWindow, Crumbs, useReducedMotionSafe } from "@/components/mui/shared"
 import { BlockGlyph, EsNoMark, type GlyphName } from "@/components/mui/landingGlyphs"
 import { FrenosSection } from "@/components/mui/landingSections"
 import { UnnecessaryApps, AuditFindings } from "@/components/mui/artifacts"
@@ -26,28 +26,28 @@ import { RESPUESTAS } from "@/lib/respuestas"
 /* ---------- artefacto: ficha con schema en verde y velocidad ---------- */
 
 function SchemaSpeed() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const checks = [["preu", "12,90 €"], ["disponibilitat", "en estoc"], ["valoració", "4,8 / 5"]]
   return (
     <ArtifactWindow tag="fitxa · schema en verd + velocitat" ratio="16 / 10">
-      <Box sx={{ height: "100%", display: "flex", flexDirection: "column" }}>
-        <Box sx={{ flex: 1, minHeight: 0, display: "grid", gridTemplateColumns: "0.9fr 1.1fr", gap: 1.5 }}>
+      <Box sx={{ height: { xs: "auto", sm: "100%" }, display: "flex", flexDirection: "column" }}>
+        <Box sx={{ flex: { xs: "none", sm: 1 }, minHeight: 0, display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "0.9fr 1.1fr" }, gap: 1.5 }}>
           {/* fitxa de producte */}
-          <Stack spacing={0.75} sx={{ border: `1px solid ${tokens.lineSoft}`, borderRadius: 2, bgcolor: tokens.win, p: 1.25, minWidth: 0 }}>
-            <Box sx={{ aspectRatio: "4 / 3", borderRadius: 1.5, bgcolor: "#E7EAE6", display: "grid", placeItems: "center" }}>
+          <Box sx={{ display: { xs: "grid", sm: "flex" }, flexDirection: "column", gridTemplateColumns: "56px minmax(0, 1fr) auto", columnGap: 1.5, rowGap: { xs: 0.25, sm: 0.75 }, alignItems: { xs: "center", sm: "stretch" }, border: `1px solid ${tokens.lineSoft}`, borderRadius: 2, bgcolor: tokens.win, p: 1.25, minWidth: 0 }}>
+            <Box sx={{ gridColumn: 1, gridRow: "1 / span 2", aspectRatio: { xs: "1 / 1", sm: "4 / 3" }, borderRadius: 1.5, bgcolor: "#E7EAE6", display: "grid", placeItems: "center" }}>
               <Box component="svg" viewBox="0 0 24 24" sx={{ width: 26, height: 26 }} aria-hidden>
                 <path d="M3 17l5-5 4 4 3-3 6 6M4 4h16v16H4z" fill="none" stroke={tokens.muted} strokeWidth="1.4" strokeLinejoin="round" />
               </Box>
             </Box>
-            <Typography sx={{ fontSize: 12, fontWeight: 700, color: tokens.ink }}>Producte</Typography>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, fontWeight: 700, color: tokens.teal }}>12,90 €</Typography>
-            <Box sx={{ mt: 0.25, textAlign: "center", borderRadius: 1.25, bgcolor: `#${siShopify.hex}`, py: 0.5 }}>
-              <Typography sx={{ fontSize: 11, fontWeight: 700, color: "#fff" }}>Afegeix</Typography>
+            <Typography sx={{ gridColumn: 2, gridRow: 1, fontSize: { xs: 13.5, sm: 12 }, fontWeight: 700, color: tokens.ink }}>Producte</Typography>
+            <Typography sx={{ gridColumn: 2, gridRow: 2, fontFamily: fonts.mono, fontSize: { xs: 13, sm: 12 }, fontWeight: 700, color: tokens.teal }}>12,90 €</Typography>
+            <Box sx={{ gridColumn: 3, gridRow: "1 / span 2", mt: { xs: 0, sm: 0.25 }, textAlign: "center", borderRadius: 1.25, bgcolor: `#${siShopify.hex}`, py: { xs: 0.75, sm: 0.5 }, px: { xs: 1.75, sm: 0 } }}>
+              <Typography sx={{ fontSize: { xs: 12.5, sm: 11 }, fontWeight: 700, color: "#fff" }}>Afegeix</Typography>
             </Box>
-          </Stack>
+          </Box>
           {/* schema validat + velocitat */}
           <Stack spacing={1} sx={{ minWidth: 0 }}>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted }}>dades estructurades</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, sm: 10 }, color: tokens.muted }}>dades estructurades</Typography>
             {checks.map(([k, v], i) => (
               <Stack key={k} direction="row" component={motion.div}
                 initial={reduce ? false : { opacity: 0, x: 6 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.12 }}
@@ -55,14 +55,14 @@ function SchemaSpeed() {
                 <Box component="svg" viewBox="0 0 24 24" sx={{ width: 13, height: 13, flexShrink: 0 }} aria-hidden>
                   <path d="M5 12.5l4 4L19 7" fill="none" stroke={tokens.teal} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
                 </Box>
-                <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.ink, flex: 1 }}>{k}</Typography>
-                <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.teal, fontWeight: 700 }}>{v}</Typography>
+                <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, sm: 10.5 }, color: tokens.ink, flex: 1 }}>{k}</Typography>
+                <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, sm: 10.5 }, color: tokens.teal, fontWeight: 700 }}>{v}</Typography>
               </Stack>
             ))}
-            <Box sx={{ mt: "auto", border: `1px solid ${tokens.lineSoft}`, borderRadius: 1.5, p: 1 }}>
+            <Box sx={{ mt: { xs: 0.5, sm: "auto" }, border: `1px solid ${tokens.lineSoft}`, borderRadius: 1.5, p: 1 }}>
               <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "baseline", mb: 0.5 }}>
-                <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted }}>velocitat mòbil</Typography>
-                <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, fontWeight: 700, color: tokens.teal }}>ràpida</Typography>
+                <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, sm: 10 }, color: tokens.muted }}>velocitat mòbil</Typography>
+                <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, sm: 10.5 }, fontWeight: 700, color: tokens.teal }}>ràpida</Typography>
               </Stack>
               <Box sx={{ height: 6, borderRadius: 999, bgcolor: tokens.surface, overflow: "hidden" }}>
                 <Box component={motion.div} initial={reduce ? { width: "88%" } : { width: 0 }} whileInView={{ width: "88%" }} viewport={{ once: true }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
@@ -71,7 +71,7 @@ function SchemaSpeed() {
             </Box>
           </Stack>
         </Box>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.muted, mt: 1 }}>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, sm: 9.5 }, color: tokens.muted, mt: 1.25 }}>
           esquema il·lustratiu · l&apos;estat real de la teva fitxa surt del diagnòstic
         </Typography>
       </Box>
@@ -82,42 +82,45 @@ function SchemaSpeed() {
 /* ---------- artefacto: URLs duplicadas y autoridad repartida ---------- */
 
 function DuplicateUrlsArt() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const [fixed, setFixed] = useState(false)
   useEffect(() => {
     if (reduce) return
     const t = setInterval(() => setFixed((f) => !f), 2800)
     return () => clearInterval(t)
   }, [reduce])
-  const rowSx = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1, bgcolor: tokens.win, border: `1px solid ${tokens.lineSoft}`, borderRadius: 1.5, px: 1, py: 0.7 } as const
+  const rowSx = { display: "flex", flexDirection: { xs: "column", md: "row" }, alignItems: { xs: "flex-start", md: "center" }, justifyContent: "space-between", gap: { xs: 0.6, md: 1 }, bgcolor: tokens.win, border: `1px solid ${tokens.lineSoft}`, borderRadius: 1.5, px: 1, py: { xs: 0.9, md: 0.7 } } as const
+  // xs: la ruta parte por cualquier carácter; md+: una línea con elipsis y sin ancho mínimo intrínseco
+  const pathSx = { fontFamily: fonts.mono, fontSize: { xs: 12, md: 10.5 }, minWidth: 0, maxWidth: "100%", overflowWrap: "anywhere", whiteSpace: { md: "nowrap" }, overflow: { md: "hidden" }, textOverflow: { md: "ellipsis" }, contain: { md: "inline-size" }, flex: { md: 1 } } as const
+  const chipSx = { fontFamily: fonts.mono, fontSize: { xs: 11.5, md: 8.5 }, borderRadius: 999, px: 0.8, py: 0.15, whiteSpace: "nowrap", flexShrink: 0 } as const
   return (
     <ArtifactWindow tag="URL · autoritat repartida" ratio="16 / 11">
-      <Box sx={{ height: "100%", display: "flex", flexDirection: "column" }}>
+      <Box sx={{ height: { xs: "auto", md: "100%" }, display: "flex", flexDirection: "column" }}>
         <Stack spacing={0.6}>
           <Box sx={rowSx}>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 9.5, md: 10.5 }, color: tokens.muted, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>/collections/rellotges/products/automatic-acer</Typography>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 8.5, color: tokens.muted, bgcolor: tokens.surface, borderRadius: 999, px: 0.7, py: 0.15, whiteSpace: "nowrap", flexShrink: 0 }}>enllaçada des del tema</Typography>
+            <Typography sx={{ ...pathSx, color: tokens.muted }}>/collections/rellotges/products/automatic-acer</Typography>
+            <Typography sx={{ ...chipSx, color: tokens.muted, bgcolor: tokens.surface }}>enllaçada des del tema</Typography>
           </Box>
           <Stack direction="row" spacing={0.6} sx={{ alignItems: "center", pl: 0.5 }}>
             <Box component="svg" viewBox="0 0 24 24" sx={{ width: 13, height: 13 }} fill="none" stroke={tokens.petrol} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 4v13M7 12l5 5 5-5" /></Box>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 8.5, color: tokens.petrol }}>canonical</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, md: 8.5 }, color: tokens.petrol }}>canonical</Typography>
           </Stack>
           <Box sx={{ ...rowSx, borderColor: `${tokens.petrol}44` }}>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 9.5, md: 10.5 }, color: tokens.petrol, fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>/products/automatic-acer</Typography>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 8.5, color: tokens.petrol, bgcolor: `${tokens.petrol}12`, borderRadius: 999, px: 0.7, py: 0.15, whiteSpace: "nowrap", flexShrink: 0 }}>canònica</Typography>
+            <Typography sx={{ ...pathSx, color: tokens.petrol, fontWeight: 700 }}>/products/automatic-acer</Typography>
+            <Typography sx={{ ...chipSx, color: tokens.petrol, bgcolor: `${tokens.petrol}12` }}>canònica</Typography>
           </Box>
         </Stack>
-        <Box sx={{ mt: "auto", pt: 1.5 }}>
+        <Box sx={{ mt: "auto", pt: { xs: 2.5, md: 1.5 } }}>
           <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "baseline", mb: 0.5 }}>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.muted }}>autoritat d&apos;enllaç</Typography>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, fontWeight: 700, color: fixed ? tokens.teal : tokens.muted }}>{fixed ? "consolidada" : "repartida"}</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, md: 9.5 }, color: tokens.muted }}>autoritat d&apos;enllaç</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, md: 9.5 }, fontWeight: 700, color: fixed ? tokens.teal : tokens.muted }}>{fixed ? "consolidada" : "repartida"}</Typography>
           </Stack>
           <Box sx={{ display: "flex", gap: 0.5, height: 10, borderRadius: 999, bgcolor: tokens.surface, overflow: "hidden", p: "1px" }}>
             <Box component={motion.div} animate={{ width: fixed ? "0%" : "52%" }} transition={{ duration: reduce ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }} sx={{ height: "100%", borderRadius: 999, bgcolor: tokens.muted }} />
             <Box component={motion.div} animate={{ width: fixed ? "100%" : "40%" }} transition={{ duration: reduce ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }} sx={{ height: "100%", borderRadius: 999, bgcolor: tokens.petrol }} />
           </Box>
         </Box>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 9, color: tokens.muted, mt: 1.25 }}>el canonical apunta bé, l&apos;autoritat es reparteix igualment · es corregeix al tema</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, md: 9 }, color: tokens.muted, mt: 1.25 }}>el canonical apunta bé, l&apos;autoritat es reparteix igualment · es corregeix al tema</Typography>
       </Box>
     </ArtifactWindow>
   )
@@ -128,11 +131,11 @@ function DuplicateUrlsArt() {
 function AppsArtifact() {
   return (
     <ArtifactWindow tag="apps · cost real" ratio="4 / 3">
-      <Box sx={{ height: "100%", display: "flex", flexDirection: "column" }}>
-        <Box sx={{ flex: 1, minHeight: 0 }}>
+      <Box sx={{ height: { xs: "auto", sm: "100%" }, display: "flex", flexDirection: "column" }}>
+        <Box sx={{ flex: { xs: "none", sm: 1 }, minHeight: 0 }}>
           <UnnecessaryApps bare tag="apps instal·lades · 14" more="+ 11 més…" loadTag="càrrega +2,4s" total="340€/mes" />
         </Box>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 9, color: tokens.muted, mt: 1 }}>exemple il·lustratiu · el cost i la càrrega reals surten del diagnòstic</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, md: 9 }, color: tokens.muted, mt: 1 }}>exemple il·lustratiu · el cost i la càrrega reals surten del diagnòstic</Typography>
       </Box>
     </ArtifactWindow>
   )
@@ -224,7 +227,7 @@ function Bloques({ title, intro, items, numbered, closing }: { title: string; in
                   <BlockGlyph name={g} />
                   {numbered && <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.petrol }}>{`0${i + 1}`}</Typography>}
                 </Stack>
-                <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: 21, fontWeight: 600, color: tokens.ink, mb: 1 }}>{t}</Typography>
+                <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: 21, fontWeight: 600, lineHeight: 1.25, color: tokens.ink, mb: 1 }}>{t}</Typography>
                 <Typography variant="body1" sx={{ color: tokens.body, maxWidth: 480 }}>{d}</Typography>
               </Box>
             </Reveal>
@@ -251,10 +254,10 @@ function Relacionados() {
   return (
     <Box component="section" sx={{ py: { xs: 4, md: 5 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Container>
-        <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", gap: { xs: 1.5, md: 2.5 } }}>
+        <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", columnGap: { xs: 2.5, md: 2.5 }, rowGap: { xs: 0, md: 2.5 } }}>
           <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted }}>Cada front per separat:</Typography>
           {items.map(([label, href]) => (
-            <Box key={href} component={Link} href={href} sx={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5, "&:hover .rel-arrow": { transform: "translate(2px,-2px)" } }}>
+            <Box key={href} component={Link} href={href} sx={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5, minHeight: { xs: 44, md: "auto" }, "&:hover .rel-arrow": { transform: "translate(2px,-2px)" } }}>
               <Typography sx={{ fontSize: 14, fontWeight: 600, color: tokens.ink }}>{label}</Typography>
               <Box className="rel-arrow" component="span" sx={{ color: tokens.petrol, fontFamily: fonts.mono, fontSize: 13, transition: "transform .2s" }}>↗</Box>
             </Box>
@@ -292,11 +295,11 @@ function Resultados() {
                   <Box key={m.label} sx={{ pl: { sm: i === 0 ? 0 : 3 }, borderLeft: { xs: "none", sm: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` } }}>
                     <Typography sx={{ fontFamily: fonts.serif, fontSize: { xs: 38, md: 48 }, fontWeight: 600, lineHeight: 1, color: tokens.petrol }}>{m.value}</Typography>
                     <Typography sx={{ fontSize: 14.5, fontWeight: 700, color: tokens.ink, mt: 1 }}>{m.label}</Typography>
-                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, mt: 0.4 }}>{m.note}</Typography>
+                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, mt: 0.4 }}>{m.note}</Typography>
                   </Box>
                 ))}
               </Box>
-              <Button component={Link} href={`/casos-de-exito/${caso.slug}`} sx={{ color: tokens.ink, fontWeight: 700, px: 0, mt: { xs: 3, md: 4 }, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
+              <Button component={Link} href={`/casos-de-exito/${caso.slug}`} sx={{ color: tokens.ink, fontWeight: 700, px: 0, minHeight: 44, mt: { xs: 3, md: 4 }, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
                 El detall és al cas complet <Box component="span" sx={{ color: tokens.petrol, ml: 0.5 }}>↗</Box>
               </Button>
             </Box>
@@ -327,7 +330,7 @@ function ComoTrabajo() {
                   <Box component="li" sx={{ display: "grid", gridTemplateColumns: "36px minmax(0, 1fr)", gap: 1.5, borderTop: `1px solid ${tokens.lineSoft}`, pt: 2 }}>
                     <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.petrol, pt: 0.4 }}>{`0${i + 1}`}</Typography>
                     <Box>
-                      <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: 19, fontWeight: 600, color: tokens.ink, mb: 0.5 }}>{t}</Typography>
+                      <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: 19, fontWeight: 600, lineHeight: 1.3, color: tokens.ink, mb: 0.5 }}>{t}</Typography>
                       <Typography variant="body1" sx={{ color: tokens.body }}>{d}</Typography>
                     </Box>
                   </Box>
@@ -335,7 +338,7 @@ function ComoTrabajo() {
               ))}
             </Stack>
             <Reveal delay={0.2}>
-              <Button component={Link} href="/metodo" sx={{ color: tokens.ink, fontWeight: 700, px: 0, mt: 3, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
+              <Button component={Link} href="/metodo" sx={{ color: tokens.ink, fontWeight: 700, px: 0, minHeight: 44, mt: 3, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
                 Veure el mètode complet <Box component="span" sx={{ color: tokens.petrol, ml: 0.5 }}>↗</Box>
               </Button>
             </Reveal>
@@ -379,7 +382,7 @@ function Barcelona() {
                   </Box>
                 ))}
               </Box>
-              <Typography variant="body2" sx={{ color: tokens.muted, mt: 2.5 }}>
+              <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: tokens.muted, mt: 2.5 }}>
                 Tens un negoci físic i el que busques és sortir a Google Maps? Això ho explico a la pàgina de <Box component={Link} href="/consultor-seo-barcelona" sx={linkSx}>consultor SEO a Barcelona</Box>.
               </Typography>
             </Box>
@@ -476,7 +479,7 @@ export default function ShopifyCa() {
         closing={
           <Box>
             <AuditFindings tag="auditoria Shopify · exemple" findings={AUDIT_FINDINGS} foot="troballes d'exemple · les teves surten del diagnòstic" />
-            <Typography variant="body2" sx={{ color: tokens.muted, mt: 2.5, textAlign: "center" }}>
+            <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: tokens.muted, mt: 2.5, textAlign: "center" }}>
               El mapa complet de la teva botiga surt d&apos;una <Box component={Link} href="/servicios/auditoria-seo-geo" sx={linkSx}>auditoria SEO i GEO</Box>. Si abans vols veure què has d&apos;arreglar tu a Shopify, ho explico al blog (en castellà): <Box component={Link} href="/blog/seo-shopify" sx={linkSx}>SEO a Shopify</Box> i <Box component={Link} href="/blog/contenido-duplicado-ecommerce" sx={linkSx}>contingut duplicat en ecommerce</Box>.
             </Typography>
           </Box>

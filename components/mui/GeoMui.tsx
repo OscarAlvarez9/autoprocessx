@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Link from "@/components/LocaleLink"
-import { motion, useReducedMotion } from "motion/react"
+import { motion } from "motion/react"
 import Box from "@mui/material/Box"
 import Container from "@mui/material/Container"
 import Stack from "@mui/material/Stack"
@@ -12,7 +12,7 @@ import Accordion from "@mui/material/Accordion"
 import AccordionSummary from "@mui/material/AccordionSummary"
 import AccordionDetails from "@mui/material/AccordionDetails"
 import { tokens, fonts } from "@/lib/mui/theme"
-import { SiteHeader, SiteFooter, DiagnosticoCTA, ServiceHero, Reveal, ArtifactWindow, Crumbs } from "@/components/mui/shared"
+import { SiteHeader, SiteFooter, DiagnosticoCTA, ServiceHero, Reveal, ArtifactWindow, Crumbs, useReducedMotionSafe } from "@/components/mui/shared"
 import { BlockGlyph, type GlyphName } from "@/components/mui/landingGlyphs"
 import { GEO_FAQS } from "@/lib/geoFaqs"
 import QuickAnswers from "@/components/mui/QuickAnswers"
@@ -26,7 +26,7 @@ const linkSx = { color: tokens.ink, fontWeight: 600, textDecoration: "underline"
 // tres piezas de la web que deciden si una IA puede citarte. Un bot alterna
 // entre bloqueado y abierto para contar el problema típico del WAF/CDN.
 function GeoCheckArt() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const [open, setOpen] = useState(false)
   useEffect(() => {
     if (reduce) return
@@ -38,30 +38,30 @@ function GeoCheckArt() {
   const rowSx = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1, bgcolor: tokens.win, border: `1px solid ${tokens.lineSoft}`, borderRadius: 1.5, px: 1, py: 0.65 } as const
   return (
     <ArtifactWindow tag="chequeo GEO · tu dominio" ratio="16 / 11">
-      <Box sx={{ height: "100%", display: "flex", flexDirection: "column" }}>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.muted, mb: 0.75 }}>acceso de bots de IA · respuesta del servidor</Typography>
+      <Box sx={{ height: { xs: "auto", sm: "100%" }, minHeight: { xs: "100%", sm: 0 }, display: "flex", flexDirection: "column" }}>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, sm: 9.5 }, color: tokens.muted, mb: 0.75 }}>acceso de bots de IA · respuesta del servidor</Typography>
         <Stack spacing={0.6}>
           {bots.map(([name, ok]) => (
             <Box key={name} sx={rowSx}>
-              <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 10, md: 11 }, fontWeight: 700, color: tokens.ink }}>{name}</Typography>
+              <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, md: 11 }, fontWeight: 700, color: tokens.ink }}>{name}</Typography>
               <Box component={motion.div} key={ok ? "ok" : "ko"} initial={reduce ? false : { opacity: 0, y: 3 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}
                 sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, borderRadius: 999, px: 0.9, py: 0.2, bgcolor: ok ? `${tokens.teal}16` : `${tokens.red}14`, border: `1px solid ${ok ? `${tokens.teal}44` : `${tokens.red}44`}` }}>
                 <Box sx={{ width: 5, height: 5, borderRadius: 999, bgcolor: ok ? tokens.teal : tokens.red }} />
-                <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, fontWeight: 700, color: ok ? tokens.teal : tokens.red }}>{ok ? "200 OK" : "403 WAF"}</Typography>
+                <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, sm: 9.5 }, fontWeight: 700, color: ok ? tokens.teal : tokens.red }}>{ok ? "200 OK" : "403 WAF"}</Typography>
               </Box>
             </Box>
           ))}
         </Stack>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.muted, mt: 1.25, mb: 0.75 }}>lo que la IA lee y puede citar</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, sm: 9.5 }, color: tokens.muted, mt: 1.25, mb: 0.75 }}>lo que la IA lee y puede citar</Typography>
         <Stack spacing={0.6}>
           {piezas.map(([k, v]) => (
             <Box key={k} sx={rowSx}>
-              <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 10, md: 11 }, fontWeight: 700, color: tokens.petrol }}>{k}</Typography>
-              <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.muted, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{v}</Typography>
+              <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, md: 11 }, fontWeight: 700, color: tokens.petrol }}>{k}</Typography>
+              <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, sm: 9.5 }, color: tokens.muted, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{v}</Typography>
             </Box>
           ))}
         </Stack>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 9, color: tokens.muted, mt: "auto", pt: 1 }}>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, sm: 9 }, color: tokens.muted, mt: "auto", pt: 1 }}>
           esquema ilustrativo · el estado real de tu web sale del diagnóstico
         </Typography>
       </Box>
@@ -127,16 +127,16 @@ function QueEsGeo() {
           </Reveal>
           <Reveal delay={0.08}>
             <Box sx={{ border: `1px solid ${tokens.line}`, borderRadius: 3, bgcolor: tokens.win, overflow: "hidden" }}>
-              <Box sx={{ display: "grid", gridTemplateColumns: "0.8fr 1fr 1fr", bgcolor: tokens.surface, borderBottom: `1px solid ${tokens.line}` }}>
+              <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr) minmax(0, 1fr)", sm: "0.8fr 1fr 1fr" }, bgcolor: tokens.surface, borderBottom: `1px solid ${tokens.line}` }}>
                 {["", "SEO", "GEO"].map((h, i) => (
-                  <Typography key={i} sx={{ fontFamily: fonts.mono, fontSize: 12, fontWeight: 700, color: i === 2 ? tokens.petrol : tokens.ink, px: { xs: 1.25, md: 2 }, py: 1.25 }}>{h}</Typography>
+                  <Typography key={i} sx={{ display: i === 0 ? { xs: "none", sm: "block" } : "block", fontFamily: fonts.mono, fontSize: 12, fontWeight: 700, color: i === 2 ? tokens.petrol : tokens.ink, px: { xs: 1.5, md: 2 }, py: 1.25 }}>{h}</Typography>
                 ))}
               </Box>
               {COMPARA.map(([k, seo, geo], i) => (
-                <Box key={k} sx={{ display: "grid", gridTemplateColumns: "0.8fr 1fr 1fr", borderTop: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` }}>
-                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, px: { xs: 1.25, md: 2 }, py: 1.5 }}>{k}</Typography>
-                  <Typography sx={{ fontSize: { xs: 13, md: 14 }, color: tokens.body, px: { xs: 1.25, md: 2 }, py: 1.5 }}>{seo}</Typography>
-                  <Typography sx={{ fontSize: { xs: 13, md: 14 }, fontWeight: 600, color: tokens.ink, px: { xs: 1.25, md: 2 }, py: 1.5 }}>{geo}</Typography>
+                <Box key={k} sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr) minmax(0, 1fr)", sm: "0.8fr 1fr 1fr" }, borderTop: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` }}>
+                  <Typography sx={{ gridColumn: { xs: "1 / -1", sm: "auto" }, fontFamily: fonts.mono, fontSize: { xs: 12, sm: 11 }, color: tokens.muted, px: { xs: 1.5, md: 2 }, pt: 1.5, pb: { xs: 0, sm: 1.5 } }}>{k}</Typography>
+                  <Typography sx={{ fontSize: { xs: 14.5, md: 14 }, lineHeight: 1.45, color: tokens.body, px: { xs: 1.5, md: 2 }, pt: { xs: 0.5, sm: 1.5 }, pb: 1.5 }}>{seo}</Typography>
+                  <Typography sx={{ fontSize: { xs: 14.5, md: 14 }, lineHeight: 1.45, fontWeight: 600, color: tokens.ink, px: { xs: 1.5, md: 2 }, pt: { xs: 0.5, sm: 1.5 }, pb: 1.5 }}>{geo}</Typography>
                 </Box>
               ))}
             </Box>
@@ -174,7 +174,7 @@ function QueReviso() {
           ))}
         </Box>
         <Reveal delay={0.1}>
-          <Typography variant="body2" sx={{ color: tokens.muted, mt: { xs: 6, md: 8 }, textAlign: "center", maxWidth: 640, mx: "auto" }}>
+          <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: tokens.muted, mt: { xs: 6, md: 8 }, textAlign: "center", maxWidth: 640, mx: "auto" }}>
             Si quieres el mapa completo, SEO y GEO juntos en un único documento, eso es la{" "}
             <Box component={Link} href="/servicios/auditoria-seo-geo" sx={linkSx}>auditoría SEO y GEO</Box>.
           </Typography>
@@ -194,7 +194,7 @@ function ParaQuien() {
     ["Catalunya", "/seo-catalunya"],
   ]
   const chip = (label: string, href: string) => (
-    <Box key={href} component={Link} href={href} sx={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5, border: `1px solid ${tokens.line}`, borderRadius: 999, px: 1.5, py: 0.6, bgcolor: tokens.win, "&:hover": { borderColor: tokens.petrol }, "&:hover .rel-arrow": { transform: "translate(2px,-2px)" } }}>
+    <Box key={href} component={Link} href={href} sx={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5, border: `1px solid ${tokens.line}`, borderRadius: 999, px: 1.5, py: 0.6, minHeight: 44, bgcolor: tokens.win, "&:hover": { borderColor: tokens.petrol }, "&:hover .rel-arrow": { transform: "translate(2px,-2px)" } }}>
       <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: tokens.ink }}>{label}</Typography>
       <Box className="rel-arrow" component="span" sx={{ color: tokens.petrol, fontFamily: fonts.mono, fontSize: 12, transition: "transform .2s", "@media (prefers-reduced-motion: reduce)": { transition: "none" } }}>↗</Box>
     </Box>
@@ -252,7 +252,7 @@ function MetodoLink() {
           <Typography variant="body1" sx={{ color: tokens.body, mb: 3 }}>
             Hablas directamente con quien revisa e implementa, no con un gestor de cuenta. Diagnóstico con tus datos, plan priorizado por impacto y ejecución sobre tu web.
           </Typography>
-          <Button component={Link} href="/metodo" sx={{ color: tokens.ink, fontWeight: 700, px: 0, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
+          <Button component={Link} href="/metodo" sx={{ color: tokens.ink, fontWeight: 700, px: 0, minHeight: 44, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
             Ver el método completo <Box component="span" sx={{ color: tokens.petrol, ml: 0.5 }}>↗</Box>
           </Button>
         </Reveal>

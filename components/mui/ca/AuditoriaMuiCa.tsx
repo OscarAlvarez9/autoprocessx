@@ -139,7 +139,10 @@ function BlockSeoGeo() {
           <Stack spacing={3}>
             <RankClimb />
             <ArtifactWindow tag="geo · et citen les IA" ratio="16 / 9">
-              <GeoAnswer />
+              {/* xs: alto por contenido (la ventana 16/9 se queda corta y recorta las fuentes) */}
+              <Box sx={{ height: { xs: "auto", sm: "100%" } }}>
+                <GeoAnswer />
+              </Box>
             </ArtifactWindow>
           </Stack>
         </Reveal>
@@ -147,11 +150,11 @@ function BlockSeoGeo() {
           <Stack>
             {SEO_GEO.map((s, i) => (
               <Box key={s.t} sx={{ py: 2.5, borderTop: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` }}>
-                <Typography component="h4" sx={{ fontFamily: fonts.serif, fontSize: 19, fontWeight: 600, color: tokens.ink, mb: 0.75 }}>{s.t}</Typography>
-                <Typography variant="body2" sx={{ color: tokens.body, maxWidth: 460 }}>{s.d}</Typography>
+                <Typography component="h4" sx={{ fontFamily: fonts.serif, fontSize: 19, fontWeight: 600, lineHeight: 1.3, color: tokens.ink, mb: 0.75 }}>{s.t}</Typography>
+                <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: tokens.body, maxWidth: 460 }}>{s.d}</Typography>
               </Box>
             ))}
-            <Typography variant="body2" sx={{ color: tokens.muted, pt: 2.5, borderTop: `1px solid ${tokens.lineSoft}`, maxWidth: 460 }}>
+            <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: tokens.muted, pt: 2.5, borderTop: `1px solid ${tokens.lineSoft}`, maxWidth: 460 }}>
               La teva botiga és d&apos;una plataforma concreta? El detall és al <Box component={Link} href="/agencia-shopify" sx={linkSx}>SEO per a Shopify</Box> i al <Box component={Link} href="/agencia-woocommerce" sx={linkSx}>SEO per a WooCommerce</Box>.
             </Typography>
           </Stack>
@@ -183,8 +186,8 @@ function BlockFugas() {
                   {i !== FUNNEL.length - 1 && <Box sx={{ flex: 1, width: "1px", bgcolor: tokens.lineSoft, mt: 1 }} />}
                 </Stack>
                 <Box sx={{ pt: 0.5 }}>
-                  <Typography component="h4" sx={{ fontFamily: fonts.serif, fontSize: 19, fontWeight: 600, color: tokens.ink, mb: 0.5 }}>{p.t}</Typography>
-                  <Typography variant="body2" sx={{ color: tokens.body }}>{p.d}</Typography>
+                  <Typography component="h4" sx={{ fontFamily: fonts.serif, fontSize: 19, fontWeight: 600, lineHeight: 1.3, color: tokens.ink, mb: 0.5 }}>{p.t}</Typography>
+                  <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: tokens.body }}>{p.d}</Typography>
                 </Box>
               </Stack>
             </Reveal>
@@ -238,8 +241,8 @@ function BlockMedicion() {
             <Stack>
               {TRACKING.map((s, i) => (
                 <Box key={s.t} sx={{ py: 2, borderTop: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` }}>
-                  <Typography component="h4" sx={{ fontFamily: fonts.serif, fontSize: 18, fontWeight: 600, color: tokens.ink, mb: 0.5 }}>{s.t}</Typography>
-                  <Typography variant="body2" sx={{ color: tokens.body, maxWidth: 460 }}>{s.d}</Typography>
+                  <Typography component="h4" sx={{ fontFamily: fonts.serif, fontSize: 18, fontWeight: 600, lineHeight: 1.3, color: tokens.ink, mb: 0.5 }}>{s.t}</Typography>
+                  <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: tokens.body, maxWidth: 460 }}>{s.d}</Typography>
                 </Box>
               ))}
             </Stack>
@@ -291,8 +294,8 @@ function QueTeLlevas() {
               <Box sx={{ position: "relative", pt: 3, borderTop: `2px solid ${tokens.line}` }}>
                 <Box aria-hidden sx={{ position: "absolute", top: "-5px", left: 0, width: 8, height: 8, borderRadius: 999, bgcolor: tokens.petrol }} />
                 <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.petrol, mb: 1 }}>{s.n}</Typography>
-                <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: 20, fontWeight: 600, color: tokens.ink, mb: 1 }}>{s.t}</Typography>
-                <Typography variant="body2" sx={{ color: tokens.body }}>{s.d}</Typography>
+                <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: 20, fontWeight: 600, lineHeight: 1.25, color: tokens.ink, mb: 1 }}>{s.t}</Typography>
+                <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: tokens.body }}>{s.d}</Typography>
               </Box>
             </Reveal>
           ))}
@@ -388,7 +391,7 @@ function MetodoLink() {
           <Typography variant="body1" sx={{ color: tokens.body, mb: 3 }}>
             L&apos;auditoria segueix el mateix mètode que tota la resta: dades reals de la teva botiga, abast tancat abans de començar i lliurables que s&apos;entenen.
           </Typography>
-          <Button component={Link} href="/metodo" sx={{ color: tokens.ink, fontWeight: 700, px: 0, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
+          <Button component={Link} href="/metodo" sx={{ color: tokens.ink, fontWeight: 700, px: 0, minHeight: 44, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
             Veure el mètode complet <Box component="span" sx={{ color: tokens.petrol, ml: 0.5 }}>↗</Box>
           </Button>
         </Reveal>
@@ -409,7 +412,7 @@ function Faq() {
         {FAQS.map((f, i) => (
           <Accordion key={i} disableGutters elevation={0} sx={{ bgcolor: "transparent", borderBottom: `1px solid ${tokens.lineSoft}`, "&:before": { display: "none" } }}>
             <AccordionSummary sx={{ px: 0 }}>
-              <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: { xs: 17, md: 19 }, fontWeight: 600, color: tokens.ink }}>{f.q}</Typography>
+              <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: { xs: 17, md: 19 }, fontWeight: 600, lineHeight: 1.25, color: tokens.ink }}>{f.q}</Typography>
             </AccordionSummary>
             <AccordionDetails sx={{ px: 0, pb: 3 }}>
               <Typography variant="body1" sx={{ color: tokens.body }}>{f.a}</Typography>

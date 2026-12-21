@@ -34,7 +34,7 @@ function Cover({ post, catName, ratio = "16 / 10", sizes = "(max-width: 900px) 1
         <>
           <Blueprint />
           <Box sx={{ position: "absolute", inset: 0, p: 2.5, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.petrol, fontWeight: 600 }}>{catName ?? "artículo"}</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.petrol, fontWeight: 600 }}>{catName ?? "artículo"}</Typography>
             <Box sx={{ width: 26, height: 2, borderRadius: 999, bgcolor: `${tokens.petrol}55` }} />
           </Box>
         </>
@@ -45,14 +45,16 @@ function Cover({ post, catName, ratio = "16 / 10", sizes = "(max-width: 900px) 1
 
 function Meta({ post, catName, showCat = true }: { post: BlogPost; catName?: string; showCat?: boolean }) {
   return (
-    <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap", rowGap: 0.5 }}>
+    // gap y no spacing: con spacing, al partir línea en móvil la fecha quedaba
+    // sangrada por el margen del hijo.
+    <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", columnGap: 1, rowGap: 0.25 }}>
       {showCat && catName && (
         <>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.petrol, fontWeight: 600 }}>{catName}</Typography>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.petrol, fontWeight: 600 }}>{catName}</Typography>
           <Box sx={{ width: 3, height: 3, borderRadius: 999, bgcolor: tokens.line }} />
         </>
       )}
-      <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted }}>{fmtDate(post.date)} · {post.readingMinutes} min</Typography>
+      <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted }}>{fmtDate(post.date)} · {post.readingMinutes} min</Typography>
     </Stack>
   )
 }
@@ -117,9 +119,12 @@ function Secciones({ categories, counts, activeSlug }: { categories: BlogCategor
           value={valor}
           variant="scrollable"
           scrollButtons="auto"
-          allowScrollButtonsMobile
           sx={{
             minHeight: 46,
+            // En móvil, sin flechas (dejaban un hueco a la izquierda de "Todo"):
+            // se desliza con el dedo y el borde difuminado indica que hay más.
+            "& .MuiTabs-scroller": { maskImage: { xs: "linear-gradient(to right, #000 82%, transparent)", md: "none" } },
+            "& .MuiTabs-list": { pr: { xs: 5, md: 0 } },
             "& .MuiTabs-indicator": { backgroundColor: tokens.petrol, height: 2 },
             "& .MuiTab-root": {
               minHeight: 46,
@@ -158,7 +163,7 @@ function Portada({ lead, laterales, catName }: { lead: BlogPost; laterales: Blog
   return (
     <Box component="section" sx={{ py: { xs: 4, md: 6 }, borderBottom: `1px solid ${tokens.line}` }}>
       <Container>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.55fr 1fr" }, gap: { xs: 4, md: 6 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1.55fr 1fr" }, gap: { xs: 4, md: 6 } }}>
           <Reveal>
             <Box
               component={Link}
@@ -188,12 +193,14 @@ function Portada({ lead, laterales, catName }: { lead: BlogPost; laterales: Blog
                   href={`/blog/${p.slug}`}
                   sx={{
                     display: "grid",
-                    gridTemplateColumns: "1fr 92px",
+                    gridTemplateColumns: { xs: "1fr 80px", sm: "1fr 92px" },
                     gap: 2,
                     alignItems: "start",
-                    py: { xs: 2.5, md: 3 },
+                    // Por índice y no con :first-of-type: con Reveal cada pieza va
+                    // en su envoltorio y el selector se cumplía en todas.
+                    pt: i === 0 ? 0 : { xs: 2.5, md: 3 },
+                    pb: { xs: 2.5, md: 3 },
                     textDecoration: "none",
-                    "&:first-of-type": { pt: 0 },
                     "&:hover .sec-title": { color: tokens.petrol },
                     "&:hover .cover-img": { transform: "scale(1.05)" },
                   }}
@@ -254,7 +261,7 @@ function Indice({ posts, catName, titulo }: { posts: BlogPost[]; catName: (s: st
                 href={`/blog/${p.slug}`}
                 sx={{
                   display: "grid",
-                  gridTemplateColumns: { xs: "1fr", md: "104px 1fr 1.1fr" },
+                  gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "104px 1fr 1.1fr" },
                   gap: { xs: 0.75, md: 3 },
                   alignItems: "baseline",
                   py: { xs: 2.5, md: 2.75 },
@@ -265,7 +272,7 @@ function Indice({ posts, catName, titulo }: { posts: BlogPost[]; catName: (s: st
                   "&:hover .idx-title": { color: tokens.petrol },
                 }}
               >
-                <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, whiteSpace: "nowrap" }}>
+                <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted, whiteSpace: "nowrap" }}>
                   {fmtDate(p.date)}
                 </Typography>
                 <Box sx={{ minWidth: 0 }}>
@@ -277,9 +284,9 @@ function Indice({ posts, catName, titulo }: { posts: BlogPost[]; catName: (s: st
                     {p.title}
                   </Typography>
                   <Stack direction="row" spacing={1} sx={{ alignItems: "center", mt: 0.5 }}>
-                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.petrol, fontWeight: 600 }}>{catName(p.category)}</Typography>
+                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.petrol, fontWeight: 600 }}>{catName(p.category)}</Typography>
                     <Box sx={{ width: 3, height: 3, borderRadius: 999, bgcolor: tokens.line }} />
-                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted }}>{p.readingMinutes} min</Typography>
+                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted }}>{p.readingMinutes} min</Typography>
                   </Stack>
                 </Box>
                 <Typography

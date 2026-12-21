@@ -41,8 +41,9 @@ const PASOS: [string, string][] = [
 
 function DensityChart() {
   const max = DENSIDAD[0].value
+  // Ventana más alta en móvil: con 4:3 el contenido no cabía a 320-390 px y se montaba.
   return (
-    <ArtifactWindow tag="habitants per km² · 2025" ratio="4 / 3">
+    <ArtifactWindow tag="habitants per km² · 2025" ratio={{ narrow: "4 / 5", xs: "1 / 1", sm: "4 / 3" }}>
       <Box sx={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 2 }}>
         <Typography sx={{ fontFamily: fonts.serif, fontSize: { xs: 18, md: 20 }, fontWeight: 600, color: tokens.ink, lineHeight: 1.25 }}>
           Premià de Mar té gairebé dotze vegades la densitat mitjana del Maresme
@@ -60,7 +61,7 @@ function DensityChart() {
             <Typography key={d.label} sx={{ flex: 1, textAlign: "center", fontSize: 12, color: tokens.muted }}>{d.label}</Typography>
           ))}
         </Stack>
-        <Typography component="a" href={IDESCAT} target="_blank" rel="noopener" sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted, textDecoration: "underline", textDecorationColor: tokens.line }}>
+        <Typography component="a" href={IDESCAT} target="_blank" rel="noopener" sx={{ position: "relative", fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, textDecoration: "underline", textDecorationColor: tokens.line, "&::after": { content: '""', position: "absolute", left: 0, right: 0, top: -12, bottom: -12 } }}>
           font: Idescat, El municipi en xifres
         </Typography>
       </Box>
@@ -75,7 +76,7 @@ function Hero() {
       <Box sx={{ position: "relative", zIndex: 1 }}>
         <Crumbs items={[{ label: "SEO al Maresme", href: "/agencia-seo-maresme" }, { label: "Consultor SEO a Premià de Mar" }]} />
         <Container sx={{ pt: { xs: 3, md: 4 }, pb: { xs: 8, md: 11 } }}>
-          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "0.95fr 1.05fr" }, gap: { xs: 5, md: 8 }, alignItems: "center" }}>
+          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "0.95fr 1.05fr" }, gap: { xs: 5, md: 8 }, alignItems: "center" }}>
             <HeroReveal>
               <Box>
                 <Typography variant="h1" sx={{ fontSize: { xs: 34, sm: 46, md: 54 }, letterSpacing: "-0.025em", color: tokens.ink, mb: 3 }}>
@@ -164,7 +165,7 @@ function Cercano() {
   return (
     <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Container>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: { xs: 3, md: 8 }, alignItems: "start" }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1fr 1fr" }, gap: { xs: 3, md: 8 }, alignItems: "start" }}>
           <Reveal>
             <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 38 }, color: tokens.ink }}>
               Un projecte d&apos;aquí al costat, a Canet de Mar
@@ -178,7 +179,7 @@ function Cercano() {
               <Typography variant="body1" sx={{ color: tokens.body, mb: 2.5 }}>
                 El primer mes amb l&apos;estratègia assentada, 11 de 51 visitants van prémer Reservar.
               </Typography>
-              <Box component={Link} href="/casos-de-exito/clinica-de-la-ansiedad" sx={linkSx}>Veure el cas complet</Box>
+              <Box component={Link} href="/casos-de-exito/clinica-de-la-ansiedad" sx={{ ...linkSx, display: "inline-flex", alignItems: "center", minHeight: 44 }}>Veure el cas complet</Box>
             </Box>
           </Reveal>
         </Box>
@@ -196,7 +197,7 @@ function Pasos() {
             Com comencem
           </Typography>
         </Reveal>
-        <Box component="ol" sx={{ listStyle: "none", p: 0, m: 0, display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" }, gap: { xs: 3, md: 0 } }}>
+        <Box component="ol" sx={{ listStyle: "none", p: 0, m: 0, display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "repeat(3, 1fr)" }, gap: { xs: 3, md: 0 } }}>
           {PASOS.map(([t, d], i) => (
             <Reveal key={t} delay={i * 0.06}>
               <Box component="li" sx={{ pr: { md: 4 }, pl: { md: i === 0 ? 0 : 4 }, borderLeft: { md: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` }, height: "100%" }}>

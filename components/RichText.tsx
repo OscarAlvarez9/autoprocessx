@@ -21,14 +21,14 @@ const options: Options = {
         [MARKS.ITALIC]: (children) => <em className="italic">{children}</em>,
         [MARKS.UNDERLINE]: (children) => <span className="underline">{children}</span>,
         [MARKS.CODE]: (children) => (
-            <code className="px-1.5 py-0.5 rounded bg-[#F1EEE1] border border-[#E1DCCB] text-[#013E37] text-[0.9em] font-mono">
+            <code className="px-1.5 py-0.5 rounded bg-[#F1EEE1] border border-[#E1DCCB] text-[#013E37] text-[0.9em] font-mono [overflow-wrap:anywhere]">
                 {children}
             </code>
         ),
     },
     renderNode: {
         [BLOCKS.PARAGRAPH]: (_node, children) => (
-            <p className="text-[#26332F] text-base md:text-lg font-medium leading-relaxed mb-5">
+            <p className="text-[#26332F] text-[17px] md:text-lg font-medium leading-[1.7] mb-5">
                 {children}
             </p>
         ),
@@ -36,42 +36,42 @@ const options: Options = {
         // nunca debe salir como h1; lib/contentful.ts los renumera, y esto es
         // la red por si llega alguno sin pasar por ahí.
         [BLOCKS.HEADING_1]: (_node, children) => (
-            <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-fraunces)] font-semibold text-[#14201D] tracking-tight mt-10 mb-4">
+            <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-fraunces)] font-semibold text-[#14201D] tracking-tight leading-[1.2] text-pretty scroll-mt-28 mt-10 mb-4">
                 {children}
             </h2>
         ),
         [BLOCKS.HEADING_2]: (_node, children) => (
-            <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-fraunces)] font-semibold text-[#14201D] tracking-tight mt-10 mb-4">
+            <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-fraunces)] font-semibold text-[#14201D] tracking-tight leading-[1.2] text-pretty scroll-mt-28 mt-10 mb-4">
                 {children}
             </h2>
         ),
         [BLOCKS.HEADING_3]: (_node, children) => (
-            <h3 className="text-xl md:text-2xl font-[family-name:var(--font-fraunces)] font-semibold text-[#14201D] tracking-tight mt-8 mb-3">
+            <h3 className="text-xl md:text-2xl font-[family-name:var(--font-fraunces)] font-semibold text-[#14201D] tracking-tight leading-[1.25] text-pretty scroll-mt-28 mt-8 mb-3">
                 {children}
             </h3>
         ),
         [BLOCKS.HEADING_4]: (_node, children) => (
-            <h4 className="text-lg md:text-xl font-[family-name:var(--font-fraunces)] font-semibold text-[#14201D] tracking-tight mt-6 mb-3">
+            <h4 className="text-lg md:text-xl font-[family-name:var(--font-fraunces)] font-semibold text-[#14201D] tracking-tight leading-[1.3] text-pretty scroll-mt-28 mt-6 mb-3">
                 {children}
             </h4>
         ),
         [BLOCKS.HEADING_5]: (_node, children) => (
-            <h5 className="text-base md:text-lg font-[family-name:var(--font-fraunces)] font-semibold text-[#14201D] tracking-tight mt-6 mb-2">
+            <h5 className="text-base md:text-lg font-[family-name:var(--font-fraunces)] font-semibold text-[#14201D] tracking-tight leading-[1.3] text-pretty scroll-mt-28 mt-6 mb-2">
                 {children}
             </h5>
         ),
         [BLOCKS.UL_LIST]: (_node, children) => (
-            <ul className="list-disc list-outside pl-6 space-y-2 mb-6 text-[#26332F] marker:text-[#013E37]">
+            <ul className="list-disc list-outside pl-5 md:pl-6 space-y-2.5 mb-6 text-[17px] md:text-lg leading-[1.7] text-[#26332F] marker:text-[#013E37]">
                 {children}
             </ul>
         ),
         [BLOCKS.OL_LIST]: (_node, children) => (
-            <ol className="list-decimal list-outside pl-6 space-y-2 mb-6 text-[#26332F] marker:text-[#013E37] marker:font-black">
+            <ol className="list-decimal list-outside pl-6 space-y-2.5 mb-6 text-[17px] md:text-lg leading-[1.7] text-[#26332F] marker:text-[#013E37] marker:font-black">
                 {children}
             </ol>
         ),
         [BLOCKS.LIST_ITEM]: (_node, children) => (
-            <li className="text-[#26332F] leading-relaxed [&>p]:mb-0">{children}</li>
+            <li className="text-[#26332F] leading-[1.7] [&>p]:mb-0">{children}</li>
         ),
         [BLOCKS.QUOTE]: (_node, children) => (
             <blockquote className="my-8 pl-5 border-l-2 border-[#013E37] italic text-[#26332F] [&>p]:text-lg [&>p]:font-medium">
@@ -82,7 +82,7 @@ const options: Options = {
         // Tablas de criterios (p. ej. qué hacer con un producto agotado). En
         // móvil se desplazan en horizontal dentro de su caja, sin romper la página.
         [BLOCKS.TABLE]: (_node, children) => (
-            <div className="my-8 overflow-x-auto rounded-2xl border border-[#E1DCCB] bg-[#FEFDF9]">
+            <div className="my-8 overflow-x-auto overscroll-x-contain rounded-2xl border border-[#E1DCCB] bg-[#FEFDF9] [-webkit-overflow-scrolling:touch]">
                 <table className="w-full min-w-[560px] border-collapse text-left text-[15px]">
                     <tbody>{children}</tbody>
                 </table>
@@ -120,7 +120,7 @@ const options: Options = {
                         className="w-full h-auto object-contain"
                     />
                     {description && (
-                        <figcaption className="px-5 py-3 text-xs text-[#5E6B63] font-medium border-t border-[#E1DCCB]">
+                        <figcaption className="px-4 md:px-5 py-3 text-sm text-[#5E6B63] font-medium border-t border-[#E1DCCB]">
                             {description}
                         </figcaption>
                     )}

@@ -3,7 +3,7 @@
 import { useState, useRef } from "react"
 import Link from "@/components/LocaleLink"
 import Image from "next/image"
-import { motion, useReducedMotion } from "motion/react"
+import { motion, MotionConfig } from "motion/react"
 import { siShopify, siWoocommerce } from "simple-icons"
 import Box from "@mui/material/Box"
 import Container from "@mui/material/Container"
@@ -16,7 +16,7 @@ import AccordionSummary from "@mui/material/AccordionSummary"
 import AccordionDetails from "@mui/material/AccordionDetails"
 import { tokens, fonts } from "@/lib/mui/theme"
 import { RoasChart, StoreTemplate, Funnel, Gauge, DatosIntuicion, StockDesync, N8nFlow, ConversionChart, UnnecessaryApps, ToolsScatter } from "@/components/mui/artifacts"
-import { SiteHeader, SiteFooter, DiagnosticoCTA, Blueprint, StatementBand, Reveal, HeroReveal, PrimaryCTA, ArtifactWindow } from "@/components/mui/shared"
+import { SiteHeader, SiteFooter, DiagnosticoCTA, Blueprint, StatementBand, Reveal, HeroReveal, PrimaryCTA, ArtifactWindow, useReducedMotionSafe } from "@/components/mui/shared"
 import ScrollSteps, { type ScrollStep } from "@/components/mui/ScrollSteps"
 import ClientShowcase from "@/components/mui/ClientShowcase"
 import FeaturedCases from "@/components/mui/FeaturedCases"
@@ -31,12 +31,12 @@ function Hero() {
   return (
     <Box component="section" sx={{ position: "relative", overflow: "hidden" }}>
       <Blueprint />
-      <Container sx={{ position: "relative", zIndex: 1, pt: { xs: 8, md: 12 }, pb: { xs: 6, md: 8 }, textAlign: "center" }}>
+      <Container sx={{ position: "relative", zIndex: 1, pt: { xs: 5, sm: 8, md: 12 }, pb: { xs: 5, md: 8 }, textAlign: "center" }}>
         <HeroReveal>
-          <Typography variant="h1" sx={{ fontSize: { xs: 34, sm: 56, md: 72 }, letterSpacing: "-0.025em", color: tokens.ink, maxWidth: 980, mx: "auto", mb: 3, textWrap: "balance" }}>
+          <Typography variant="h1" sx={{ fontSize: { xs: "clamp(30px, 8.7vw, 40px)", sm: 56, md: 72 }, letterSpacing: "-0.025em", color: tokens.ink, maxWidth: 980, mx: "auto", mb: { xs: 2.5, md: 3 }, textWrap: "balance" }}>
             SEO y optimización para <Box component="em" sx={{ fontStyle: "italic", color: tokens.petrol }}>tiendas online</Box>, del dato a la implementación.
           </Typography>
-          <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body, maxWidth: 620, mx: "auto", mb: 4 }}>
+          <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 18 }, color: tokens.body, maxWidth: 620, mx: "auto", mb: { xs: 3.5, md: 4 } }}>
             Soy Óscar Álvarez, analista de datos y consultor SEO de ecommerce. Analizo dónde pierde oportunidades tu tienda y trabajo el posicionamiento, la conversión y el catálogo, desde el diagnóstico hasta la implementación y sobre tu plataforma actual.
           </Typography>
           <Stack direction={{ xs: "column", sm: "row" }} spacing={2.5} sx={{ alignItems: "center", justifyContent: "center" }}>
@@ -52,16 +52,18 @@ function Hero() {
 // recorta). Barra con puntos, tag mono y slot derecho opcional.
 function MiniWindow({ tag, right, children }: { tag: string; right?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <Box sx={{ height: "100%", minWidth: 0, display: "flex", flexDirection: "column", bgcolor: tokens.win, borderRadius: 2, border: `1px solid ${tokens.lineSoft}`, overflow: "hidden", boxShadow: "0 18px 40px -30px rgba(27,30,34,.4)" }}>
-      <Stack direction="row" spacing={1} sx={{ alignItems: "center", px: 1.5, py: 0.9, borderBottom: `1px solid ${tokens.lineSoft}` }}>
-        <Stack direction="row" spacing={0.55}>
-          {[0, 1, 2].map((d) => <Box key={d} sx={{ width: 7, height: 7, borderRadius: 999, bgcolor: "#D8DAD6" }} />)}
+    <MotionConfig reducedMotion="user">
+      <Box sx={{ height: "100%", minWidth: 0, display: "flex", flexDirection: "column", bgcolor: tokens.win, borderRadius: 2, border: `1px solid ${tokens.lineSoft}`, overflow: "hidden", boxShadow: "0 18px 40px -30px rgba(27,30,34,.4)" }}>
+        <Stack direction="row" spacing={1} sx={{ alignItems: "center", px: 1.5, py: 0.9, borderBottom: `1px solid ${tokens.lineSoft}` }}>
+          <Stack direction="row" spacing={0.55}>
+            {[0, 1, 2].map((d) => <Box key={d} sx={{ width: 7, height: 7, borderRadius: 999, bgcolor: "#D8DAD6" }} />)}
+          </Stack>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, md: 10.5 }, color: tokens.muted, width: 0, flexGrow: 1, minWidth: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{tag}</Typography>
+          {right && <Box sx={{ ml: "auto", flexShrink: 0 }}>{right}</Box>}
         </Stack>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{tag}</Typography>
-        {right && <Box sx={{ ml: "auto", flexShrink: 0 }}>{right}</Box>}
-      </Stack>
-      <Box sx={{ flex: 1, minHeight: 0, p: 1.5, display: "flex", flexDirection: "column", justifyContent: "center", overflow: "hidden" }}>{children}</Box>
-    </Box>
+        <Box sx={{ flex: 1, minHeight: 0, p: { xs: 1, md: 1.5 }, display: "flex", flexDirection: "column", justifyContent: "safe center", overflow: "hidden" }}>{children}</Box>
+      </Box>
+    </MotionConfig>
   )
 }
 
@@ -69,7 +71,7 @@ function MiniWindow({ tag, right, children }: { tag: string; right?: React.React
 // Automatización: un flujo que corre solo. Pipeline horizontal con logos
 // oficiales, pulso viajando entre nodos y log de ejecución con checks.
 function AutoArt() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const NODES = [
     { path: siShopify.path, hex: siShopify.hex, label: "Shopify", sub: "pedido" },
     { path: null as string | null, hex: null as string | null, label: "código", sub: "Node/Python" },
@@ -80,29 +82,29 @@ function AutoArt() {
     <MiniWindow tag="n8n · operativa" right={
       <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
         <Box component={motion.span} animate={reduce ? {} : { opacity: [1, 0.35, 1] }} transition={{ duration: 1.6, repeat: Infinity }} sx={{ width: 6, height: 6, borderRadius: 999, bgcolor: tokens.teal }} />
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted }}>running</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, md: 10.5 }, color: tokens.muted }}>running</Typography>
       </Stack>
     }>
-      <Stack spacing={1.25} sx={{ width: "100%" }}>
+      <Stack spacing={{ xs: 1.25, md: 1 }} sx={{ width: "100%" }}>
         <Stack direction="row" sx={{ alignItems: "center" }}>
           {NODES.map((n, i) => (
             <Stack key={n.label} direction="row" sx={{ alignItems: "center", flex: i === 1 ? "0 0 auto" : 1 }}>
               {i > 0 && (
-                <Box sx={{ position: "relative", flex: 1, minWidth: 12, height: 2, bgcolor: tokens.line, borderRadius: 999, mx: 0.55 }}>
+                <Box sx={{ position: "relative", flex: 1, minWidth: 6, height: 2, bgcolor: tokens.line, borderRadius: 999, mx: { xs: 0.4, md: 0.55 } }}>
                   {!reduce && (
                     <Box component={motion.span} animate={{ left: ["0%", "90%"], opacity: [0, 1, 1, 0] }} transition={{ duration: 1.1, repeat: Infinity, repeatDelay: 1.2, delay: (i - 1) * 1.1, ease: "easeInOut" }}
                       sx={{ position: "absolute", top: -2.5, width: 7, height: 7, borderRadius: 999, bgcolor: tokens.teal }} />
                   )}
                 </Box>
               )}
-              <Stack spacing={0.35} sx={{ alignItems: "center", border: `1px solid ${tokens.lineSoft}`, borderRadius: 2, bgcolor: tokens.win, px: 1, py: 0.85, boxShadow: "0 8px 20px -16px rgba(27,30,34,.4)" }}>
+              <Stack spacing={0.35} sx={{ alignItems: "center", border: `1px solid ${tokens.lineSoft}`, borderRadius: 2, bgcolor: tokens.win, px: { xs: 0.6, md: 0.85 }, py: 0.85, boxShadow: "0 8px 20px -16px rgba(27,30,34,.4)", "@media (max-width: 359px)": { px: 0, border: "none", boxShadow: "none", bgcolor: "transparent" } }}>
                 {n.path ? (
                   <Box component="svg" viewBox="0 0 24 24" sx={{ width: 19, height: 19 }} aria-hidden><path d={n.path} fill={`#${n.hex}`} /></Box>
                 ) : (
                   <Typography sx={{ fontFamily: fonts.mono, fontSize: 13, fontWeight: 700, color: tokens.petrol, lineHeight: "19px" }}>{`</>`}</Typography>
                 )}
-                <Typography sx={{ fontSize: 10, fontWeight: 700, color: tokens.ink, whiteSpace: "nowrap" }}>{n.label}</Typography>
-                <Typography sx={{ fontFamily: fonts.mono, fontSize: 8, color: tokens.muted, whiteSpace: "nowrap" }}>{n.sub}</Typography>
+                <Typography sx={{ fontSize: { xs: "clamp(10.5px, 3.3vw, 11.5px)", md: 10 }, fontWeight: 700, color: tokens.ink, whiteSpace: "nowrap" }}>{n.label}</Typography>
+                <Typography sx={{ display: { xs: "none", md: "block" }, fontFamily: fonts.mono, fontSize: 9, color: tokens.muted, whiteSpace: "nowrap" }}>{n.sub}</Typography>
               </Stack>
             </Stack>
           ))}
@@ -110,12 +112,12 @@ function AutoArt() {
         <Stack spacing={0.5} sx={{ bgcolor: "#FBFBF9", border: `1px solid ${tokens.lineSoft}`, borderRadius: 2, p: 1.1 }}>
           {LOG.map((l) => (
             <Stack key={l} direction="row" spacing={0.6} sx={{ alignItems: "baseline" }}>
-              <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, fontWeight: 700, color: tokens.teal }}>✓</Typography>
-              <Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.ink, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{l}</Typography>
+              <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, md: 10.5 }, fontWeight: 700, color: tokens.teal }}>✓</Typography>
+              <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, md: 10.5 }, lineHeight: 1.35, color: tokens.ink, minWidth: 0, whiteSpace: { md: "nowrap" }, overflow: { md: "hidden" }, textOverflow: { md: "ellipsis" } }}>{l}</Typography>
             </Stack>
           ))}
         </Stack>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.muted }}>corre solo, el código es tuyo</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11, md: 9.5 }, color: tokens.muted }}>corre solo, el código es tuyo</Typography>
       </Stack>
     </MiniWindow>
   )
@@ -124,7 +126,7 @@ function AutoArt() {
 // Auditoría: un informe con hallazgos priorizados por impacto. Rojo urgente,
 // gris menor. Es la personalidad de "documento con todo lo que mejorar".
 function AuditArt() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const FINDINGS = [
     { t: "Ficha de producto sin schema", tag: "alto", sev: tokens.red },
     { t: "Un paso de más en el checkout", tag: "fuga", sev: tokens.red },
@@ -132,15 +134,15 @@ function AuditArt() {
     { t: "Landing lenta en móvil", tag: "medio", sev: tokens.muted },
   ]
   return (
-    <MiniWindow tag="auditoría · informe" right={<Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted }}>priorizado</Typography>}>
+    <MiniWindow tag="auditoría · informe" right={<Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, md: 10.5 }, color: tokens.muted }}>priorizado</Typography>}>
       <Stack spacing={0.6} sx={{ width: "100%" }}>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.muted }}>hallazgos por impacto en ventas</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11, md: 10 }, color: tokens.muted }}>hallazgos por impacto en ventas</Typography>
         {FINDINGS.map((f, i) => (
           <Box key={f.t} component={motion.div} initial={reduce ? false : { opacity: 0, x: -8 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.09, duration: 0.3 }}
             sx={{ display: "flex", alignItems: "center", gap: 1, bgcolor: tokens.win, border: `1px solid ${tokens.lineSoft}`, borderRadius: 1.5, px: 1, py: 0.6 }}>
             <Box sx={{ width: 7, height: 7, borderRadius: 999, bgcolor: f.sev, flexShrink: 0 }} />
-            <Typography sx={{ fontSize: 11.5, color: tokens.ink, flex: 1, minWidth: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{f.t}</Typography>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 9, fontWeight: 700, color: f.sev, bgcolor: `${f.sev}18`, borderRadius: 999, px: 0.7, py: 0.15, flexShrink: 0 }}>{f.tag}</Typography>
+            <Typography sx={{ fontSize: { xs: 12, md: 11.5 }, color: tokens.ink, flex: 1, minWidth: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{f.t}</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11, md: 10 }, fontWeight: 700, color: f.sev, bgcolor: `${f.sev}18`, borderRadius: 999, px: 0.7, py: 0.15, flexShrink: 0 }}>{f.tag}</Typography>
           </Box>
         ))}
       </Stack>
@@ -157,7 +159,7 @@ function AuditArt() {
 type Area = { result: string; badge: string; how: string; chips: string[]; cta: string; href: string; artifact: React.ReactNode; meta?: string }
 function FunnelMini() {
   return (
-    <MiniWindow tag="conversión · embudo" right={<Typography sx={{ fontFamily: fonts.mono, fontSize: 10, color: tokens.muted }}>medido</Typography>}>
+    <MiniWindow tag="conversión · embudo" right={<Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, md: 10.5 }, color: tokens.muted }}>medido</Typography>}>
       <Box sx={{ width: "100%", height: "100%" }}><Funnel /></Box>
     </MiniWindow>
   )
@@ -187,24 +189,24 @@ function ServiceCard({ s, featured }: { s: Area; featured?: boolean }) {
         }),
       }}
     >
-      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: featured ? "1fr 1.1fr" : "1fr" }, gridTemplateRows: featured ? undefined : { md: "1fr auto" }, height: "100%" }}>
-        <Box sx={{ p: 3, display: "flex", flexDirection: "column" }}>
+      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: featured ? "1fr 1.1fr" : "1fr" }, gridTemplateRows: featured ? undefined : { md: "1fr auto" }, height: "100%" }}>
+        <Box sx={{ p: { xs: 2.5, md: 3 }, display: "flex", flexDirection: "column" }}>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1.25, flexWrap: "wrap", mb: 1 }}>
             <Typography variant="h5" component="h3" sx={{ fontFamily: fonts.serif, fontSize: featured ? { xs: 24, md: 30 } : 22, color: featured ? tokens.paper : tokens.ink }}>{s.result}</Typography>
-            <Box component="span" sx={{ fontFamily: fonts.mono, fontSize: 10.5, fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase", whiteSpace: "nowrap", borderRadius: 999, px: 1, py: 0.35, lineHeight: 1.4,
+            <Box component="span" sx={{ fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase", whiteSpace: "nowrap", borderRadius: 999, px: 1, py: 0.35, lineHeight: 1.4,
               ...(featured
                 ? { color: tokens.petrol, bgcolor: tokens.accentSoft, border: `1px solid ${tokens.accentSoft}` }
                 : { color: tokens.petrol, bgcolor: `${tokens.petrol}0f`, border: `1px solid ${tokens.petrol}33` }) }}>{s.badge}</Box>
           </Box>
-          <Typography variant="body2" sx={{ color: featured ? tokens.onDarkMuted : tokens.body, mb: 2, maxWidth: 420 }}>{s.how}</Typography>
+          <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: featured ? tokens.onDarkMuted : tokens.body, mb: 2, maxWidth: 420 }}>{s.how}</Typography>
           <Typography sx={{ fontFamily: featured ? fonts.mono : undefined, fontSize: 12.5, color: featured ? tokens.onDarkMuted : tokens.muted, mb: 2.5 }}>{featured ? s.meta : s.chips.join(", ")}</Typography>
           <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", color: featured ? tokens.paper : tokens.ink, mt: "auto" }}>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, fontWeight: 600 }}>{s.cta}</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: 12.5, fontWeight: 600, color: "inherit" }}>{s.cta}</Typography>
             <Box className="svc-arrow" component="span" sx={{ color: featured ? tokens.paper : tokens.petrol, transition: "transform .2s" }}>→</Box>
           </Stack>
         </Box>
-        <Box sx={{ p: featured ? { xs: 2, md: 2.5 } : "0 24px 24px", display: "grid", gridTemplateColumns: "minmax(0, 1fr)", alignItems: "end" }}>
-          <Box sx={{ minWidth: 0, borderRadius: 2, border: `1px solid ${tokens.lineSoft}`, bgcolor: "#F3F4F1", ...(featured ? { aspectRatio: "16 / 10" } : { height: 244 }), overflow: "hidden", p: 1.5, display: "grid", gridTemplateColumns: "minmax(0, 1fr)", placeItems: "stretch" }}>
+        <Box sx={{ p: featured ? { xs: 2, md: 2.5 } : { xs: "0 12px 12px", md: "0 24px 24px" }, display: "grid", gridTemplateColumns: "minmax(0, 1fr)", alignItems: "end" }}>
+          <Box sx={{ minWidth: 0, borderRadius: 2, border: `1px solid ${tokens.lineSoft}`, bgcolor: "#F3F4F1", ...(featured ? { aspectRatio: { md: "16 / 10" } } : { height: { xs: 256, md: 244 } }), overflow: "hidden", p: { xs: 0.75, md: 1.5 }, display: "grid", gridTemplateColumns: "minmax(0, 1fr)", placeItems: "stretch" }}>
             <Box sx={{ width: "100%", height: "100%", minWidth: 0, minHeight: 0 }}>{s.artifact}</Box>
           </Box>
         </Box>
@@ -238,16 +240,16 @@ function LooseCarousel({ items }: { items: React.ReactNode[] }) {
           // con las mismas tarjetas (una sola vez en el HTML).
           display: { xs: "flex", sm: "grid" }, gridTemplateColumns: { sm: "1fr 1fr", md: "1fr 1fr 1fr" },
           alignItems: "stretch", gap: { xs: 2, sm: 2.5 }, overflowX: { xs: "auto", sm: "visible" }, overscrollBehaviorX: "contain",
-          scrollSnapType: { xs: "x mandatory", sm: "none" }, scrollPaddingLeft: "24px",
+          scrollSnapType: { xs: "x mandatory", sm: "none" }, scrollPaddingInline: "16px",
           // pt compensado con mt: el track recorta en vertical (overflow-x auto
           // implica clip en Y) y el translateY(-4px) del tap cortaba el borde
           // superior de la card. Con 8px de aire la elevación queda dentro.
-          mx: { xs: -3, sm: 0 }, px: { xs: 3, sm: 0 }, pb: { xs: 1, sm: 0 }, pt: { xs: 1, sm: 0 }, mt: { xs: -1, sm: 0 },
+          mx: { xs: -2, sm: 0 }, px: { xs: 2, sm: 0 }, pb: { xs: 1, sm: 0 }, pt: { xs: 1, sm: 0 }, mt: { xs: -1, sm: 0 },
           WebkitOverflowScrolling: "touch", scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" },
         }}
       >
         {items.map((it, i) => (
-          <Box key={i} data-card sx={{ flex: { xs: "0 0 84%" }, minWidth: 0, scrollSnapAlign: "start" }}>{it}</Box>
+          <Box key={i} data-card sx={{ flex: { xs: "0 0 88%" }, minWidth: 0, scrollSnapAlign: "start" }}>{it}</Box>
         ))}
       </Box>
       <Stack direction="row" spacing={0.75} sx={{ display: { xs: "flex", sm: "none" }, justifyContent: "center", mt: 1.5 }} aria-hidden>
@@ -285,7 +287,7 @@ function Areas() {
             ]} />
           </Reveal>
           <Reveal delay={0.1}>
-            <Typography variant="body2" sx={{ color: tokens.muted, maxWidth: 760, pt: 1 }}>
+            <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: tokens.muted, maxWidth: 760, pt: 1 }}>
               Para implementar, uso lo que el problema pide:{" "}
               <Box component={Link} href="/servicios/automatizaciones" sx={linkSx}>automatizaciones</Box>, integraciones con el ERP o el proveedor, un{" "}
               <Box component={Link} href="/servicios/agente-ventas-ia" sx={linkSx}>agente de ventas conectado al catálogo</Box> o una{" "}
@@ -303,11 +305,11 @@ function Areas() {
 function ProblemCard({ title, desc, children }: { title: string; desc: string; children?: React.ReactNode }) {
   return (
     <Reveal>
-      <Box sx={{ p: 3, borderRadius: 3, border: `1px solid ${tokens.line}`, height: "100%", display: "flex", flexDirection: "column", gap: 2 }}>
+      <Box sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, border: `1px solid ${tokens.line}`, height: "100%", display: "flex", flexDirection: "column", gap: 2 }}>
         {children}
         <Box>
           <Typography variant="h6" component="h3" sx={{ fontSize: 18, color: tokens.ink, mb: 0.75 }}>{title}</Typography>
-          <Typography variant="body2" sx={{ color: tokens.muted }}>{desc}</Typography>
+          <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: tokens.muted }}>{desc}</Typography>
         </Box>
       </Box>
     </Reveal>
@@ -319,7 +321,7 @@ function Problems() {
   return (
     <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Container>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.1fr 0.9fr" }, gap: { xs: 4, md: 7 }, alignItems: "center", mb: { xs: 5, md: 7 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1.1fr 0.9fr" }, gap: { xs: 4, md: 7 }, alignItems: "center", mb: { xs: 5, md: 7 } }}>
           <Reveal>
             <Box>
               <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, maxWidth: 620, mb: 2 }}>
@@ -336,7 +338,7 @@ function Problems() {
             </Box>
           </Reveal>
         </Box>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "1fr 1fr 1fr" }, gap: 2.5 }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "1fr 1fr", md: "1fr 1fr 1fr" }, gap: 2.5 }}>
           <ProblemCard title="Categorías y fichas que no posicionan" desc="Contenido duplicado, filtros que generan URLs sin fin o fichas sin datos estructurados. Google no sabe qué página enseñar.">
             <ArtifactWindow tag="tienda · fichas" ratio="4 / 3"><StoreTemplate /></ArtifactWindow>
           </ProblemCard>
@@ -398,7 +400,7 @@ function PlatformsBlock() {
             Me integro sobre lo que ya tienes. Estoy especializado en las dos plataformas que mueven el ecommerce en España:
           </Typography>
         </Reveal>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 2.5 }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "1fr 1fr" }, gap: 2.5 }}>
           {cards.map((c, i) => (
             <Reveal key={c.anchor} delay={i * 0.06}>
               <Paper
@@ -425,7 +427,7 @@ function PlatformsBlock() {
                 </Box>
                 <Box sx={{ flex: 1, minWidth: 0 }}>
                   <Typography component="span" sx={{ display: "block", fontFamily: fonts.serif, fontSize: { xs: 21, md: 25 }, fontWeight: 600, color: tokens.ink }}>{c.anchor}</Typography>
-                  <Typography component="span" sx={{ display: "block", fontSize: 14, color: tokens.body }}>SEO técnico, GEO y CRO sobre tu tema actual.</Typography>
+                  <Typography component="span" sx={{ display: "block", fontSize: { xs: 15, md: 14 }, color: tokens.body }}>SEO técnico, GEO y CRO sobre tu tema actual.</Typography>
                 </Box>
                 <Box className="plat-arrow" component="span" sx={{ color: tokens.petrol, fontFamily: fonts.mono, fontSize: 17, flexShrink: 0, transition: "transform .2s" }}>→</Box>
               </Paper>
@@ -433,7 +435,7 @@ function PlatformsBlock() {
           ))}
         </Box>
         <Reveal>
-          <Typography variant="body2" sx={{ color: tokens.muted, mt: 2.5, maxWidth: 640 }}>
+          <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: tokens.muted, mt: 2.5, maxWidth: 640 }}>
             ¿Magento u otra plataforma? La{" "}
             <Box component={Link} href="/servicios/auditoria-seo-geo" sx={{ color: tokens.ink, fontWeight: 600, textDecoration: "underline", textDecorationColor: tokens.line, "&:hover": { textDecorationColor: tokens.petrol } }}>auditoría SEO/GEO</Box>{" "}
             y la automatización trabajan sobre cualquier stack.
@@ -470,7 +472,7 @@ function DondeTrabajo() {
             Trabajo desde Sant Andreu de Llavaneres para tiendas online y negocios locales. Que te encuentren en Google, en el mapa y en ChatGPT cuando buscan lo que haces cerca de ellos.
           </Typography>
         </Reveal>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "repeat(3, 1fr)" }, gap: 2 }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "1fr 1fr", md: "repeat(3, 1fr)" }, gap: 2 }}>
           {ZONAS.map((z, i) => (
             <Reveal key={z.href} delay={(i % 3) * 0.05}>
               <Paper
@@ -497,7 +499,7 @@ function DondeTrabajo() {
                   <Typography component="span" sx={{ display: "block", fontFamily: fonts.serif, fontSize: { xs: 20, md: 22 }, fontWeight: 600, color: tokens.ink }}>
                     SEO en {z.t}
                   </Typography>
-                  <Typography component="span" sx={{ display: "block", fontSize: 14, color: tokens.body }}>{z.d}</Typography>
+                  <Typography component="span" sx={{ display: "block", fontSize: { xs: 15, md: 14 }, color: tokens.body }}>{z.d}</Typography>
                 </Box>
                 <Box className="zona-arrow" component="span" sx={{ color: tokens.petrol, fontFamily: fonts.mono, fontSize: 17, flexShrink: 0, transition: "transform .2s" }}>→</Box>
               </Paper>
@@ -505,7 +507,7 @@ function DondeTrabajo() {
           ))}
         </Box>
         <Reveal>
-          <Typography variant="body2" sx={{ color: tokens.muted, mt: 2.5, maxWidth: 680 }}>
+          <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: tokens.muted, mt: 2.5, maxWidth: 680 }}>
             Y en{" "}
             <Box component={Link} href="/seo-catalunya" sx={linkSx}>toda Catalunya</Box>. Si lo que quieres es que ChatGPT y Google AI citen tu marca, mira el{" "}
             <Box component={Link} href="/posicionamiento-geo" sx={linkSx}>posicionamiento GEO</Box>.
@@ -529,7 +531,7 @@ function SobreMi() {
   return (
     <Box component="section" id="sobre-mi" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}`, scrollMarginTop: 72 }}>
       <Container>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "320px 1fr" }, gap: { xs: 4, md: 8 }, alignItems: "start" }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "320px 1fr" }, gap: { xs: 4, md: 8 }, alignItems: "start" }}>
           <Reveal>
             <FounderPhoto alt="Óscar Álvarez, analista de datos y consultor SEO de ecommerce, detrás de SEOscar" caption="Óscar Álvarez · Sant Andreu de Llavaneres" maxWidth={320} />
           </Reveal>
@@ -587,7 +589,7 @@ function Faq() {
               <Typography sx={{ fontWeight: 700, fontSize: 17, color: tokens.ink }}>{f.q}</Typography>
             </AccordionSummary>
             <AccordionDetails sx={{ px: 0, pb: 2 }}>
-              <Typography variant="body2" sx={{ color: tokens.body }}>{f.a}</Typography>
+              <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: tokens.body }}>{f.a}</Typography>
             </AccordionDetails>
           </Accordion>
         ))}

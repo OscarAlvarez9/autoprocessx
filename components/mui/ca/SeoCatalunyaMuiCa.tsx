@@ -36,8 +36,11 @@ function Hero() {
     <Box component="section" sx={{ position: "relative", overflow: "hidden", borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Blueprint />
       <Container sx={{ position: "relative", zIndex: 1, pt: { xs: 5, md: 7 }, pb: { xs: 8, md: 11 } }}>
-        <Crumbs items={[{ label: "SEO local a Catalunya" }]} />
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.08fr 0.92fr" }, gap: { xs: 5, md: 8 }, alignItems: "center", mt: { xs: 2, md: 3 } }}>
+        {/* Crumbs ya trae su Container: sin anular el margen, las migas salían con doble sangría. */}
+        <Box sx={{ mx: { xs: -2, sm: -3 } }}>
+          <Crumbs items={[{ label: "SEO local a Catalunya" }]} />
+        </Box>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1.08fr 0.92fr" }, gap: { xs: 5, md: 8 }, alignItems: "center", mt: { xs: 2, md: 3 } }}>
           <HeroReveal>
             <Box>
               <Typography variant="h1" sx={{ fontSize: { xs: 32, sm: 44, md: 54 }, letterSpacing: "-0.025em", color: tokens.ink, mb: 3 }}>
@@ -51,7 +54,7 @@ function Hero() {
                   Reserva el teu diagnòstic gratuït <Box component="span" sx={{ ml: 0.75 }}>→</Box>
                 </Button>
               </Stack>
-              <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", rowGap: 1 }}>
+              <Stack direction="row" sx={{ columnGap: 1, flexWrap: "wrap", rowGap: 1 }}>
                 {TRUST.map((t) => (
                   <Typography key={t} sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.body, px: 1.25, py: 0.5, borderRadius: 999, border: `1px solid ${tokens.lineSoft}`, bgcolor: tokens.win }}>{t}</Typography>
                 ))}
@@ -71,7 +74,7 @@ function Zonas() {
   return (
     <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Container>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.1fr 0.9fr" }, gap: { xs: 4, md: 7 }, alignItems: "center", mb: { xs: 5, md: 7 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1.1fr 0.9fr" }, gap: { xs: 4, md: 7 }, alignItems: "center", mb: { xs: 5, md: 7 } }}>
           <Reveal>
             <Box>
               <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, mb: 2, maxWidth: 560 }}>
@@ -88,7 +91,7 @@ function Zonas() {
             </Box>
           </Reveal>
         </Box>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "repeat(4, 1fr)" }, gap: { xs: 3, md: 3 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "1fr 1fr", md: "repeat(4, 1fr)" }, gap: { xs: 3, md: 3 } }}>
           {ZONAS.map((z, i) => (
             <Reveal key={z.n} delay={i * 0.06}>
               <Box sx={{ borderTop: `2px solid ${tokens.line}`, pt: 2.5 }}>
@@ -116,7 +119,7 @@ function Incluye() {
             No és només sortir al mapa. És que qui et busca a la teva zona et trobi, es refiï de tu i et contracti.
           </Typography>
         </Reveal>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: { xs: 3, md: 4 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1fr 1fr" }, gap: { xs: 3, md: 4 } }}>
           {INCLUYE.map(([t, d], i) => (
             <Reveal key={t} delay={(i % 2) * 0.06}>
               <Box sx={{ borderTop: `2px solid ${tokens.line}`, pt: 2.5 }}>

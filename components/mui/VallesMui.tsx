@@ -118,8 +118,11 @@ function Hero() {
     <Box component="section" sx={{ position: "relative", overflow: "hidden", borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Blueprint />
       <Container sx={{ position: "relative", zIndex: 1, pt: { xs: 5, md: 6 }, pb: { xs: 8, md: 11 } }}>
-        <Crumbs items={[{ label: "SEO en Catalunya", href: "/seo-catalunya" }, { label: "SEO en el Vallès Oriental" }]} />
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.08fr 0.92fr" }, gap: { xs: 5, md: 8 }, alignItems: "center", mt: { xs: 2, md: 3 } }}>
+        {/* Crumbs ya trae su Container: sin anular el margen, las migas salían con doble sangría. */}
+        <Box sx={{ mx: { xs: -2, sm: -3 } }}>
+          <Crumbs items={[{ label: "SEO en Catalunya", href: "/seo-catalunya" }, { label: "SEO en el Vallès Oriental" }]} />
+        </Box>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1.08fr 0.92fr" }, gap: { xs: 5, md: 8 }, alignItems: "center", mt: { xs: 2, md: 3 } }}>
           <HeroReveal>
             <Box>
               <Typography variant="h1" sx={{ fontSize: { xs: 34, sm: 46, md: 56 }, letterSpacing: "-0.025em", color: tokens.ink, mb: 3 }}>
@@ -158,7 +161,7 @@ function Hago() {
         <Stack>
           {HAGO.map(([t, d], i) => (
             <Reveal key={t} delay={i * 0.05}>
-              <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "0.9fr 1.1fr" }, gap: { xs: 1, sm: 4 }, py: { xs: 3, md: 3.5 }, borderTop: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` }}>
+              <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "0.9fr 1.1fr" }, gap: { xs: 1, sm: 4 }, py: { xs: 3, md: 3.5 }, borderTop: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` }}>
                 <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: { xs: 20, md: 23 }, fontWeight: 600, color: tokens.ink }}>{t}</Typography>
                 <Typography variant="body1" sx={{ color: tokens.body }}>{d}</Typography>
               </Box>
@@ -182,14 +185,14 @@ function Municipios() {
             Cada municipio tiene su tamaño, su competencia y su forma de buscar. Un dato de cada uno, con su fuente oficial, y lo que eso significa para tu SEO.
           </Typography>
         </Reveal>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, columnGap: { md: 6 }, rowGap: { xs: 4, md: 5 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1fr 1fr" }, columnGap: { md: 6 }, rowGap: { xs: 4, md: 5 } }}>
           {MUNICIPIOS.map((m, i) => (
             <Reveal key={m.id} delay={(i % 2) * 0.05}>
               <Box component="article" sx={{ borderTop: `2px solid ${tokens.line}`, pt: 2.5 }}>
                 <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: { xs: 21, md: 23 }, fontWeight: 600, color: tokens.ink, mb: 1 }}>{m.name}</Typography>
                 <Typography sx={{ fontFamily: fonts.mono, fontSize: 13, color: tokens.petrol, mb: 1.25 }}>{m.dato}</Typography>
                 <Typography variant="body1" sx={{ color: tokens.body, mb: 1.25, maxWidth: 520 }}>{m.text}</Typography>
-                <Stack direction="row" spacing={2} sx={{ flexWrap: "wrap", rowGap: 0.5, alignItems: "baseline" }}>
+                <Stack direction="row" sx={{ columnGap: 2, flexWrap: "wrap", rowGap: 0.5, alignItems: "baseline" }}>
                   <Typography variant="body2" sx={{ color: tokens.muted }}>
                     Fuente:{" "}
                     <Box component="a" href={emex(m.id)} target="_blank" rel="noopener noreferrer" sx={{ color: tokens.muted, textDecoration: "underline", textDecorationColor: tokens.line, "&:hover": { color: tokens.petrol } }}>

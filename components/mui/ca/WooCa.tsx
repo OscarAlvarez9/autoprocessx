@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import Link from "@/components/LocaleLink"
 import Image from "next/image"
-import { motion, useReducedMotion } from "motion/react"
+import { motion } from "motion/react"
 import Box from "@mui/material/Box"
 import Container from "@mui/material/Container"
 import Stack from "@mui/material/Stack"
@@ -15,7 +15,7 @@ import AccordionDetails from "@mui/material/AccordionDetails"
 import { tokens, fonts } from "@/lib/mui/theme"
 import BrandCaseCard from "@/components/mui/BrandCaseCard"
 import { getCase, casePhoto, caseVertical } from "@/lib/casesEcom"
-import { SiteHeader, SiteFooter, DiagnosticoCTA, ServiceHero, StatementBand, Reveal, ArtifactWindow, Crumbs } from "@/components/mui/shared"
+import { SiteHeader, SiteFooter, DiagnosticoCTA, ServiceHero, StatementBand, Reveal, ArtifactWindow, Crumbs, useReducedMotionSafe } from "@/components/mui/shared"
 import { BlockGlyph, EsNoMark, type GlyphName } from "@/components/mui/landingGlyphs"
 import { FrenosSection } from "@/components/mui/landingSections"
 import { UnnecessaryApps, AuditFindings } from "@/components/mui/artifacts"
@@ -26,8 +26,9 @@ import { RESPUESTAS } from "@/lib/respuestas"
 /* ---------- artefacto: peso de plugins antes/después + velocidad ---------- */
 
 function PluginWeight() {
-  const reduce = useReducedMotion()
-  const [after, setAfter] = useState(reduce)
+  const reduce = useReducedMotionSafe()
+  const [afterRaw, setAfter] = useState(false)
+  const after = reduce || afterRaw
   useEffect(() => {
     if (reduce) return
     const t = setInterval(() => setAfter((a) => !a), 2600)
@@ -37,14 +38,14 @@ function PluginWeight() {
   const velW = after ? 90 : 34
   return (
     <ArtifactWindow tag="plugins · abans ↔ després" ratio="16 / 10">
-      <Box sx={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", gap: 2 }}>
+      <Box sx={{ height: { xs: "auto", sm: "100%" }, minHeight: { xs: "100%", sm: 0 }, display: "flex", flexDirection: "column", justifyContent: "center", gap: 2 }}>
         <Box sx={{ alignSelf: "flex-start", borderRadius: 999, px: 1.25, py: 0.35, bgcolor: after ? `${tokens.teal}22` : `${tokens.red}22` }}>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, fontWeight: 700, color: after ? tokens.teal : tokens.red }}>{after ? "després · el que suma" : "abans · tot acumulat"}</Typography>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, sm: 11.5 }, fontWeight: 700, color: after ? tokens.teal : tokens.red }}>{after ? "després · el que suma" : "abans · tot acumulat"}</Typography>
         </Box>
         <Box>
           <Stack direction="row" sx={{ justifyContent: "space-between", mb: 0.5 }}>
             <Typography sx={{ fontSize: 12, fontWeight: 600, color: tokens.ink }}>Pes dels plugins</Typography>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted }}>{after ? "només els que venen" : "anys acumulats"}</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, sm: 11 }, color: tokens.muted }}>{after ? "només els que venen" : "anys acumulats"}</Typography>
           </Stack>
           <Box sx={{ height: 12, borderRadius: 999, bgcolor: tokens.surface, overflow: "hidden" }}>
             <Box component={motion.div} animate={{ width: `${pesoW}%` }} transition={{ duration: reduce ? 0 : 0.8, ease: [0.22, 1, 0.36, 1] }}
@@ -54,14 +55,14 @@ function PluginWeight() {
         <Box>
           <Stack direction="row" sx={{ justifyContent: "space-between", mb: 0.5 }}>
             <Typography sx={{ fontSize: 12, fontWeight: 600, color: tokens.ink }}>Velocitat mòbil</Typography>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, fontWeight: 700, color: after ? tokens.teal : tokens.muted }}>{after ? "ràpida" : "lenta"}</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, sm: 11 }, fontWeight: 700, color: after ? tokens.teal : tokens.muted }}>{after ? "ràpida" : "lenta"}</Typography>
           </Stack>
           <Box sx={{ height: 12, borderRadius: 999, bgcolor: tokens.surface, overflow: "hidden" }}>
             <Box component={motion.div} animate={{ width: `${velW}%` }} transition={{ duration: reduce ? 0 : 0.8, ease: [0.22, 1, 0.36, 1] }}
               sx={{ height: "100%", borderRadius: 999, bgcolor: after ? tokens.teal : tokens.line }} />
           </Box>
         </Box>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 9.5, color: tokens.muted }}>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, sm: 9.5 }, color: tokens.muted }}>
           esquema il·lustratiu · inventari, staging i mesura abans i després
         </Typography>
       </Box>
@@ -85,7 +86,7 @@ function BotConn({ state }: { state: "neutral" | "blocked" | "open" }) {
 }
 
 function BotAccessArt() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const [open, setOpen] = useState(false)
   useEffect(() => {
     if (reduce) return
@@ -95,35 +96,35 @@ function BotAccessArt() {
   const blocked = !open
   return (
     <ArtifactWindow tag="accés IA · WAF" ratio="16 / 11">
-      <Box sx={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", gap: 1.75 }}>
+      <Box sx={{ height: { xs: "auto", sm: "100%" }, minHeight: { xs: "100%", sm: 0 }, display: "flex", flexDirection: "column", justifyContent: "center", gap: 1.75 }}>
         <Stack direction={{ xs: "column", sm: "row" }} spacing={{ xs: 0.5, sm: 1 }} sx={{ alignItems: "center" }}>
           <Stack sx={{ alignItems: "center", flexShrink: 0 }}>
             <Box sx={{ bgcolor: `${tokens.petrol}10`, border: `1px solid ${tokens.petrol}33`, borderRadius: 1.5, px: 1.1, py: 0.5 }}>
-              <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, fontWeight: 700, color: tokens.petrol }}>GPTBot</Typography>
+              <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, sm: 11 }, fontWeight: 700, color: tokens.petrol }}>GPTBot</Typography>
             </Box>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 8, color: tokens.muted, mt: 0.4 }}>ClaudeBot · PerplexityBot</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, sm: 8 }, color: tokens.muted, mt: 0.4 }}>ClaudeBot · PerplexityBot</Typography>
           </Stack>
           <BotConn state="neutral" />
           <Box sx={{ flexShrink: 0, textAlign: "center", bgcolor: tokens.win, border: `1px solid ${tokens.lineSoft}`, borderRadius: 1.5, px: 1.2, py: 0.6 }}>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 8, color: tokens.muted }}>CDN</Typography>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, fontWeight: 700, color: tokens.ink }}>firewall</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, sm: 8 }, color: tokens.muted }}>CDN</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, sm: 10.5 }, fontWeight: 700, color: tokens.ink }}>firewall</Typography>
           </Box>
           <BotConn state={blocked ? "blocked" : "open"} />
           <Box component={motion.div} animate={{ opacity: blocked ? 0.34 : 1 }} transition={{ duration: reduce ? 0 : 0.5 }} sx={{ flexShrink: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 0.3 }}>
             <Box sx={{ width: 30, height: 30, borderRadius: 1.5, border: `1px solid ${tokens.lineSoft}`, bgcolor: tokens.win, display: "grid", placeItems: "center" }}>
               <Box component="svg" viewBox="0 0 24 24" sx={{ width: 17, height: 17 }} fill="none" stroke={blocked ? tokens.muted : tokens.teal} strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4 8l1-3h14l1 3M4 8h16l-1 3H5zM5 11v8h14v-8" /></Box>
             </Box>
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 8, color: tokens.muted }}>la teva botiga</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, sm: 8 }, color: tokens.muted }}>la teva botiga</Typography>
           </Box>
         </Stack>
         <Box sx={{ display: "flex", justifyContent: "center" }}>
           <Box component={motion.div} key={blocked ? "b" : "o"} initial={reduce ? false : { opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}
             sx={{ display: "inline-flex", alignItems: "center", gap: 0.6, borderRadius: 999, px: 1.1, py: 0.35, bgcolor: blocked ? `${tokens.red}14` : `${tokens.teal}16`, border: `1px solid ${blocked ? `${tokens.red}44` : `${tokens.teal}44`}` }}>
             <Box sx={{ width: 6, height: 6, borderRadius: 999, bgcolor: blocked ? tokens.red : tokens.teal }} />
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, fontWeight: 700, color: blocked ? tokens.red : tokens.teal }}>{blocked ? "403 bloquejat" : "200 OK"}</Typography>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, sm: 11 }, fontWeight: 700, color: blocked ? tokens.red : tokens.teal }}>{blocked ? "403 bloquejat" : "200 OK"}</Typography>
           </Box>
         </Box>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 9, color: tokens.muted, textAlign: "center" }}>verificat contra el teu domini real al diagnòstic</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, sm: 9 }, color: tokens.muted, textAlign: "center" }}>verificat contra el teu domini real al diagnòstic</Typography>
       </Box>
     </ArtifactWindow>
   )
@@ -133,8 +134,8 @@ function BotAccessArt() {
 function PluginsArtifact() {
   return (
     <ArtifactWindow tag="plugins · pes real" ratio="4 / 3">
-      <Box sx={{ height: "100%", display: "flex", flexDirection: "column" }}>
-        <Box sx={{ flex: 1, minHeight: 0 }}>
+      <Box sx={{ height: { xs: "auto", sm: "100%" }, minHeight: { xs: "100%", sm: 0 }, display: "flex", flexDirection: "column" }}>
+        <Box sx={{ flex: { xs: "1 0 auto", sm: 1 }, minHeight: 0 }}>
           <UnnecessaryApps bare
             tag="plugins actius · 38"
             items={[
@@ -147,7 +148,7 @@ function PluginsArtifact() {
             total="+3,4s"
           />
         </Box>
-        <Typography sx={{ fontFamily: fonts.mono, fontSize: 9, color: tokens.muted, mt: 1 }}>exemple il·lustratiu · el pes real de cada plugin surt del diagnòstic</Typography>
+        <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 11.5, sm: 9 }, color: tokens.muted, mt: 1 }}>exemple il·lustratiu · el pes real de cada plugin surt del diagnòstic</Typography>
       </Box>
     </ArtifactWindow>
   )
@@ -231,7 +232,7 @@ function Bloques({ title, intro, items, numbered, closing }: { title: string; in
                   <BlockGlyph name={g} />
                   {numbered && <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.petrol }}>{`0${i + 1}`}</Typography>}
                 </Stack>
-                <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: 21, fontWeight: 600, color: tokens.ink, mb: 1 }}>{t}</Typography>
+                <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: 21, fontWeight: 600, lineHeight: 1.25, color: tokens.ink, mb: 1 }}>{t}</Typography>
                 <Typography variant="body1" sx={{ color: tokens.body, maxWidth: 480 }}>{d}</Typography>
               </Box>
             </Reveal>
@@ -258,10 +259,10 @@ function Relacionados() {
   return (
     <Box component="section" sx={{ py: { xs: 4, md: 5 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Container>
-        <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", gap: { xs: 1.5, md: 2.5 } }}>
+        <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", columnGap: 2.5, rowGap: { xs: 0, md: 2.5 } }}>
           <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted }}>Cada front per separat:</Typography>
           {items.map(([label, href]) => (
-            <Box key={href} component={Link} href={href} sx={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5, "&:hover .rel-arrow": { transform: "translate(2px,-2px)" } }}>
+            <Box key={href} component={Link} href={href} sx={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5, minHeight: { xs: 44, md: "auto" }, "&:hover .rel-arrow": { transform: "translate(2px,-2px)" } }}>
               <Typography sx={{ fontSize: 14, fontWeight: 600, color: tokens.ink }}>{label}</Typography>
               <Box className="rel-arrow" component="span" sx={{ color: tokens.petrol, fontFamily: fonts.mono, fontSize: 13, transition: "transform .2s" }}>↗</Box>
             </Box>
@@ -297,15 +298,15 @@ function CasoMarea() {
                   <Box key={l} sx={{ pl: { sm: i === 0 ? 0 : 2.5 }, pr: { sm: 1 }, borderLeft: { xs: "none", sm: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` } }}>
                     <Typography sx={{ fontFamily: fonts.serif, fontSize: { xs: 38, md: 44 }, fontWeight: 600, lineHeight: 1, color: tokens.petrol }}>{v}</Typography>
                     <Typography sx={{ fontSize: 14.5, fontWeight: 700, color: tokens.ink, mt: 1 }}>{l}</Typography>
-                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, mt: 0.4 }}>{n}</Typography>
+                    <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12, sm: 11 }, color: tokens.muted, mt: 0.4 }}>{n}</Typography>
                   </Box>
                 ))}
               </Box>
               <Stack direction={{ xs: "column", sm: "row" }} spacing={{ xs: 0.5, sm: 3 }} sx={{ mt: { xs: 3, md: 4 } }}>
-                <Button component={Link} href={`/casos-de-exito/${caso.slug}`} sx={{ color: tokens.ink, fontWeight: 700, px: 0, justifyContent: "flex-start", "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
+                <Button component={Link} href={`/casos-de-exito/${caso.slug}`} sx={{ color: tokens.ink, fontWeight: 700, px: 0, minHeight: 44, justifyContent: "flex-start", "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
                   Veure el cas complet <Box component="span" sx={{ color: tokens.petrol, ml: 0.5 }}>↗</Box>
                 </Button>
-                <Button component={Link} href="/servicios/automatizacion-gestion-productos" sx={{ color: tokens.ink, fontWeight: 700, px: 0, justifyContent: "flex-start", "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
+                <Button component={Link} href="/servicios/automatizacion-gestion-productos" sx={{ color: tokens.ink, fontWeight: 700, px: 0, minHeight: 44, justifyContent: "flex-start", "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
                   Com funciona el sistema de catàleg <Box component="span" sx={{ color: tokens.petrol, ml: 0.5 }}>↗</Box>
                 </Button>
               </Stack>
@@ -337,7 +338,7 @@ function ComoTrabajo() {
                   <Box component="li" sx={{ display: "grid", gridTemplateColumns: "36px minmax(0, 1fr)", gap: 1.5, borderTop: `1px solid ${tokens.lineSoft}`, pt: 2 }}>
                     <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.petrol, pt: 0.4 }}>{`0${i + 1}`}</Typography>
                     <Box>
-                      <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: 19, fontWeight: 600, color: tokens.ink, mb: 0.5 }}>{t}</Typography>
+                      <Typography component="h3" sx={{ fontFamily: fonts.serif, fontSize: 19, fontWeight: 600, lineHeight: 1.25, color: tokens.ink, mb: 0.5 }}>{t}</Typography>
                       <Typography variant="body1" sx={{ color: tokens.body }}>{d}</Typography>
                     </Box>
                   </Box>
@@ -345,7 +346,7 @@ function ComoTrabajo() {
               ))}
             </Stack>
             <Reveal delay={0.2}>
-              <Button component={Link} href="/metodo" sx={{ color: tokens.ink, fontWeight: 700, px: 0, mt: 3, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
+              <Button component={Link} href="/metodo" sx={{ color: tokens.ink, fontWeight: 700, px: 0, minHeight: 44, mt: 3, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
                 Veure el mètode complet <Box component="span" sx={{ color: tokens.petrol, ml: 0.5 }}>↗</Box>
               </Button>
             </Reveal>
@@ -447,7 +448,7 @@ export default function WooCa() {
         closing={
           <Box>
             <AuditFindings tag="auditoria WooCommerce · exemple" findings={AUDIT_FINDINGS} foot="troballes d'exemple · TTFB il·lustratiu · les teves surten del diagnòstic" />
-            <Typography variant="body2" sx={{ color: tokens.muted, mt: 2.5, textAlign: "center" }}>
+            <Typography variant="body2" sx={{ fontSize: { xs: 15, md: 14 }, color: tokens.muted, mt: 2.5, textAlign: "center" }}>
               El mapa complet de la teva botiga surt d&apos;una <Box component={Link} href="/servicios/auditoria-seo-geo" sx={linkSx}>auditoria SEO i GEO</Box>.
             </Typography>
           </Box>

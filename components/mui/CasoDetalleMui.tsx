@@ -73,7 +73,7 @@ function BrowserFrame({ src, alt, url, ratio = "16 / 10" }: { src: string; alt: 
           {[0, 1, 2].map((d) => <Box key={d} sx={{ width: 8, height: 8, borderRadius: 999, bgcolor: "#D8DAD6" }} />)}
         </Stack>
         <Box sx={{ flex: 1, minWidth: 0, bgcolor: tokens.win, border: `1px solid ${tokens.lineSoft}`, borderRadius: 999, px: 1.25, py: 0.35 }}>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 10.5, color: tokens.muted, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{url}</Typography>
+          <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{url}</Typography>
         </Box>
       </Stack>
       <Box sx={{ position: "relative", aspectRatio: ratio, bgcolor: tokens.surface }}>
@@ -89,7 +89,7 @@ function Hero({ c, deep }: { c: Caso; deep?: CasoDeep }) {
     <Box component="section" sx={{ position: "relative", overflow: "hidden", borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Blueprint />
       <Container sx={{ position: "relative", zIndex: 1, py: { xs: 6, md: 10 } }}>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", lg: "0.85fr 1.15fr" }, gap: { xs: 5, lg: 8 }, alignItems: "center" }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", lg: "0.85fr 1.15fr" }, gap: { xs: 5, lg: 8 }, alignItems: "center" }}>
           <Box>
             <HeroReveal>
               {deep?.logo && (
@@ -114,7 +114,7 @@ function Hero({ c, deep }: { c: Caso; deep?: CasoDeep }) {
                 {deep.shotTag && (
                   <Stack direction="row" spacing={1} sx={{ alignItems: "center", px: 1.75, py: 1.1, borderBottom: `1px solid ${tokens.lineSoft}`, bgcolor: tokens.surface }}>
                     <Box sx={{ width: 7, height: 7, borderRadius: 999, bgcolor: tokens.green, flexShrink: 0 }} />
-                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted }}>{deep.shotTag}</Typography>
+                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted }}>{deep.shotTag}</Typography>
                   </Stack>
                 )}
                 <Box sx={{ p: { xs: 1, md: 1.5 } }}>
@@ -124,7 +124,7 @@ function Hero({ c, deep }: { c: Caso; deep?: CasoDeep }) {
             ) : deep?.shot ? (
               <BrowserFrame src={deep.shot} alt={deep.shotCaption ?? `${c.client} ${t.enProduccion}`} url={`https://${deep.shotUrl ?? c.client.replace(/^www\./, "")}`} />
             ) : (
-              <ArtifactWindow tag={`${c.client} · ${t.enProduccion}`} ratio="4 / 3">
+              <ArtifactWindow tag={`${c.client} · ${t.enProduccion}`} ratio={{ narrow: "1 / 1", xs: "4 / 3" }}>
                 <CaseVisualBox caso={c} />
               </ArtifactWindow>
             )}
@@ -182,7 +182,7 @@ function KpiBands({ deep }: { deep: CasoDeep }) {
                       </Typography>
                       <Typography sx={{ fontSize: { xs: 13.5, md: 15 }, fontWeight: 700, color: dark ? tokens.paper : tokens.ink, mt: 1.25 }}>{k.label}</Typography>
                       {k.note && (
-                        <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: dark ? tokens.onDarkMuted : tokens.muted, mt: 0.5 }}>{k.note}</Typography>
+                        <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: dark ? tokens.onDarkMuted : tokens.muted, mt: 0.5 }}>{k.note}</Typography>
                       )}
                     </Box>
                   </Reveal>
@@ -256,13 +256,13 @@ function Evidencia({ deep }: { deep: CasoDeep }) {
                     style={{ width: "100%", height: "auto", display: "block", borderRadius: 6 }}
                   />
                 </Box>
-                <Stack direction="row" spacing={1.5} sx={{ mt: 1.5, alignItems: "baseline", flexWrap: "wrap", rowGap: 0.5 }}>
-                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted, maxWidth: 760 }}>{e.caption}</Typography>
+                <Stack direction="row" sx={{ mt: 1.5, alignItems: "baseline", flexWrap: "wrap", columnGap: 1.5, rowGap: 0.25 }}>
+                  <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12.5, md: 12 }, lineHeight: 1.6, color: tokens.muted, maxWidth: 760 }}>{e.caption}</Typography>
                   <Typography
                     component="button"
                     type="button"
                     onClick={() => setZoom(e)}
-                    sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.petrol, bgcolor: "transparent", border: 0, p: 0, cursor: "zoom-in", whiteSpace: "nowrap", "&:hover": { textDecoration: "underline" } }}
+                    sx={{ position: "relative", fontFamily: fonts.mono, fontSize: 12, color: tokens.petrol, bgcolor: "transparent", border: 0, p: 0, cursor: "zoom-in", "&::after": { content: '""', position: "absolute", left: 0, right: 0, top: -12, bottom: -12 }, whiteSpace: "nowrap", "&:hover": { textDecoration: "underline" } }}
                   >
                     {t.ampliarLink}
                   </Typography>
@@ -281,7 +281,7 @@ function Evidencia({ deep }: { deep: CasoDeep }) {
                 </Typography>
               )}
             </Reveal>
-            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: { xs: 3, md: 4 } }}>
+            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "1fr 1fr" }, gap: { xs: 3, md: 4 } }}>
               {deep.galeria.map((g, i) => (
                 <Reveal key={g.src} delay={(i % 2) * 0.05}>
                   <Box>
@@ -310,7 +310,7 @@ function Evidencia({ deep }: { deep: CasoDeep }) {
                         style={{ width: "100%", height: "auto", display: "block", borderRadius: 4 }}
                       />
                     </Box>
-                    <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, mt: 1.25 }}>{g.caption}</Typography>
+                    <Typography sx={{ fontFamily: fonts.mono, fontSize: { xs: 12.5, md: 12 }, lineHeight: 1.6, color: tokens.muted, mt: 1.25 }}>{g.caption}</Typography>
                   </Box>
                 </Reveal>
               ))}
@@ -333,7 +333,7 @@ function Evidencia({ deep }: { deep: CasoDeep }) {
               type="button"
               aria-label={t.cerrar}
               onClick={() => setZoom(null)}
-              sx={{ position: "absolute", top: 12, right: 12, width: 36, height: 36, borderRadius: 999, border: `1px solid ${tokens.line}`, bgcolor: tokens.paper, color: tokens.ink, fontSize: 18, lineHeight: 1, cursor: "pointer" }}
+              sx={{ position: "absolute", top: 12, right: 12, width: 44, height: 44, borderRadius: 999, border: `1px solid ${tokens.line}`, bgcolor: tokens.paper, color: tokens.ink, fontSize: 18, lineHeight: 1, cursor: "pointer" }}
             >
               ×
             </Box>
@@ -390,18 +390,19 @@ function QueHice({ deep }: { deep: CasoDeep }) {
             </Typography>
           )}
         </Reveal>
-        <Box>
+        {/* El filete final va en el contenedor: con Reveal cada fila queda sola
+            en su envoltorio y "&:last-of-type" se cumplía en todas (filete doble). */}
+        <Box sx={{ borderBottom: `1px solid ${tokens.line}` }}>
           {deep.capitulos.map((cap, i) => (
             <Reveal key={cap.n} delay={Math.min(i, 3) * 0.05}>
               <Box
                 sx={{
                   display: "grid",
-                  gridTemplateColumns: { xs: "1fr", md: "84px 0.9fr 1.3fr" },
+                  gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "84px 0.9fr 1.3fr" },
                   gap: { xs: 1.5, md: 4 },
                   alignItems: "start",
                   py: { xs: 4, md: 5 },
                   borderTop: `1px solid ${tokens.line}`,
-                  "&:last-of-type": { borderBottom: `1px solid ${tokens.line}` },
                 }}
               >
                 <Typography sx={{ fontFamily: fonts.serif, fontSize: { xs: 26, md: 40 }, fontWeight: 600, color: tokens.petrol, lineHeight: 1 }}>{cap.n}</Typography>
@@ -441,18 +442,19 @@ function Verificado({ deep }: { deep: CasoDeep }) {
           <Typography variant="h2" sx={{ fontSize: { xs: 24, md: 34 }, color: tokens.ink, mb: 1.5 }}>{t.medibles}</Typography>
           <Typography variant="body1" sx={{ color: tokens.body, maxWidth: 680, mb: { xs: 4, md: 5 } }}>{intro}</Typography>
         </Reveal>
-        <Box>
+        <Box sx={{ borderBottom: `1px solid ${tokens.lineSoft}` }}>
           {filas.map((f, i) => (
             <Reveal key={f.label} delay={i * 0.05}>
               <Box
                 sx={{
                   display: "grid",
-                  gridTemplateColumns: { xs: "auto 1fr", md: "160px 1fr auto" },
+                  // Ancho mínimo común para la cifra: con "auto" cada fila medía
+                  // distinto y las etiquetas quedaban en zigzag en el móvil.
+                  gridTemplateColumns: { xs: "minmax(84px, max-content) 1fr", md: "160px 1fr auto" },
                   gap: { xs: 2, md: 3 },
                   alignItems: "baseline",
                   py: { xs: 2.5, md: 3 },
                   borderTop: `1px solid ${tokens.lineSoft}`,
-                  "&:last-of-type": { borderBottom: `1px solid ${tokens.lineSoft}` },
                 }}
               >
                 <Typography sx={{ fontFamily: fonts.serif, fontSize: { xs: 30, md: 40 }, fontWeight: 600, color: tokens.petrol, lineHeight: 1 }}>{f.value}</Typography>
@@ -481,7 +483,7 @@ function Tecnico({ deep }: { deep: CasoDeep }) {
   return (
     <Box component="section" sx={{ py: { xs: 7, md: 11 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Container>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: { xs: 5, md: 8 }, alignItems: "start" }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1fr 1fr" }, gap: { xs: 5, md: 8 }, alignItems: "start" }}>
           <Reveal>
             <Box>
               <Typography variant="h2" sx={{ fontSize: { xs: 24, md: 34 }, color: tokens.ink, mb: 2.5 }}>{title}</Typography>
@@ -495,7 +497,7 @@ function Tecnico({ deep }: { deep: CasoDeep }) {
               {tabla.map((t, i) => (
                 <Box key={t.label} sx={{ py: 2, borderTop: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` }}>
                   <Typography sx={{ fontSize: 14, fontWeight: 700, color: tokens.ink, mb: 1 }}>{t.label}</Typography>
-                  <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", flexWrap: "wrap", rowGap: 0.75 }}>
+                  <Stack direction="row" sx={{ columnGap: 1.5, alignItems: "center", flexWrap: "wrap", rowGap: 0.75 }}>
                     <Typography sx={{ fontFamily: fonts.mono, fontSize: 12.5, color: tokens.red }}>{t.antes}</Typography>
                     <Box component="span" sx={{ color: tokens.muted, fontSize: 13 }}>→</Box>
                     <Typography sx={{ fontFamily: fonts.mono, fontSize: 12.5, fontWeight: 600, color: tokens.green }}>{t.despues}</Typography>
@@ -520,7 +522,7 @@ function Hallazgos({ deep }: { deep: CasoDeep }) {
           <Typography variant="h2" sx={{ fontSize: { xs: 24, md: 34 }, color: tokens.ink, mb: 1.5 }}>{title}</Typography>
           <Typography variant="body1" sx={{ color: tokens.body, maxWidth: 620, mb: { xs: 4, md: 6 } }}>{intro}</Typography>
         </Reveal>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: { xs: 3, md: 4 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1fr 1fr" }, gap: { xs: 3, md: 4 } }}>
           {items.map((h, i) => (
             <Reveal key={h.title} delay={(i % 2) * 0.06}>
               <Box sx={{ bgcolor: tokens.win, border: `1px solid ${tokens.lineSoft}`, borderRadius: 3, p: { xs: 2.5, md: 3 }, height: "100%" }}>
@@ -591,7 +593,7 @@ function Metodo({ deep }: { deep: CasoDeep }) {
           {intro && <Typography variant="body1" sx={{ color: tokens.body, maxWidth: 620, mb: { xs: 4, md: 6 } }}>{intro}</Typography>}
         </Reveal>
         {/* Todas las reglas en una sola fila en escritorio: con 4, la de 3 columnas dejaba una huérfana debajo. */}
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: `repeat(${Math.min(reglas.length, 4)}, 1fr)` }, gap: { xs: 3.5, md: 4 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "1fr 1fr", md: `repeat(${Math.min(reglas.length, 4)}, 1fr)` }, gap: { xs: 3.5, md: 4 } }}>
           {reglas.map((r, i) => (
             <Reveal key={r.title} delay={i * 0.06}>
               <Box sx={{ borderTop: `2px solid ${tokens.petrol}`, pt: 2.5 }}>
@@ -614,7 +616,7 @@ function RetoSolucion({ c }: { c: Caso }) {
   return (
     <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Container>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: { xs: 5, md: 8 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1fr 1fr" }, gap: { xs: 5, md: 8 } }}>
           <Reveal>
             <Box>
               <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.petrol, mb: 1.5 }}>{t.reto}</Typography>
@@ -643,7 +645,7 @@ function Detalle({ c }: { c: Caso }) {
             {t.queHice}
           </Typography>
         </Reveal>
-        <Box sx={{ mb: { xs: 6, md: 9 } }}>
+        <Box sx={{ mb: { xs: 6, md: 9 }, borderBottom: `1px solid ${tokens.line}` }}>
           {(c.didDetail ?? c.did.map((d) => ({ title: d, text: "" }))).map((d, i) => (
             <Reveal key={d.title} delay={Math.min(i, 3) * 0.05}>
               <Box
@@ -654,7 +656,6 @@ function Detalle({ c }: { c: Caso }) {
                   alignItems: "start",
                   py: { xs: 3, md: 4.5 },
                   borderTop: `1px solid ${tokens.line}`,
-                  "&:last-of-type": { borderBottom: `1px solid ${tokens.line}` },
                 }}
               >
                 <Typography sx={{ fontFamily: fonts.serif, fontSize: { xs: 24, md: 38 }, fontWeight: 600, color: tokens.petrol, lineHeight: 1 }}>{`0${i + 1}`}</Typography>
@@ -685,12 +686,12 @@ function Detalle({ c }: { c: Caso }) {
               <Box key={m.label}>
                 <Typography sx={{ fontFamily: fonts.serif, fontSize: 38, fontWeight: 600, color: tokens.petrol, lineHeight: 1 }}>{m.value ?? t.datoReal}</Typography>
                 <Typography variant="body2" sx={{ color: tokens.ink, fontWeight: 600, mt: 0.5 }}>{m.label}</Typography>
-                <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted }}>{m.note}</Typography>
+                <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted }}>{m.note}</Typography>
               </Box>
             ))}
           </Stack>
           {c.metrics.some((m) => !m.value) && (
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted }}>
+            <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted }}>
               {t.confirma(c.client)}
             </Typography>
           )}
