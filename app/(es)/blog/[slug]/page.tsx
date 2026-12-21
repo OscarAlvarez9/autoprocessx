@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { POST_SEO } from "@/lib/postSeo"
+import { withAgentLink } from "@/lib/chatbotLinks"
 import { notFound } from "next/navigation"
 import Link from "next/link"
 import { Clock, ArrowLeft, ArrowRight } from "lucide-react"
@@ -83,7 +84,9 @@ export default async function BlogPostPage({ params }: Params) {
     const { slug } = await params
     const result = await getPostWithBody(slug)
     if (!result) notFound()
-    const { post, body } = result
+    const { post } = result
+    // Artículos de chatbots: enlace al agente de ventas IA dentro del texto.
+    const body = withAgentLink(post.slug, result.body)
 
     const cat = getCategory(post.category)!
     const related = (await getPostsByCategory(post.category))
