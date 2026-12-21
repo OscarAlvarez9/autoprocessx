@@ -1,0 +1,268 @@
+{
+ "id": "shopify-markets-hreflang",
+ "titulo": "Shopify Markets y hreflang",
+ "size": [
+  1536,
+  1024
+ ],
+ "seed": 151,
+ "duration": 3.8,
+ "light": {
+  "x": 0.4,
+  "y": 0.15
+ },
+ "propsUnder": [
+  {
+   "type": "card",
+   "x": 1050,
+   "y": 120,
+   "w": 380,
+   "h": 300,
+   "angle": 8
+  }
+ ],
+ "paper": {
+  "kind": "sheet",
+  "x": 330,
+  "y": 170,
+  "w": 800,
+  "h": 690,
+  "rotate": -1.5
+ },
+ "drawing": [
+  {
+   "type": "box",
+   "x": 300,
+   "y": 50,
+   "w": 200,
+   "h": 80,
+   "scribble": 1,
+   "fill": "butter",
+   "width": 2.6,
+   "t": 0.0,
+   "dur": 0.35
+  },
+  {
+   "type": "box",
+   "x": 60,
+   "y": 250,
+   "w": 250,
+   "h": 320,
+   "scribble": 8,
+   "width": 2.4,
+   "t": 0.28,
+   "dur": 0.35
+  },
+  {
+   "type": "box",
+   "x": 490,
+   "y": 250,
+   "w": 250,
+   "h": 320,
+   "scribble": 8,
+   "width": 2.4,
+   "t": 0.56,
+   "dur": 0.35
+  },
+  {
+   "type": "arrow",
+   "points": [
+    [
+     320,
+     380
+    ],
+    [
+     480,
+     380
+    ]
+   ],
+   "color": "accent",
+   "width": 3,
+   "head": 16,
+   "t": 0.84,
+   "dur": 0.35
+  },
+  {
+   "type": "arrow",
+   "points": [
+    [
+     480,
+     440
+    ],
+    [
+     320,
+     440
+    ]
+   ],
+   "color": "accent",
+   "width": 3,
+   "head": 16,
+   "t": 1.12,
+   "dur": 0.35
+  },
+  {
+   "type": "arrow",
+   "points": [
+    [
+     120,
+     245
+    ],
+    [
+     100,
+     190
+    ],
+    [
+     170,
+     175
+    ],
+    [
+     200,
+     240
+    ]
+   ],
+   "curve": true,
+   "color": "inkSoft",
+   "width": 2.4,
+   "head": 13,
+   "t": 1.4,
+   "dur": 0.35
+  },
+  {
+   "type": "arrow",
+   "points": [
+    [
+     550,
+     245
+    ],
+    [
+     530,
+     190
+    ],
+    [
+     600,
+     175
+    ],
+    [
+     630,
+     240
+    ]
+   ],
+   "curve": true,
+   "color": "inkSoft",
+   "width": 2.4,
+   "head": 13,
+   "t": 1.68,
+   "dur": 0.35
+  },
+  {
+   "type": "arrow",
+   "points": [
+    [
+     350,
+     135
+    ],
+    [
+     290,
+     200
+    ],
+    [
+     250,
+     242
+    ]
+   ],
+   "curve": true,
+   "color": "ink",
+   "width": 2.4,
+   "head": 14,
+   "t": 1.96,
+   "dur": 0.35
+  },
+  {
+   "type": "arrow",
+   "points": [
+    [
+     450,
+     135
+    ],
+    [
+     510,
+     200
+    ],
+    [
+     560,
+     242
+    ]
+   ],
+   "curve": true,
+   "color": "ink",
+   "width": 2.4,
+   "head": 14,
+   "t": 2.24,
+   "dur": 0.35
+  },
+  {
+   "type": "circle",
+   "x": 185,
+   "y": 610,
+   "r": 40,
+   "ry": 20,
+   "color": "accent",
+   "width": 2.4,
+   "t": 2.52,
+   "dur": 0.35
+  },
+  {
+   "type": "circle",
+   "x": 615,
+   "y": 610,
+   "r": 40,
+   "ry": 20,
+   "color": "accent",
+   "width": 2.4,
+   "t": 2.8,
+   "dur": 0.35
+  },
+  {
+   "type": "check",
+   "x": 380,
+   "y": 600,
+   "size": 32,
+   "t": 3.08,
+   "dur": 0.25
+  }
+ ],
+ "props": [
+  {
+   "type": "tag",
+   "x": 1180,
+   "y": 560,
+   "w": 150,
+   "h": 80,
+   "angle": -18,
+   "string": 80
+  },
+  {
+   "type": "tag",
+   "x": 1230,
+   "y": 690,
+   "w": 150,
+   "h": 80,
+   "angle": 10,
+   "string": 70
+  },
+  {
+   "type": "pencil",
+   "x": 120,
+   "y": 900,
+   "len": 420,
+   "angle": -12
+  },
+  {
+   "type": "clip",
+   "x": 730,
+   "y": 178,
+   "w": 110,
+   "angle": -1.5
+  }
+ ]
+}

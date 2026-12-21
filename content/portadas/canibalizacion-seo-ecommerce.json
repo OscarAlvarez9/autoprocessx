@@ -1,0 +1,193 @@
+{
+ "id": "canibalizacion-seo-ecommerce",
+ "titulo": "Canibalizaci\u00f3n SEO",
+ "size": [
+  1536,
+  1024
+ ],
+ "seed": 141,
+ "duration": 2.8,
+ "light": {
+  "x": 0.3,
+  "y": 0.2
+ },
+ "propsUnder": [
+  {
+   "type": "card",
+   "x": 250,
+   "y": 560,
+   "w": 260,
+   "h": 170,
+   "angle": -14
+  },
+  {
+   "type": "card",
+   "x": 1080,
+   "y": 560,
+   "w": 260,
+   "h": 170,
+   "angle": 12
+  }
+ ],
+ "paper": {
+  "kind": "sheet",
+  "x": 380,
+  "y": 150,
+  "w": 780,
+  "h": 720,
+  "rotate": 1.5
+ },
+ "drawing": [
+  {
+   "type": "box",
+   "x": 250,
+   "y": 60,
+   "w": 280,
+   "h": 100,
+   "fill": "butter",
+   "scribble": 2,
+   "width": 3,
+   "t": 0.0,
+   "dur": 0.35
+  },
+  {
+   "type": "dot",
+   "x": 226,
+   "y": 110,
+   "r": 10,
+   "color": "accent",
+   "t": 0.28,
+   "dur": 0.15
+  },
+  {
+   "type": "box",
+   "x": 50,
+   "y": 340,
+   "w": 250,
+   "h": 290,
+   "scribble": 7,
+   "width": 2.4,
+   "t": 0.56,
+   "dur": 0.35
+  },
+  {
+   "type": "box",
+   "x": 480,
+   "y": 340,
+   "w": 250,
+   "h": 290,
+   "scribble": 7,
+   "width": 2.4,
+   "t": 0.84,
+   "dur": 0.35
+  },
+  {
+   "type": "arrow",
+   "points": [
+    [
+     175,
+     330
+    ],
+    [
+     200,
+     240
+    ],
+    [
+     300,
+     172
+    ]
+   ],
+   "curve": true,
+   "color": "accent",
+   "width": 3,
+   "head": 18,
+   "t": 1.12,
+   "dur": 0.35
+  },
+  {
+   "type": "arrow",
+   "points": [
+    [
+     605,
+     330
+    ],
+    [
+     580,
+     240
+    ],
+    [
+     480,
+     172
+    ]
+   ],
+   "curve": true,
+   "color": "red",
+   "width": 3,
+   "head": 18,
+   "t": 1.4,
+   "dur": 0.35
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     70,
+     380
+    ],
+    [
+     280,
+     377
+    ]
+   ],
+   "color": "accent",
+   "width": 3,
+   "t": 1.68,
+   "dur": 0.35
+  },
+  {
+   "type": "check",
+   "x": 245,
+   "y": 650,
+   "size": 34,
+   "t": 1.96,
+   "dur": 0.25
+  },
+  {
+   "type": "cross",
+   "x": 675,
+   "y": 652,
+   "size": 28,
+   "t": 2.24,
+   "dur": 0.25
+  }
+ ],
+ "props": [
+  {
+   "type": "lens",
+   "x": 1260,
+   "y": 250,
+   "r": 72,
+   "angle": 30
+  },
+  {
+   "type": "pencil",
+   "x": 150,
+   "y": 250,
+   "len": 400,
+   "angle": 20
+  },
+  {
+   "type": "clip",
+   "x": 770,
+   "y": 160,
+   "w": 100,
+   "angle": 1.5
+  },
+  {
+   "type": "mug",
+   "x": 1390,
+   "y": 830,
+   "r": 80
+  }
+ ]
+}

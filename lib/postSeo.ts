@@ -26,6 +26,10 @@ export const POST_SEO: Record<string, { title?: string; description?: string; h1
   // El title de Contentful tenía 65 caracteres.
   "que-es-un-chatbot": { title: "Qué es un chatbot y cómo funciona, con ejemplos de tiendas" },
   "chatbot-web-tienda": { title: "Chatbot con IA en tu tienda online: cómo integrarlo bien" },
+  // Lote SEO técnico (2026-12), servidos desde el repo.
+  "core-web-vitals-tienda-online": { title: "Core Web Vitals en tienda online: WooCommerce y Shopify" },
+  "canibalizacion-seo-ecommerce": { title: "Canibalización SEO en ecommerce: detectarla y resolverla" },
+  "shopify-markets-hreflang": { title: "Shopify Markets y hreflang: tienda en castellano y catalán" },
   // n8n: precio y self-hosted atienden búsquedas distintas. El de precio ya no
   // dice "self-hosted" en el title, y el de self-hosted lleva su keyword.
   "n8n-precio": {

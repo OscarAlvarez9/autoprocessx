@@ -77,7 +77,7 @@ No hace falta intuirlo. Con tres fuentes tienes una foto bastante completa.
 
 En el informe de indexación de páginas, revisa estos estados:
 
-- **Duplicada, sin una canónica elegida por ti**: Google ha encontrado duplicados y ha elegido él la versión buena porque tú no la has indicado.
+- **"Duplicada: el usuario no ha indicado ninguna versión canónica"**: Google ha encontrado duplicados y ha elegido él la versión buena porque tú no la has indicado.
 - **"Duplicada: Google ha elegido una versión canónica diferente a la del usuario"**: has puesto un canonical, pero Google no te hace caso. Suele indicar señales contradictorias.
 - **"Página alternativa con etiqueta canónica adecuada"**: normalmente es correcto; son las URLs que apuntan bien a su canónica. Solo preocupa si aparecen páginas que deberían indexarse por sí mismas.
 
