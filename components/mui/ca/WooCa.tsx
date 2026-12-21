@@ -19,6 +19,7 @@ import { SiteHeader, SiteFooter, DiagnosticoCTA, ServiceHero, StatementBand, Rev
 import { BlockGlyph, EsNoMark, type GlyphName } from "@/components/mui/landingGlyphs"
 import { FrenosSection } from "@/components/mui/landingSections"
 import { UnnecessaryApps, AuditFindings } from "@/components/mui/artifacts"
+import { WOO_FAQS_CA } from "@/lib/wooFaqs"
 
 /* ---------- artefacto: peso de plugins antes/después + velocidad ---------- */
 
@@ -190,16 +191,7 @@ const PASOS: [string, string][] = [
   ["Mesurar abans i després", "Amb les mateixes dades abans i després de cada canvi. Et dic què està mesurat i què continua sent un objectiu."],
 ]
 
-const FAQS = [
-  { q: "Agència WooCommerce o consultor?", a: "Consultor: treballo sol. Analitzo la teva botiga, preparo el pla i implemento jo els canvis al teu WordPress, així que parles sempre amb qui toca el codi. Si tens un desenvolupador de confiança, treballo amb ell i li deixo cada canvi documentat." },
-  { q: "Pots integrar WooCommerce amb el meu ERP o amb el meu proveïdor?", a: "Sí, sempre que l'ERP o el proveïdor donin les dades per API, per exportació programada o en un full de càlcul. Els fluxos llegeixen aquesta font i escriuen a WooCommerce per la seva API, amb simulació prèvia i còpia de l'estat anterior. A marea.es la font eren els fulls del proveïdor: 2.293 referències que ara arriben soles a la botiga." },
-  { q: "Implementes tu o només dones recomanacions?", a: "Implemento. Treballo sobre una còpia de la botiga (staging) i, quan tot està revisat i ho has confirmat, ho pugem a la botiga real. Les recomanacions sense executar es queden en un PDF; el que ven és el que arriba a producció." },
-  { q: "Per què la meva botiga WooCommerce va lenta?", a: "Gairebé sempre per una combinació de hosting just, plugins acumulats, un tema o maquetador pesat i una base de dades sense manteniment. Al diagnòstic mesuro cada capa per separat i et dic quina pesa més en el teu cas concret, amb números." },
-  { q: "Faig servir Cloudflare. Pot estar bloquejant ChatGPT?", a: "Pot ser, i passa sovint: les proteccions anti-bot bloquegen per defecte els rastrejadors d'IA. Ho verifico contra el teu domini real i, si estan bloquejats, es deixa passar els bots legítims d'IA sense abaixar la guàrdia davant l'scraping maliciós." },
-  { q: "Treballes amb botigues WooCommerce de Barcelona?", a: "Sí. Visc a Sant Andreu de Llavaneres, al Maresme, així que amb botigues de Barcelona i rodalia les reunions clau poden ser en persona. La part tècnica és en remot, i per a la resta d'Espanya funciona igual per videotrucada." },
-  { q: "He de migrar de WooCommerce per créixer?", a: "No. Si la teva botiga ja factura amb WooCommerce, migrar és el camí llarg i car. El curt és afinar el que tens: velocitat, rastreig, conversió i catàleg sobre la teva instal·lació actual." },
-  { q: "Quant costa?", a: "No hi ha tarifa pública perquè cada instal·lació és diferent: no és el mateix netejar plugins que connectar un ERP. Treballo amb preu tancat després del diagnòstic, així saps què pagues abans de començar." },
-]
+const FAQS = WOO_FAQS_CA
 
 /* ---------- seccions ---------- */
 
