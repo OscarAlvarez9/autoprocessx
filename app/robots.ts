@@ -40,11 +40,14 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: 'ChatGPT-User', allow: '/', disallow: disallowAll },
       { userAgent: 'OAI-SearchBot', allow: '/', disallow: disallowAll },
 
-      // Google AI Overviews / Gemini
+      // Gemini y Vertex AI. Las AI Overviews y el AI Mode usan Googlebot (arriba).
       { userAgent: 'Google-Extended', allow: '/', disallow: disallowAll },
 
-      // Anthropic / Claude
+      // Anthropic / Claude: ClaudeBot (entrenamiento), Claude-SearchBot (búsqueda)
+      // y Claude-User (cuando alguien le pide a Claude que lea una página).
       { userAgent: 'ClaudeBot', allow: '/', disallow: disallowAll },
+      { userAgent: 'Claude-SearchBot', allow: '/', disallow: disallowAll },
+      { userAgent: 'Claude-User', allow: '/', disallow: disallowAll },
       { userAgent: 'anthropic-ai', allow: '/', disallow: disallowAll },
       { userAgent: 'Claude-Web', allow: '/', disallow: disallowAll },
 
@@ -58,6 +61,13 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: 'CCBot', allow: '/', disallow: disallowAll }, // Common Crawl — feeds many LLMs
       { userAgent: 'cohere-ai', allow: '/', disallow: disallowAll },
       { userAgent: 'YouBot', allow: '/', disallow: disallowAll },
+      // Copilot usa Bingbot (arriba). Asistentes de Meta, Amazon (Alexa/Rufus),
+      // DuckDuckGo y Mistral (Le Chat).
+      { userAgent: 'meta-externalagent', allow: '/', disallow: disallowAll },
+      { userAgent: 'meta-externalfetcher', allow: '/', disallow: disallowAll },
+      { userAgent: 'Amazonbot', allow: '/', disallow: disallowAll },
+      { userAgent: 'DuckAssistBot', allow: '/', disallow: disallowAll },
+      { userAgent: 'MistralAI-User', allow: '/', disallow: disallowAll },
 
       // Aggressive scrapers we want to block
       { userAgent: 'AhrefsBot', disallow: '/' },
