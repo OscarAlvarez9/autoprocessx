@@ -14,6 +14,8 @@ import { motion, useReducedMotion } from "motion/react"
 import { tokens, fonts } from "@/lib/mui/theme"
 import { SiteHeader, SiteFooter, StatementBand, DiagnosticoCTA, Reveal, HeroReveal, Crumbs, Blueprint, ArtifactWindow } from "@/components/mui/shared"
 import FeaturedCases from "@/components/mui/FeaturedCases"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 
 const linkSx = { color: tokens.ink, fontWeight: 600, textDecoration: "underline", textDecorationColor: tokens.line, "&:hover": { textDecorationColor: tokens.petrol } } as const
 
@@ -308,6 +310,7 @@ export default function MaresmeMui() {
     <Box sx={{ bgcolor: tokens.paper, color: tokens.body, fontFamily: fonts.sans }}>
       <SiteHeader />
       <Hero />
+      <QuickAnswers {...RESPUESTAS["/agencia-seo-maresme"].es} />
       <Hago />
       <Trabajo />
       <StatementBand as="p" title="Cuando alguien de tu zona busca lo que vendes, o sales tú o sale tu competencia." photo="/assets/gen/photo-maresme.png" />

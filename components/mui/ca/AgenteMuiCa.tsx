@@ -16,6 +16,8 @@ import {
   AgentChatSimulator, GroundingViz, DualChannel,
   CartRecovery, MissedSalesTimeline, IntegrationRail, AgentDemo,
 } from "@/components/mui/agentArtifacts"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 
 const BENEFICIOS = [
   { t: "Recomana i fa pujar el tiquet", d: "Creua el que busca el client amb el teu catàleg i proposa el producte correcte, amb upsell i packs quan encaixa." },
@@ -228,6 +230,7 @@ export default function AgenteMuiCa() {
       <SiteHeader />
       <Crumbs items={[{ label: "Agent de vendes IA" }]} />
       <Hero />
+      <QuickAnswers {...RESPUESTAS["/servicios/agente-ventas-ia"].ca} tag="resposta directa" />
       <Integraciones />
       <CosteDeNoTenerlo />
       <PorQueNoInventa />

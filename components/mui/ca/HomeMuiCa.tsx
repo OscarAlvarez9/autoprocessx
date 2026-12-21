@@ -22,6 +22,8 @@ import ScrollSteps, { type ScrollStep } from "@/components/mui/ScrollSteps"
 import ClientShowcase from "@/components/mui/ClientShowcase"
 import FeaturedCases from "@/components/mui/FeaturedCases"
 import FounderPhoto from "@/components/mui/FounderPhoto"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 
 
 /* ---------- secciones ---------- */
@@ -857,6 +859,7 @@ export default function HomeMuiCa() {
       {/* TOFU · atención: promesa y confianza mínima; la oferta entra pronto */}
       <Hero />
       <ClientShowcase />
+      <QuickAnswers {...RESPUESTAS["/"].ca} tag="resposta directa" />
       <Services />
       {/* MOFU · consideración: dolor → solución → plataforma → palanca estrella → método */}
       <Problems />

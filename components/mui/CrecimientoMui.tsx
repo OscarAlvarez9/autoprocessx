@@ -16,6 +16,8 @@ import { EsNoMark } from "@/components/mui/landingGlyphs"
 import { N8nFlow } from "@/components/mui/artifacts"
 import { RankClimb, FunnelLeakFix } from "@/components/mui/growthArtifacts"
 import { getCase, casePhoto, caseVertical } from "@/lib/casesEcom"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 
 // Página comercial del servicio continuo (pack Crecimiento ecommerce).
 // Servicio de crecimiento ecommerce: no es consultoría de recomendaciones,
@@ -474,6 +476,7 @@ export default function CrecimientoMui({ faqs }: { faqs: CrecimientoFaq[] }) {
       <SiteHeader />
       <Crumbs items={[{ label: "Crecimiento ecommerce" }]} />
       <Hero />
+      <QuickAnswers {...RESPUESTAS["/servicios/crecimiento-ecommerce"].es} />
       <ParaQuien />
       <Incluye />
       <Entregables />

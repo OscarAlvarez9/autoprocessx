@@ -8,6 +8,8 @@ import Typography from "@mui/material/Typography"
 import { tokens, fonts } from "@/lib/mui/theme"
 import { SiteHeader, SiteFooter, DiagnosticoCTA, PrimaryCTA, Reveal, HeroReveal, Crumbs, Blueprint } from "@/components/mui/shared"
 import { RankClimb } from "@/components/mui/growthArtifacts"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 
 const linkSx = { color: tokens.ink, fontWeight: 600, textDecoration: "underline", textDecorationColor: tokens.line, "&:hover": { textDecorationColor: tokens.petrol } } as const
 
@@ -214,6 +216,7 @@ export default function VallesMuiCa() {
     <Box sx={{ bgcolor: tokens.paper, color: tokens.body, fontFamily: fonts.sans }}>
       <SiteHeader />
       <Hero />
+      <QuickAnswers {...RESPUESTAS["/consultor-seo-valles-oriental"].ca} tag="resposta directa" />
       <Hago />
       <Municipios />
       <DiagnosticoCTA />

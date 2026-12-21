@@ -21,6 +21,8 @@ import ScrollSteps, { type ScrollStep } from "@/components/mui/ScrollSteps"
 import ClientShowcase from "@/components/mui/ClientShowcase"
 import FeaturedCases from "@/components/mui/FeaturedCases"
 import FounderPhoto from "@/components/mui/FounderPhoto"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 
 
 /* ---------- secciones ---------- */
@@ -600,6 +602,7 @@ export default function HomeMui() {
       <SiteHeader />
       <Hero />
       <ClientShowcase />
+      <QuickAnswers {...RESPUESTAS["/"].es} />
       <Problems />
       <Areas />
       <PlatformsBlock />

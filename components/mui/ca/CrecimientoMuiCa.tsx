@@ -16,6 +16,8 @@ import { EsNoMark } from "@/components/mui/landingGlyphs"
 import { N8nFlow } from "@/components/mui/artifacts"
 import { RankClimb, FunnelLeakFix } from "@/components/mui/growthArtifacts"
 import { getCase, casePhoto, caseVertical } from "@/lib/casesEcom"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 
 // Mirall en català de CrecimientoMui. Servei continu de creixement
 // ecommerce, tot aplicat per SEOscar. Les FAQs arriben per props des de page.tsx,
@@ -471,6 +473,7 @@ export default function CrecimientoMuiCa({ faqs }: { faqs: CrecimientoFaqCa[] })
       <SiteHeader />
       <Crumbs items={[{ label: "Creixement ecommerce" }]} />
       <Hero />
+      <QuickAnswers {...RESPUESTAS["/servicios/crecimiento-ecommerce"].ca} tag="resposta directa" />
       <ParaQuien />
       <Incluye />
       <Entregables />

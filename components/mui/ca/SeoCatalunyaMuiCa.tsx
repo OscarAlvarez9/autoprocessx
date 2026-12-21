@@ -10,6 +10,8 @@ import Button from "@mui/material/Button"
 import { tokens, fonts } from "@/lib/mui/theme"
 import { SiteHeader, SiteFooter, DiagnosticoCTA, StatementBand, Reveal, HeroReveal, Crumbs, Blueprint } from "@/components/mui/shared"
 import { RankClimb } from "@/components/mui/growthArtifacts"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 
 const linkSx = { color: tokens.ink, fontWeight: 600, textDecoration: "underline", textDecorationColor: tokens.line, "&:hover": { textDecorationColor: tokens.petrol } } as const
 
@@ -140,6 +142,7 @@ export default function SeoCatalunyaMuiCa() {
     <Box sx={{ bgcolor: tokens.paper, color: tokens.body, fontFamily: fonts.sans }}>
       <SiteHeader />
       <Hero />
+      <QuickAnswers {...RESPUESTAS["/seo-catalunya"].ca} tag="resposta directa" />
       <Zonas />
       <StatementBand as="p" title="Qui et busca a prop ja vol comprar. Només falta que et trobi a tu." photo="/assets/gen/photo-catalunya.png" />
       <Incluye />

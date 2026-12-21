@@ -19,6 +19,8 @@ import MareaFlowViewer from "@/components/mui/MareaFlowViewer"
 import { MAREA_FLOWS } from "@/lib/flujosMarea"
 import BrandCaseCard from "@/components/mui/BrandCaseCard"
 import { getCase, casePhoto, caseVertical } from "@/lib/casesEcom"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 
 // Página de producto del sistema de gestión de productos. El argumento no es
 // "mira este caso", es el reparto del trabajo: el sistema prepara cada
@@ -582,6 +584,7 @@ export default function GestionProductosMui() {
       <SiteHeader />
       <Crumbs items={[{ label: "Automatización", href: "/servicios/automatizaciones" }, { label: "Gestión de productos" }]} />
       <Hero />
+      <QuickAnswers {...RESPUESTAS["/servicios/automatizacion-gestion-productos"].es} />
       <Reparto />
       <Modulos />
       <CasosDeUso />

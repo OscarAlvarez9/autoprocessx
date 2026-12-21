@@ -20,6 +20,8 @@ import { SiteHeader, SiteFooter, DiagnosticoCTA, ServiceHero, StatementBand, Rev
 import { BlockGlyph, EsNoMark, type GlyphName } from "@/components/mui/landingGlyphs"
 import { FrenosSection } from "@/components/mui/landingSections"
 import { UnnecessaryApps, AuditFindings } from "@/components/mui/artifacts"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 
 /* ---------- artefacto: ficha con schema en verde y velocidad ---------- */
 
@@ -456,6 +458,7 @@ export default function ShopifyCa() {
       <SiteHeader />
       <Crumbs items={[{ label: "Agència Shopify" }]} />
       <Hero />
+      <QuickAnswers {...RESPUESTAS["/agencia-shopify"].ca} tag="resposta directa" />
       <FrenosSection
         title="El que sol frenar les vendes a Shopify."
         intro="Després d'auditar botigues Shopify es repeteixen els mateixos patrons. T'ho explico sense fum, perquè gairebé cap no es resol instal·lant una altra app."

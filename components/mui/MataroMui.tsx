@@ -11,6 +11,8 @@ import AccordionDetails from "@mui/material/AccordionDetails"
 import { tokens, fonts } from "@/lib/mui/theme"
 import { SiteHeader, SiteFooter, DiagnosticoCTA, PrimaryCTA, Reveal, HeroReveal, Crumbs, Blueprint, ArtifactWindow } from "@/components/mui/shared"
 import FeaturedCases from "@/components/mui/FeaturedCases"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 
 const linkSx = { color: tokens.ink, fontWeight: 600, textDecoration: "underline", textDecorationColor: tokens.line, "&:hover": { textDecorationColor: tokens.petrol } } as const
 
@@ -276,6 +278,7 @@ export default function MataroMui({ faqs }: { faqs: [string, string][] }) {
       <SiteHeader />
       <Box component="main">
         <Hero />
+        <QuickAnswers {...RESPUESTAS["/consultor-seo-mataro"].es} />
         <Datos />
         <Frentes />
         <Reviso />

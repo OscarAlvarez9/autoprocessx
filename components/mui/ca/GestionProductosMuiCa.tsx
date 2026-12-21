@@ -19,6 +19,8 @@ import MareaFlowViewer from "@/components/mui/MareaFlowViewer"
 import { MAREA_FLOWS } from "@/lib/flujosMarea"
 import BrandCaseCard from "@/components/mui/BrandCaseCard"
 import { getCase, casePhoto, caseVertical } from "@/lib/casesEcom"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 
 // Versió catalana de GestionProductosMui. Mateixa estructura; només canvia el
 // text. Les xifres de marea.es surten de lib/casesDeepCa.ts (mateixos valors
@@ -581,6 +583,7 @@ export default function GestionProductosMuiCa() {
       <SiteHeader />
       <Crumbs items={[{ label: "Automatització", href: "/servicios/automatizaciones" }, { label: "Gestió de productes" }]} />
       <Hero />
+      <QuickAnswers {...RESPUESTAS["/servicios/automatizacion-gestion-productos"].ca} tag="resposta directa" />
       <Reparto />
       <Modulos />
       <CasosDeUso />

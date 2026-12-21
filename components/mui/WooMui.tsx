@@ -20,6 +20,8 @@ import { BlockGlyph, EsNoMark, type GlyphName } from "@/components/mui/landingGl
 import { FrenosSection } from "@/components/mui/landingSections"
 import { UnnecessaryApps, AuditFindings } from "@/components/mui/artifacts"
 import { WOO_FAQS } from "@/lib/wooFaqs"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 
 /* ---------- artefacto: peso de plugins antes/después + velocidad ---------- */
 
@@ -427,6 +429,7 @@ export default function WooMui() {
       <SiteHeader />
       <Crumbs items={[{ label: "Agencia WooCommerce" }]} />
       <Hero />
+      <QuickAnswers {...RESPUESTAS["/agencia-woocommerce"].es} />
       <FrenosSection
         title="Lo que suele frenar las ventas en WooCommerce."
         intro="WooCommerce no es lento ni malo para el SEO. Lo que hay encima de muchas instalaciones, sí. Estos son los patrones que más se repiten."

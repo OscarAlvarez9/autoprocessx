@@ -19,6 +19,8 @@ import {
   FlowRunSimulator, ManualOpsStrip, CodeNodeReveal, StockSyncDiff, FeedBuilder,
   PostPurchaseFlow, ReportSnippet, RunLogConsole, AutomationRail, BulkProductSim,
 } from "@/components/mui/autoArtifacts"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 
 const USE_CASES = [
   { title: "Sync de stock y pedidos", desc: "ERP y tienda siempre cuadrados, sin sobreventa ni fichas viejas.", el: <StockSyncDiff /> },
@@ -243,6 +245,7 @@ export default function AutomatizacionMui() {
       <SiteHeader />
       <Crumbs items={[{ label: "Automatización" }]} />
       <Hero />
+      <QuickAnswers {...RESPUESTAS["/servicios/automatizaciones"].es} />
       <Rail />
       <Horas />
       <Metodo />

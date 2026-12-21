@@ -20,6 +20,8 @@ import { SiteHeader, SiteFooter, DiagnosticoCTA, ServiceHero, StatementBand, Rev
 import { BlockGlyph, EsNoMark, type GlyphName } from "@/components/mui/landingGlyphs"
 import { FrenosSection } from "@/components/mui/landingSections"
 import { UnnecessaryApps, AuditFindings } from "@/components/mui/artifacts"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 
 /* ---------- artefacto: ficha con schema en verde y velocidad ---------- */
 
@@ -456,6 +458,7 @@ export default function ShopifyMui() {
       <SiteHeader />
       <Crumbs items={[{ label: "Agencia Shopify" }]} />
       <Hero />
+      <QuickAnswers {...RESPUESTAS["/agencia-shopify"].es} />
       <FrenosSection
         title="Lo que suele frenar las ventas en Shopify."
         intro="Después de auditar tiendas Shopify se repiten los mismos patrones. Te los cuento sin humo, porque casi ninguno se resuelve instalando otra app."

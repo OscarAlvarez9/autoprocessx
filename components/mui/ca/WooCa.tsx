@@ -20,6 +20,8 @@ import { BlockGlyph, EsNoMark, type GlyphName } from "@/components/mui/landingGl
 import { FrenosSection } from "@/components/mui/landingSections"
 import { UnnecessaryApps, AuditFindings } from "@/components/mui/artifacts"
 import { WOO_FAQS_CA } from "@/lib/wooFaqs"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 
 /* ---------- artefacto: peso de plugins antes/después + velocidad ---------- */
 
@@ -427,6 +429,7 @@ export default function WooCa() {
       <SiteHeader />
       <Crumbs items={[{ label: "Agència WooCommerce" }]} />
       <Hero />
+      <QuickAnswers {...RESPUESTAS["/agencia-woocommerce"].ca} tag="resposta directa" />
       <FrenosSection
         title="El que sol frenar les vendes a WooCommerce."
         intro="WooCommerce no és lent ni dolent per al SEO. El que hi ha a sobre de moltes instal·lacions, sí. Aquests són els patrons que més es repeteixen."

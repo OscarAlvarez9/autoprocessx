@@ -14,6 +14,8 @@ import { SiteHeader, SiteFooter, DiagnosticoCTA, ServiceHero, StatementBand, Rev
 import ScrollSteps, { type ScrollStep } from "@/components/mui/ScrollSteps"
 import FeaturedCases from "@/components/mui/FeaturedCases"
 import { ToolsScatter, StoreTemplate, N8nFlow, ConversionChart } from "@/components/mui/artifacts"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 
 const STEPS: ScrollStep[] = [
   {
@@ -198,6 +200,7 @@ export default function MetodoMuiCa() {
       <SiteHeader />
       <Crumbs items={[{ label: "Mètode" }]} />
       <Hero />
+      <QuickAnswers {...RESPUESTAS["/metodo"].ca} tag="resposta directa" />
       <Etapas />
       <Entregables />
       <DiagnosticoDetalle />

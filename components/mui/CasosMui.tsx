@@ -6,6 +6,8 @@ import Container from "@mui/material/Container"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
 import { tokens, fonts } from "@/lib/mui/theme"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 import { SiteHeader, SiteFooter, DiagnosticoCTA, Blueprint, Reveal, HeroReveal, PrimaryCTA, Crumbs } from "@/components/mui/shared"
 import { MareaMock, ShopifyPhone, TotfinestraMock, StoreTemplate, GeoAnswer, RoasChart, ConversionChart, N8nFlow } from "@/components/mui/artifacts"
 import BrandCaseCard from "@/components/mui/BrandCaseCard"
@@ -304,6 +306,7 @@ export default function CasosMui() {
       <SiteHeader />
       <Crumbs items={[{ label: T[locale].crumb }]} />
       <Hero />
+      <QuickAnswers {...RESPUESTAS["/casos-de-exito"][locale === "ca" ? "ca" : "es"]} tag={locale === "ca" ? "resposta directa" : "respuesta directa"} />
       {casosAgrupados(locale).map((g) => <Grupo key={g.key} grupo={g} />)}
       <Intro />
       <DiagnosticoCTA />

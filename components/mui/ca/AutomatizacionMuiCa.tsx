@@ -19,6 +19,8 @@ import {
   FlowRunSimulator, ManualOpsStrip, CodeNodeReveal, StockSyncDiff, FeedBuilder,
   PostPurchaseFlow, ReportSnippet, RunLogConsole, AutomationRail, BulkProductSim,
 } from "@/components/mui/autoArtifacts"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 
 const USE_CASES = [
   { title: "Sincronització d'estoc i comandes", desc: "ERP i botiga sempre quadrats, sense sobrevenda ni fitxes desfasades.", el: <StockSyncDiff /> },
@@ -243,6 +245,7 @@ export default function AutomatizacionMuiCa() {
       <SiteHeader />
       <Crumbs items={[{ label: "Automatització" }]} />
       <Hero />
+      <QuickAnswers {...RESPUESTAS["/servicios/automatizaciones"].ca} tag="resposta directa" />
       <Rail />
       <Horas />
       <Metodo />

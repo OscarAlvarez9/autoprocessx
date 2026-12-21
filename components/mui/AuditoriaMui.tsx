@@ -17,6 +17,8 @@ import { SiteHeader, SiteFooter, DiagnosticoCTA, ServiceHero, StatementBand, Rev
 import FeaturedCases from "@/components/mui/FeaturedCases"
 import { GeoAnswer, StoreTemplate, DatosIntuicion } from "@/components/mui/artifacts"
 import { RankClimb, FunnelLeakFix } from "@/components/mui/growthArtifacts"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 
 /* ---------- datos ---------- */
 
@@ -439,6 +441,7 @@ export default function AuditoriaMui() {
       <SiteHeader />
       <Crumbs items={[{ label: "Auditoría SEO/GEO" }]} />
       <Hero />
+      <QuickAnswers {...RESPUESTAS["/servicios/auditoria-seo-geo"].es} />
       <Documento />
       <QueAuditamos />
       <StatementBand as="p" title="No puedes arreglar lo que no has medido." photo="/assets/gen/photo-analitica.png" />

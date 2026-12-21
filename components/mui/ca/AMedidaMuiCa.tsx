@@ -13,6 +13,8 @@ import { tokens, fonts } from "@/lib/mui/theme"
 import { SiteHeader, SiteFooter, DiagnosticoCTA, ServiceHero, Reveal, ArtifactWindow, Crumbs } from "@/components/mui/shared"
 import { GroundingViz } from "@/components/mui/agentArtifacts"
 import FeaturedCases from "@/components/mui/FeaturedCases"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 
 const CUANDO = [
   ["El SaaS no encaixa", "El teu procés és diferent del que donen per fet les eines genèriques, i adaptar-t'hi et costa més que construir el teu."],
@@ -156,6 +158,7 @@ export default function AMedidaMuiCa() {
       <SiteHeader />
       <Crumbs items={[{ label: "Plataformes internes a mida" }]} />
       <Hero />
+      <QuickAnswers {...RESPUESTAS["/servicios/a-medida"].ca} tag="resposta directa" />
       <Cuando />
       <RagDetalle />
       <FeaturedCases title="Construïdes a mida, en producció." slugs={["seoscar-os-plataforma-propia", "opoai-plataforma-estudio-oposiciones"]} />

@@ -7,6 +7,8 @@ import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
 import Paper from "@mui/material/Paper"
 import { tokens, fonts } from "@/lib/mui/theme"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 import { SiteHeader, SiteFooter, Blueprint, Reveal, HeroReveal, DiagnosticoFlow, Crumbs } from "@/components/mui/shared"
 
 const linkSx = { color: tokens.ink, fontWeight: 600, textDecoration: "underline", textDecorationColor: tokens.line, "&:hover": { textDecorationColor: tokens.petrol } } as const
@@ -78,6 +80,7 @@ export default function DiagnosticoPageMui() {
           </Container>
         </Box>
 
+        <QuickAnswers {...RESPUESTAS["/diagnostico"].es} />
         <Box component="section" sx={{ borderTop: `1px solid ${tokens.lineSoft}`, py: { xs: 8, md: 11 } }}>
           <Container>
             <Reveal>

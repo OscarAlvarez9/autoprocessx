@@ -15,6 +15,8 @@ import { tokens, fonts } from "@/lib/mui/theme"
 import { SiteHeader, SiteFooter, DiagnosticoCTA, ServiceHero, Reveal, ArtifactWindow, Crumbs } from "@/components/mui/shared"
 import { BlockGlyph, type GlyphName } from "@/components/mui/landingGlyphs"
 import { GEO_FAQS } from "@/lib/geoFaqs"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 
 const linkSx = { color: tokens.ink, fontWeight: 600, textDecoration: "underline", textDecorationColor: tokens.line, "&:hover": { textDecorationColor: tokens.petrol } } as const
 
@@ -289,6 +291,7 @@ export default function GeoMui() {
       <SiteHeader />
       <Crumbs items={[{ label: "Posicionamiento GEO" }]} />
       <Hero />
+      <QuickAnswers {...RESPUESTAS["/posicionamiento-geo"].es} />
       <QueEsGeo />
       <QueReviso />
       <ParaQuien />

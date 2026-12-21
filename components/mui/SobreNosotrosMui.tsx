@@ -9,6 +9,8 @@ import Typography from "@mui/material/Typography"
 import { tokens, fonts } from "@/lib/mui/theme"
 import FounderPhoto from "@/components/mui/FounderPhoto"
 import { SiteHeader, SiteFooter, DiagnosticoCTA, Blueprint, Reveal, HeroReveal, PrimaryCTA, Crumbs } from "@/components/mui/shared"
+import QuickAnswers from "@/components/mui/QuickAnswers"
+import { RESPUESTAS } from "@/lib/respuestas"
 
 // Mapa de Barcelona dibujado a mano, en la paleta de marca: mar, costa, la
 // trama del Eixample y un pin. Nada de embed crudo de Google.
@@ -287,6 +289,7 @@ export default function SobreNosotrosMui() {
       <SiteHeader />
       <Crumbs items={[{ label: "Quién hay detrás" }]} />
       <Hero />
+      <QuickAnswers {...RESPUESTAS["/sobre-nosotros"].es} />
       <FounderNote />
       <Fortalezas />
       <Principios />
