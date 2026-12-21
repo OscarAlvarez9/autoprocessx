@@ -2,7 +2,7 @@
 slug: keyword-research-tienda-online
 fecha: 2026-11-23
 titulo: Keyword research para tiendas online: cómo elegir qué posicionar
-seoTitle: Keyword research ecommerce: cómo elegir qué posicionar
+seoTitle: Keyword research para ecommerce: cómo elegir qué posicionar
 metadescripcion: Keyword research ecommerce paso a paso: parte de Search Console, asigna cada palabra clave a una categoría, filtro o ficha y evita duplicar URLs.
 keyword: keyword research ecommerce
 secundarias: [palabras clave tienda online, cómo buscar palabras clave ecommerce, intención de búsqueda ecommerce]

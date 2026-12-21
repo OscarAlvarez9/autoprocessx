@@ -5,7 +5,7 @@ import JsonLd from "@/components/JsonLd"
 import { ORG_ID, SITE_URL } from "@/lib/seo"
 import { i18nAlternates } from "@/lib/i18n"
 
-const TITLE = "Consultor SEO E-commerce | SEOscar"
+const TITLE = "Consultor SEO ecommerce: Shopify i WooCommerce | SEOscar"
 const DESCRIPTION =
   "Òscar Álvarez, analista de dades i consultor SEO d'ecommerce. Posicionament, conversió i catàleg de la teva botiga, del diagnòstic a la implementació."
 

@@ -5,7 +5,7 @@ import GranollersMui from "@/components/mui/GranollersMui"
 import JsonLd from "@/components/JsonLd"
 import { ORG_ID, SITE_URL } from "@/lib/seo"
 
-const TITLE = "Consultor SEO en Granollers: más clientes en Google"
+const TITLE = "Consultor SEO en Granollers: más clientes locales en Google"
 const DESCRIPTION =
   "Consultor SEO en Granollers: posiciono tu negocio en Google, en el mapa y en ChatGPT, con un plan priorizado y trato directo. Diagnóstico gratis."
 const URL = `${SITE_URL}/consultor-seo-granollers`

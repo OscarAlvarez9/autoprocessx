@@ -5,7 +5,7 @@ import VallesMuiCa from "@/components/mui/ca/VallesMuiCa"
 import JsonLd from "@/components/JsonLd"
 import { ORG_ID, SITE_URL } from "@/lib/seo"
 
-const TITLE = "Consultor SEO al Vallès Oriental | SEOscar"
+const TITLE = "Consultor SEO al Vallès Oriental: Granollers i la comarca"
 const DESCRIPTION =
   "Consultor SEO per a negocis del Vallès Oriental: Mollet, Sant Celoni, Cardedeu, la Garriga i tota la comarca, a Google, al mapa i a ChatGPT."
 const URL = `${SITE_URL}/ca/consultor-seo-valles-oriental`

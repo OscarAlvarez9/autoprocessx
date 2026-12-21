@@ -2,7 +2,7 @@
 slug: enlazado-interno-ecommerce
 fecha: 2026-11-23
 titulo: Enlazado interno en ecommerce: cómo repartir autoridad entre categorías y productos
-seoTitle: Enlazado interno ecommerce: categorías, fichas y menús
+seoTitle: Enlazado interno en ecommerce: categorías, fichas y menús
 metadescripcion: Enlazado interno ecommerce: cómo usar menú, migas de pan, productos relacionados y guías para que Google rastree y priorice lo que vende.
 keyword: enlazado interno ecommerce
 secundarias: [enlaces internos seo, breadcrumbs seo, productos relacionados seo]

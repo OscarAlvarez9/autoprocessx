@@ -27,7 +27,7 @@ export interface BlogCategory {
 export const blogCategories: BlogCategory[] = [
     {
         slug: "seo",
-        seoTitle: "Guías de SEO para tiendas online | Blog SEOscar",
+        seoTitle: "Guías de SEO para tiendas Shopify y WooCommerce | SEOscar",
         seoDescription: "Guías de SEO para tiendas online: arquitectura de categorías, fichas de producto que venden, migraciones sin perder tráfico y SEO local, con casos reales.",
         name: "SEO y Ecommerce",
         shortName: "SEO",

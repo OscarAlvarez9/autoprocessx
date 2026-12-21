@@ -7,7 +7,7 @@ import { i18nAlternates } from "@/lib/i18n"
 import { caseDescription } from "@/lib/casesEcom"
 import { casosEnOrden } from "@/lib/casosListado"
 
-const TITLE = "Casos d'èxit ecommerce: SEO, CRO i catàleg | SEOscar"
+const TITLE = "Casos d'èxit ecommerce: SEO, CRO, GEO i catàleg | SEOscar"
 const DESCRIPTION =
   "Casos d'èxit ecommerce a WooCommerce i Shopify: el problema de partida, el que vaig fer i el resultat. A més, automatització, IA i SEO local i B2B."
 

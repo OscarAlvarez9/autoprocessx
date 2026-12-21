@@ -5,7 +5,7 @@ import LegalShell from "@/components/LegalShell"
 import CookiePreferencesButton from "@/components/CookiePreferencesButton"
 
 export const metadata: Metadata = {
-    title: { absolute: "Política de cookies: uso y cómo gestionarlas | SEOscar" },
+    title: { absolute: "Política de cookies: qué uso y cómo gestionarlas | SEOscar" },
     description: "Qué cookies utiliza el sitio de SEOscar y con qué finalidad, y cómo aceptarlas, rechazarlas o retirar tu consentimiento cuando quieras desde tu navegador.",
     alternates: i18nAlternates("/cookies", "es"),
     robots: { index: true, follow: true },

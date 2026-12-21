@@ -5,7 +5,7 @@ import LegalShell from "@/components/LegalShell"
 import CookiePreferencesButton from "@/components/CookiePreferencesButton"
 
 export const metadata: Metadata = {
-    title: { absolute: "Política de galetes: ús i com gestionar-les | SEOscar" },
+    title: { absolute: "Política de galetes: quines faig servir i com gestionar-les" },
     description: "Quines galetes fa servir el web de SEOscar i per a què, i com acceptar-les, rebutjar-les o retirar el consentiment quan vulguis des del navegador.",
     alternates: i18nAlternates("/cookies", "ca"),
     robots: { index: true, follow: true },

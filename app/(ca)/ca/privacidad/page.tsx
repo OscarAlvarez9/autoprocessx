@@ -4,7 +4,7 @@ import Link from "@/components/LocaleLink"
 import LegalShell from "@/components/LegalShell"
 
 export const metadata: Metadata = {
-    title: { absolute: "Política de privadesa i protecció de dades | SEOscar" },
+    title: { absolute: "Política de privadesa i de protecció de dades personals" },
     description: "Com tractem les teves dades a SEOscar: finalitat, base legal, terminis de conservació i els teus drets d'accés, d'acord amb el RGPD i la LOPDGDD vigents.",
     alternates: i18nAlternates("/privacidad", "ca"),
     robots: { index: true, follow: true },

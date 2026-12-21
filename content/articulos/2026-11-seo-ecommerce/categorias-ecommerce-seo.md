@@ -2,7 +2,7 @@
 slug: categorias-ecommerce-seo
 fecha: 2026-11-23
 titulo: Páginas de categoría: cómo optimizarlas para que posicionen y vendan
-seoTitle: SEO de categorías en ecommerce: cómo optimizarlas bien
+seoTitle: SEO de categorías ecommerce: cómo optimizarlas paso a paso
 metadescripcion: SEO de categorías en ecommerce: intención de búsqueda, title y H1, dónde poner el texto, filtros, enlaces internos y cómo medirlo en Search Console.
 keyword: seo categorías ecommerce
 secundarias: [optimizar categorías tienda online, texto de categoría ecommerce, páginas de categoría seo]

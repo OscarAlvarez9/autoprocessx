@@ -3,7 +3,7 @@ import { i18nAlternates } from "@/lib/i18n"
 import LegalShell from "@/components/LegalShell"
 
 export const metadata: Metadata = {
-    title: { absolute: "Avís legal i condicions d'ús del lloc web | SEOscar" },
+    title: { absolute: "Avís legal i condicions generals d'ús del lloc web | SEOscar" },
     description: "Avís legal de SEOscar: titularitat del lloc web, condicions d'ús, propietat intel·lectual i legislació aplicable d'acord amb la LSSI-CE espanyola vigent.",
     alternates: i18nAlternates("/aviso-legal", "ca"),
     robots: { index: true, follow: true },

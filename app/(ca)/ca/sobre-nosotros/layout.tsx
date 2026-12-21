@@ -14,7 +14,7 @@ const aboutSchema = {
   mainEntity: { "@id": ORG_ID },
 }
 
-const TITLE = "Sobre SEOscar: Òscar Álvarez, consultor SEO ecommerce"
+const TITLE = "Sobre SEOscar: Òscar Álvarez, consultor SEO per a ecommerce"
 const DESCRIPTION = "Darrere de SEOscar hi soc jo, Òscar Álvarez, consultor SEO per a ecommerce a Sant Andreu de Llavaneres. Sense intermediaris: parles amb qui fa la feina."
 
 export const metadata: Metadata = {

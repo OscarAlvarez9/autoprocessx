@@ -3,13 +3,13 @@ import type { Metadata } from "next";
 export const baseMetadata: Metadata = {
   metadataBase: new URL("https://www.seoscar.com"),
   title: {
-    default: "Consultor SEO E-commerce | SEOscar",
+    default: "Consultor SEO ecommerce para Shopify y WooCommerce | SEOscar",
     template: "%s | SEOscar",
   },
   description: "Óscar Álvarez, analista de datos y consultor SEO de ecommerce. Posicionamiento, conversión y catálogo de tu tienda, del diagnóstico a la implementación.",
   keywords: ["consultor SEO ecommerce", "consultor SEO Barcelona", "consultor SEO Maresme", "SEO ecommerce", "GEO AI Search", "agente de ventas IA", "automatización n8n", "CRO tienda online", "crecimiento ecommerce"],
   openGraph: {
-    title: "Consultor SEO E-commerce | SEOscar",
+    title: "Consultor SEO ecommerce para Shopify y WooCommerce | SEOscar",
     description: "Óscar Álvarez, analista de datos y consultor SEO de ecommerce. Posicionamiento, conversión y catálogo de tu tienda, del diagnóstico a la implementación.",
     type: "website",
     locale: "es_ES",
@@ -18,7 +18,7 @@ export const baseMetadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Consultor SEO E-commerce | SEOscar",
+    title: "Consultor SEO ecommerce para Shopify y WooCommerce | SEOscar",
     description: "Óscar Álvarez, analista de datos y consultor SEO de ecommerce. Posicionamiento, conversión y catálogo de tu tienda, del diagnóstico a la implementación.",
   },
   alternates: {
@@ -50,20 +50,20 @@ export const baseMetadata: Metadata = {
 export const caMetadata: Metadata = {
   ...baseMetadata,
   title: {
-    default: "Consultor SEO E-commerce | SEOscar",
+    default: "Consultor SEO ecommerce: Shopify i WooCommerce | SEOscar",
     template: "%s | SEOscar",
   },
   description: "Òscar Álvarez, analista de dades i consultor SEO d'ecommerce. Posicionament, conversió i catàleg de la teva botiga, del diagnòstic a la implementació.",
   openGraph: {
     ...baseMetadata.openGraph,
-    title: "Consultor SEO E-commerce | SEOscar",
+    title: "Consultor SEO ecommerce: Shopify i WooCommerce | SEOscar",
     description: "Òscar Álvarez, analista de dades i consultor SEO d'ecommerce. Posicionament, conversió i catàleg de la teva botiga, del diagnòstic a la implementació.",
     locale: "ca_ES",
     url: "https://www.seoscar.com/ca",
   },
   twitter: {
     ...baseMetadata.twitter,
-    title: "Consultor SEO E-commerce | SEOscar",
+    title: "Consultor SEO ecommerce: Shopify i WooCommerce | SEOscar",
     description: "Òscar Álvarez, analista de dades i consultor SEO d'ecommerce. Posicionament, conversió i catàleg de la teva botiga, del diagnòstic a la implementació.",
   },
   alternates: {
