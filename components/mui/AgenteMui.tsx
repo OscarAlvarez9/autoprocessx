@@ -233,7 +233,7 @@ export default function AgenteMui() {
   return (
     <Box sx={{ bgcolor: tokens.paper, color: tokens.body, fontFamily: fonts.sans }}>
       <SiteHeader />
-      <Crumbs items={[{ label: "Servicios" }, { label: "Agente de ventas IA" }]} />
+      <Crumbs items={[{ label: "Agente de ventas IA" }]} />
       <Hero />
       <Integraciones />
       <CosteDeNoTenerlo />

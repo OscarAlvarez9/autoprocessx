@@ -154,7 +154,7 @@ export default function AMedidaMuiCa() {
   return (
     <Box sx={{ bgcolor: tokens.paper, color: tokens.body, fontFamily: fonts.sans }}>
       <SiteHeader />
-      <Crumbs items={[{ label: "Serveis" }, { label: "Plataformes internes a mida" }]} />
+      <Crumbs items={[{ label: "Plataformes internes a mida" }]} />
       <Hero />
       <Cuando />
       <RagDetalle />

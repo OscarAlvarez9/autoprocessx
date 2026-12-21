@@ -48,13 +48,14 @@ export default function ScrollSteps({
   return (
     <Box component="section" id={id} sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}`, scrollMarginTop: 72 }}>
       <Container>
-        {/* Desktop: índice sticky + artefactos en scroll (sin cambios) */}
-        <Box sx={{ display: { xs: "none", md: "grid" }, gridTemplateColumns: "0.85fr 1.15fr", gap: 8, alignItems: "start" }}>
-          {/* Izquierda sticky */}
-          <Box sx={{ position: { md: "sticky" }, top: 96, alignSelf: "start" }}>
+        {/* Un solo título y una sola lista de pasos en el HTML. Escritorio:
+            índice sticky a la izquierda y artefactos en scroll a la derecha.
+            Móvil: timeline vertical con los pasos siempre visibles. */}
+        <Box sx={{ display: { xs: "block", md: "grid" }, gridTemplateColumns: { md: "0.85fr 1.15fr" }, gap: { md: 8 }, alignItems: "start" }}>
+          <Box sx={{ position: { md: "sticky" }, top: { md: 96 }, alignSelf: "start", mb: { xs: 4, md: 0 } }}>
             <Typography variant="h2" sx={{ fontSize: { xs: 30, md: 44 }, color: tokens.ink, mb: 2 }}>{title}</Typography>
-            <Typography variant="body1" sx={{ color: tokens.muted, mb: 4, maxWidth: 380 }}>{subtitle}</Typography>
-            <Stack spacing={1}>
+            <Typography variant="body1" sx={{ color: tokens.muted, mb: { md: 4 }, maxWidth: { md: 380 } }}>{subtitle}</Typography>
+            <Stack spacing={1} sx={{ display: { xs: "none", md: "flex" } }}>
               {steps.map((s, i) => {
                 const on = i === active
                 return (
@@ -67,46 +68,28 @@ export default function ScrollSteps({
               })}
             </Stack>
           </Box>
-          {/* Derecha scroll */}
-          <Stack spacing={{ xs: 6, md: 10 }}>
-            {steps.map((s, i) => (
-              <Box key={s.label} ref={(el: HTMLDivElement | null) => { refs.current[i] = el }} data-i={i} sx={{ scrollMarginTop: 100 }}>
-                <Typography variant="h3" sx={{ fontSize: { xs: 22, md: 28 }, color: tokens.ink, mb: 1 }}>
-                  {s.title}{s.meta && <Box component="span" sx={{ color: tokens.muted, fontFamily: fonts.mono, fontSize: "0.6em", fontWeight: 400 }}> ({s.meta})</Box>}
-                </Typography>
-                <Typography variant="body1" sx={{ color: tokens.body, mb: 3, maxWidth: 480 }}>{s.desc}</Typography>
-                <ArtifactWindow tag={s.tag} ratio="16 / 10">{s.artifact}</ArtifactWindow>
-              </Box>
-            ))}
-          </Stack>
-        </Box>
-
-        {/* Móvil: timeline vertical, los cuatro pasos siempre visibles */}
-        <Box sx={{ display: { xs: "block", md: "none" } }}>
-          <Typography variant="h2" sx={{ fontSize: 30, color: tokens.ink, mb: 2 }}>{title}</Typography>
-          <Typography variant="body1" sx={{ color: tokens.muted, mb: 4 }}>{subtitle}</Typography>
-          <Box>
+          <Box sx={{ display: "flex", flexDirection: "column", gap: { xs: 0, md: 10 } }}>
             {steps.map((s, i) => {
               const last = i === steps.length - 1
               return (
                 <Box key={s.label} component={motion.div}
+                  ref={(el: HTMLDivElement | null) => { refs.current[i] = el }} data-i={i}
                   initial={reduce ? false : { opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-8% 0px" }}
                   transition={{ duration: 0.4 }}
-                  sx={{ display: "grid", gridTemplateColumns: "34px 1fr", columnGap: 2 }}>
-                  {/* nodo + línea conectora */}
-                  <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+                  sx={{ scrollMarginTop: 100, display: { xs: "grid", md: "block" }, gridTemplateColumns: { xs: "34px 1fr" }, columnGap: 2 }}>
+                  {/* nodo + línea conectora, solo en móvil */}
+                  <Box sx={{ display: { xs: "flex", md: "none" }, flexDirection: "column", alignItems: "center" }}>
                     <Box sx={{ width: 34, height: 34, borderRadius: 999, border: `1.5px solid ${tokens.petrol}`, bgcolor: tokens.win, display: "grid", placeItems: "center", flexShrink: 0 }}>
                       <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, fontWeight: 700, color: tokens.petrol }}>0{i + 1}</Typography>
                     </Box>
                     {!last && <Box sx={{ flexGrow: 1, width: "2px", bgcolor: `${tokens.petrol}33`, mt: 0.5 }} />}
                   </Box>
-                  {/* contenido del paso */}
-                  <Box sx={{ pb: last ? 0 : 5 }}>
-                    <Typography variant="h3" component="h3" sx={{ fontFamily: fonts.serif, fontSize: 22, color: tokens.ink, mb: 0.5, mt: 0.25 }}>
+                  <Box sx={{ pb: { xs: last ? 0 : 5, md: 0 }, minWidth: 0 }}>
+                    <Typography variant="h3" sx={{ fontFamily: fonts.serif, fontSize: { xs: 22, md: 28 }, color: tokens.ink, mb: { xs: 0.5, md: 1 }, mt: { xs: 0.25, md: 0 } }}>
                       {s.title}{s.meta && <Box component="span" sx={{ color: tokens.muted, fontFamily: fonts.mono, fontSize: "0.6em", fontWeight: 400 }}> ({s.meta})</Box>}
                     </Typography>
-                    <Typography variant="body1" sx={{ color: tokens.body, mb: s.artifact ? 2.5 : 0 }}>{s.desc}</Typography>
+                    <Typography variant="body1" sx={{ color: tokens.body, mb: s.artifact ? { xs: 2.5, md: 3 } : 0, maxWidth: { md: 480 } }}>{s.desc}</Typography>
                     {s.artifact && <ArtifactWindow tag={s.tag} ratio="16 / 10">{s.artifact}</ArtifactWindow>}
                   </Box>
                 </Box>

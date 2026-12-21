@@ -469,7 +469,7 @@ export default function CrecimientoMuiCa({ faqs }: { faqs: CrecimientoFaqCa[] })
   return (
     <Box sx={{ bgcolor: tokens.paper, color: tokens.body, fontFamily: fonts.sans }}>
       <SiteHeader />
-      <Crumbs items={[{ label: "Serveis" }, { label: "Creixement ecommerce" }]} />
+      <Crumbs items={[{ label: "Creixement ecommerce" }]} />
       <Hero />
       <ParaQuien />
       <Incluye />

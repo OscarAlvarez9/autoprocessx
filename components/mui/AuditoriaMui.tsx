@@ -437,7 +437,7 @@ export default function AuditoriaMui() {
   return (
     <Box sx={{ bgcolor: tokens.paper, color: tokens.body, fontFamily: fonts.sans }}>
       <SiteHeader />
-      <Crumbs items={[{ label: "Servicios" }, { label: "Auditoría SEO/GEO" }]} />
+      <Crumbs items={[{ label: "Auditoría SEO/GEO" }]} />
       <Hero />
       <Documento />
       <QueAuditamos />

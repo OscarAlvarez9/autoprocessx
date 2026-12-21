@@ -21,7 +21,7 @@ export default function Breadcrumbs({ items, className = "" }: BreadcrumbsProps)
     const jsonLd = {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
-        itemListElement: trail.map((item, i) => ({
+        itemListElement: trail.filter((item, i) => item.href || i === trail.length - 1).map((item, i) => ({
             "@type": "ListItem",
             position: i + 1,
             name: item.label,

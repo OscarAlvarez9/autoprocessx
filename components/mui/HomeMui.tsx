@@ -211,9 +211,9 @@ function ServiceCard({ s, featured }: { s: Area; featured?: boolean }) {
   )
 }
 
-// Carrusel de las piezas sueltas SOLO en móvil: scroll-snap nativo, la card
+// Piezas sueltas: en móvil, carrusel con scroll-snap nativo; la card
 // siguiente asoma para invitar a deslizar, con indicadores de posición en pino.
-// En desktop no existe: allí se usa la fila de tres columnas.
+// Desde sm la misma pista se convierte en rejilla de columnas.
 function LooseCarousel({ items }: { items: React.ReactNode[] }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
@@ -225,27 +225,30 @@ function LooseCarousel({ items }: { items: React.ReactNode[] }) {
     setActive(Math.max(0, Math.min(items.length - 1, Math.round(el.scrollLeft / step))))
   }
   return (
-    <Box sx={{ display: { xs: "block", sm: "none" } }}>
+    <Box>
       <Box
         ref={trackRef}
         onScroll={onScroll}
         role="group"
         aria-label="Áreas de trabajo"
         sx={{
-          display: "flex", alignItems: "stretch", gap: 2, overflowX: "auto", overscrollBehaviorX: "contain",
-          scrollSnapType: "x mandatory", scrollPaddingLeft: "24px",
+          // Móvil: fila deslizable con scroll-snap. Desde sm: rejilla de columnas
+          // con las mismas tarjetas (una sola vez en el HTML).
+          display: { xs: "flex", sm: "grid" }, gridTemplateColumns: { sm: "1fr 1fr", md: "1fr 1fr 1fr" },
+          alignItems: "stretch", gap: { xs: 2, sm: 2.5 }, overflowX: { xs: "auto", sm: "visible" }, overscrollBehaviorX: "contain",
+          scrollSnapType: { xs: "x mandatory", sm: "none" }, scrollPaddingLeft: "24px",
           // pt compensado con mt: el track recorta en vertical (overflow-x auto
           // implica clip en Y) y el translateY(-4px) del tap cortaba el borde
           // superior de la card. Con 8px de aire la elevación queda dentro.
-          mx: -3, px: 3, pb: 1, pt: 1, mt: -1,
+          mx: { xs: -3, sm: 0 }, px: { xs: 3, sm: 0 }, pb: { xs: 1, sm: 0 }, pt: { xs: 1, sm: 0 }, mt: { xs: -1, sm: 0 },
           WebkitOverflowScrolling: "touch", scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" },
         }}
       >
         {items.map((it, i) => (
-          <Box key={i} data-card sx={{ flex: "0 0 84%", scrollSnapAlign: "start" }}>{it}</Box>
+          <Box key={i} data-card sx={{ flex: { xs: "0 0 84%" }, minWidth: 0, scrollSnapAlign: "start" }}>{it}</Box>
         ))}
       </Box>
-      <Stack direction="row" spacing={0.75} sx={{ justifyContent: "center", mt: 1.5 }} aria-hidden>
+      <Stack direction="row" spacing={0.75} sx={{ display: { xs: "flex", sm: "none" }, justifyContent: "center", mt: 1.5 }} aria-hidden>
         {items.map((_, i) => (
           <Box key={i} sx={{ height: 6, width: i === active ? 18 : 6, borderRadius: 999, bgcolor: i === active ? tokens.petrol : `${tokens.petrol}33`, transition: "width .25s, background-color .25s" }} />
         ))}
@@ -271,7 +274,7 @@ function Areas() {
           </Box>
         </Reveal>
         <Stack spacing={2.5}>
-          {/* Móvil: carrusel snap con las tres áreas. */}
+          {/* Carrusel en móvil, columnas desde sm: un solo juego de tarjetas. */}
           <Reveal>
             <LooseCarousel items={[
               <ServiceCard key="vis" s={vis} />,
@@ -279,12 +282,6 @@ function Areas() {
               <ServiceCard key="cat" s={cat} />,
             ]} />
           </Reveal>
-          {/* Desktop: fila de tres columnas. */}
-          <Box sx={{ display: { xs: "none", sm: "grid" }, gridTemplateColumns: { sm: "1fr 1fr", md: "1fr 1fr 1fr" }, gap: 2.5 }}>
-            <Reveal delay={0.06}><ServiceCard s={vis} /></Reveal>
-            <Reveal delay={0.12}><ServiceCard s={conv} /></Reveal>
-            <Reveal delay={0.18}><ServiceCard s={cat} /></Reveal>
-          </Box>
           <Reveal delay={0.1}>
             <Typography variant="body2" sx={{ color: tokens.muted, maxWidth: 760, pt: 1 }}>
               Para implementar, uso lo que el problema pide:{" "}

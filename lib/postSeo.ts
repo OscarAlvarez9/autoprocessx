@@ -19,7 +19,12 @@ export const POST_SEO: Record<string, { title?: string; description?: string; h1
   "keyword-research-tienda-online": { title: "Keyword research ecommerce: cómo elegir qué posicionar" },
   "link-building-ecommerce": { title: "Link building ecommerce: cómo conseguir enlaces de calidad" },
   "paginacion-seo-ecommerce": { title: "Paginación SEO en ecommerce: scroll infinito y cargar más" },
-  "productos-agotados-seo": { title: "Productos agotados y SEO: qué hacer con cada ficha y URL" },
+  "productos-agotados-seo": {
+    title: "Productos agotados y SEO: qué hacer con cada ficha y URL",
+    description: "Productos agotados y SEO: cuándo mantener la URL, cuándo redirigir con 301, cuándo usar 410 y cómo evitar el soft 404 en tu tienda online, caso a caso.",
+  },
+  // El title de Contentful tenía 65 caracteres.
+  "que-es-un-chatbot": { title: "Qué es un chatbot y cómo funciona, con ejemplos de tiendas" },
   // n8n: precio y self-hosted atienden búsquedas distintas. El de precio ya no
   // dice "self-hosted" en el title, y el de self-hosted lleva su keyword.
   "n8n-precio": {

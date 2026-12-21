@@ -154,7 +154,7 @@ export default function AMedidaMui() {
   return (
     <Box sx={{ bgcolor: tokens.paper, color: tokens.body, fontFamily: fonts.sans }}>
       <SiteHeader />
-      <Crumbs items={[{ label: "Servicios" }, { label: "Plataformas a medida" }]} />
+      <Crumbs items={[{ label: "Plataformas a medida" }]} />
       <Hero />
       <Cuando />
       <RagDetalle />

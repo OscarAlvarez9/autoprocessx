@@ -241,7 +241,7 @@ export default function AutomatizacionMuiCa() {
   return (
     <Box sx={{ bgcolor: tokens.paper, color: tokens.body, fontFamily: fonts.sans }}>
       <SiteHeader />
-      <Crumbs items={[{ label: "Serveis" }, { label: "Automatització" }]} />
+      <Crumbs items={[{ label: "Automatització" }]} />
       <Hero />
       <Rail />
       <Horas />

@@ -3,9 +3,9 @@ import { i18nAlternates } from "@/lib/i18n"
 
 // Servicio continuo de crecimiento ecommerce, todo aplicado por SEOscar. El JSON-LD
 // (Service + FAQPage) vive en page.tsx junto a las FAQs que lo alimentan.
-const TITLE = "Crecimiento ecommerce: SEO y CRO aplicados en tu tienda | SEOscar"
+const TITLE = "Crecimiento ecommerce: SEO y CRO en tu tienda | SEOscar"
 const DESCRIPTION =
-  "Servicio mensual para tiendas Shopify y WooCommerce que ya venden: analizo tus datos, aplico yo los cambios de SEO, CRO y catálogo en la tienda y mido el resultado. Diagnóstico gratis."
+  "Servicio mensual para Shopify y WooCommerce: analizo tus datos, aplico yo los cambios de SEO, CRO y catálogo y mido el resultado. Sin permanencia."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

@@ -287,7 +287,7 @@ export default function GeoMuiCa() {
   return (
     <Box sx={{ bgcolor: tokens.paper, color: tokens.body, fontFamily: fonts.sans }}>
       <SiteHeader />
-      <Crumbs items={[{ label: "Serveis" }, { label: "Posicionament GEO" }]} />
+      <Crumbs items={[{ label: "Posicionament GEO" }]} />
       <Hero />
       <QueEsGeo />
       <QueReviso />

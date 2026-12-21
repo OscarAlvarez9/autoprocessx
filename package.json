@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/build-lastmod.mjs",
     "build": "next build --webpack",
+    "lastmod": "node scripts/build-lastmod.mjs",
     "start": "next start",
     "lint": "eslint"
   },

@@ -226,7 +226,7 @@ export default function AgenteMuiCa() {
   return (
     <Box sx={{ bgcolor: tokens.paper, color: tokens.body, fontFamily: fonts.sans }}>
       <SiteHeader />
-      <Crumbs items={[{ label: "Serveis" }, { label: "Agent de vendes IA" }]} />
+      <Crumbs items={[{ label: "Agent de vendes IA" }]} />
       <Hero />
       <Integraciones />
       <CosteDeNoTenerlo />

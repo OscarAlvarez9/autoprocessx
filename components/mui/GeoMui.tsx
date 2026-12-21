@@ -288,7 +288,7 @@ export default function GeoMui() {
   return (
     <Box sx={{ bgcolor: tokens.paper, color: tokens.body, fontFamily: fonts.sans }}>
       <SiteHeader />
-      <Crumbs items={[{ label: "Servicios" }, { label: "Posicionamiento GEO" }]} />
+      <Crumbs items={[{ label: "Posicionamiento GEO" }]} />
       <Hero />
       <QueEsGeo />
       <QueReviso />

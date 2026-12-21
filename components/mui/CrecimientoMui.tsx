@@ -472,7 +472,7 @@ export default function CrecimientoMui({ faqs }: { faqs: CrecimientoFaq[] }) {
   return (
     <Box sx={{ bgcolor: tokens.paper, color: tokens.body, fontFamily: fonts.sans }}>
       <SiteHeader />
-      <Crumbs items={[{ label: "Servicios" }, { label: "Crecimiento ecommerce" }]} />
+      <Crumbs items={[{ label: "Crecimiento ecommerce" }]} />
       <Hero />
       <ParaQuien />
       <Incluye />

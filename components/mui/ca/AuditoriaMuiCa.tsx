@@ -423,7 +423,7 @@ export default function AuditoriaMuiCa() {
   return (
     <Box sx={{ bgcolor: tokens.paper, color: tokens.body, fontFamily: fonts.sans }}>
       <SiteHeader />
-      <Crumbs items={[{ label: "Serveis" }, { label: "Auditoria SEO/GEO" }]} />
+      <Crumbs items={[{ label: "Auditoria SEO/GEO" }]} />
       <Hero />
       <Documento />
       <QueAuditamos />

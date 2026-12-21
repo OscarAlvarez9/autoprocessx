@@ -579,7 +579,7 @@ export default function GestionProductosMuiCa() {
   return (
     <Box sx={{ bgcolor: tokens.paper, color: tokens.body, fontFamily: fonts.sans }}>
       <SiteHeader />
-      <Crumbs items={[{ label: "Serveis" }, { label: "Automatització", href: "/servicios/automatizaciones" }, { label: "Gestió de productes" }]} />
+      <Crumbs items={[{ label: "Automatització", href: "/servicios/automatizaciones" }, { label: "Gestió de productes" }]} />
       <Hero />
       <Reparto />
       <Modulos />

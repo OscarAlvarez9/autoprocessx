@@ -241,7 +241,7 @@ export default function AutomatizacionMui() {
   return (
     <Box sx={{ bgcolor: tokens.paper, color: tokens.body, fontFamily: fonts.sans }}>
       <SiteHeader />
-      <Crumbs items={[{ label: "Servicios" }, { label: "Automatización" }]} />
+      <Crumbs items={[{ label: "Automatización" }]} />
       <Hero />
       <Rail />
       <Horas />

@@ -580,7 +580,7 @@ export default function GestionProductosMui() {
   return (
     <Box sx={{ bgcolor: tokens.paper, color: tokens.body, fontFamily: fonts.sans }}>
       <SiteHeader />
-      <Crumbs items={[{ label: "Servicios" }, { label: "Automatización", href: "/servicios/automatizaciones" }, { label: "Gestión de productos" }]} />
+      <Crumbs items={[{ label: "Automatización", href: "/servicios/automatizaciones" }, { label: "Gestión de productos" }]} />
       <Hero />
       <Reparto />
       <Modulos />

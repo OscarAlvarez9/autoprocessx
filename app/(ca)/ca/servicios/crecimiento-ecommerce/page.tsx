@@ -6,9 +6,9 @@ import { ORG_ID, SITE_URL } from "@/lib/seo"
 import { i18nAlternates } from "@/lib/i18n"
 
 // Servei continu de creixement ecommerce, tot aplicat per SEOscar.
-const TITLE = "Creixement ecommerce: SEO i CRO aplicats a la teva botiga | SEOscar"
+const TITLE = "Creixement ecommerce: SEO i CRO a la teva botiga | SEOscar"
 const DESCRIPTION =
-  "Servei mensual per a botigues Shopify i WooCommerce que ja venen: analitzo les teves dades, aplico jo els canvis de SEO, CRO i catàleg a la botiga i mesuro el resultat. Diagnòstic gratuït."
+  "Servei mensual per a Shopify i WooCommerce: analitzo les dades, aplico jo els canvis de SEO, CRO i catàleg i mesuro el resultat. Sense permanència."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

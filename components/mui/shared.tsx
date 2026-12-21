@@ -277,8 +277,10 @@ export function ServiceHero({ title, sub, specs, note, artifact }: {
     <Box component="section" sx={{ position: "relative", overflow: "hidden", borderBottom: `1px solid ${tokens.lineSoft}` }}>
       <Blueprint />
       <Container sx={{ position: "relative", zIndex: 1, pt: { xs: 5, md: 6 }, pb: { xs: 7, md: 9 } }}>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 1.12fr) minmax(0, 1fr)" }, gap: { xs: 4.5, md: 6 }, alignItems: "center" }}>
-          <Box sx={{ minWidth: 0 }}>
+        {/* Una sola ficha técnica en el HTML: en móvil va después del artefacto
+            por orden natural; en escritorio la rejilla la sube bajo el texto. */}
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 1.12fr) minmax(0, 1fr)" }, gridTemplateRows: { md: "auto auto" }, columnGap: { md: 6 }, rowGap: { xs: 4.5, md: 0 } }}>
+          <Box sx={{ minWidth: 0, gridColumn: { md: 1 }, gridRow: { md: 1 }, alignSelf: { md: "end" } }}>
             <HeroReveal>
               <Typography variant="h1" sx={{ fontSize: { xs: 32, sm: 42, md: 44, lg: 50 }, lineHeight: 1.08, letterSpacing: "-0.022em", color: tokens.ink, mb: { xs: 2.5, md: 3 }, textWrap: "balance" }}>
                 {title}
@@ -290,30 +292,24 @@ export function ServiceHero({ title, sub, specs, note, artifact }: {
                 <PrimaryCTA />
               </Box>
             </Reveal>
+          </Box>
+          <Box sx={{ minWidth: 0, gridColumn: { md: 2 }, gridRow: { md: "1 / span 2" }, alignSelf: { md: "center" } }}>
+            <Reveal delay={0.16}>
+              <Box sx={{ minWidth: 0 }}>{artifact}</Box>
+            </Reveal>
+          </Box>
+          <Box sx={{ minWidth: 0, gridColumn: { md: 1 }, gridRow: { md: 2 }, alignSelf: { md: "start" } }}>
             <Reveal delay={0.12}>
-              <Box component="dl" sx={{ display: { xs: "none", md: "block" }, m: 0, mt: 4.5, borderTop: `1px solid ${tokens.line}`, maxWidth: 540 }}>
-                {specs.map(([k, v]) => (
-                  <Box key={k} sx={{ display: "grid", gridTemplateColumns: "92px minmax(0, 1fr)", gap: 2, py: 1.1, borderBottom: `1px solid ${tokens.lineSoft}` }}>
-                    <Typography component="dt" sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, pt: 0.35 }}>{k}</Typography>
-                    <Typography component="dd" sx={{ m: 0, fontSize: 14, fontWeight: 600, color: tokens.ink }}>{v}</Typography>
+              <Box component="dl" sx={{ m: 0, mt: { md: 4.5 }, borderTop: { md: `1px solid ${tokens.line}` }, maxWidth: { md: 540 } }}>
+                {specs.map(([k, v], i) => (
+                  <Box key={k} sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "92px minmax(0, 1fr)" }, gap: { xs: 0.4, md: 2 }, py: { xs: 1.5, md: 1.1 }, borderTop: { xs: i === 0 ? "none" : `1px solid ${tokens.lineSoft}`, md: "none" }, borderBottom: { md: `1px solid ${tokens.lineSoft}` } }}>
+                    <Typography component="dt" sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, pt: { md: 0.35 } }}>{k}</Typography>
+                    <Typography component="dd" sx={{ m: 0, fontSize: { xs: 14.5, md: 14 }, fontWeight: 600, color: tokens.ink }}>{v}</Typography>
                   </Box>
                 ))}
               </Box>
-              <Typography sx={{ display: { xs: "none", md: "block" }, fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, mt: 1.75, maxWidth: 540 }}>{note}</Typography>
+              <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, mt: { xs: 2, md: 1.75 }, maxWidth: 540 }}>{note}</Typography>
             </Reveal>
-          </Box>
-          <Reveal delay={0.16}>
-            <Box sx={{ minWidth: 0 }}>{artifact}</Box>
-          </Reveal>
-          {/* móvil: la ficha técnica va después del artefacto */}
-          <Box sx={{ display: { xs: "block", md: "none" } }}>
-            {specs.map(([k, v], i) => (
-              <Box key={k} sx={{ py: 1.5, borderTop: i === 0 ? "none" : `1px solid ${tokens.lineSoft}` }}>
-                <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, mb: 0.4 }}>{k}</Typography>
-                <Typography sx={{ fontSize: 14.5, fontWeight: 600, color: tokens.ink }}>{v}</Typography>
-              </Box>
-            ))}
-            <Typography sx={{ fontFamily: fonts.mono, fontSize: 11, color: tokens.muted, mt: 2 }}>{note}</Typography>
           </Box>
         </Box>
       </Container>
@@ -330,7 +326,9 @@ export function Crumbs({ items }: { items: { label: string; href?: string }[] })
   const schema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: trail.map((c, i) => ({
+    // Google exige "item" en todos los eslabones salvo el último: un eslabón
+    // intermedio sin enlace se queda fuera de los datos estructurados.
+    itemListElement: trail.filter((c, i) => c.href || i === trail.length - 1).map((c, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: c.label,
