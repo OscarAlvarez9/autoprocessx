@@ -8,7 +8,7 @@ import { AGENTE_FAQS_CA } from "@/lib/serviciosFaqsCa"
 
 const TITLE = "Chatbot de vendes per a ecommerce i WhatsApp 24/7 | SEOscar"
 const DESCRIPTION =
-  "Chatbot per a la teva botiga i WhatsApp que respon amb el teu catàleg real: no s'inventa preus ni estoc, recomana producte i acompanya al checkout 24/7."
+  "Chatbot amb IA per a la teva botiga i WhatsApp que respon amb el teu catàleg real: no s'inventa preus ni estoc, recomana producte i acompanya al checkout 24/7."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

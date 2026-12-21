@@ -7,7 +7,7 @@ import { ORG_ID, SITE_URL } from "@/lib/seo"
 
 const TITLE = "Consultor SEO en Granollers: más clientes locales en Google"
 const DESCRIPTION =
-  "Consultor SEO en Granollers: posiciono tu negocio en Google, en el mapa y en ChatGPT, con un plan priorizado y trato directo. Diagnóstico gratis."
+  "Consultor SEO en Granollers: posiciono tu negocio en Google, en el mapa y en ChatGPT, con un plan priorizado por impacto y trato directo. Diagnóstico gratuito."
 const URL = `${SITE_URL}/consultor-seo-granollers`
 
 // Publicada el 14-oct-2026 con el visto bueno de Óscar.

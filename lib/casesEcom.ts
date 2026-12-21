@@ -338,15 +338,22 @@ export function caseTitle(caso: Caso, locale: Locale = "es"): string {
  * usando el resumen.
  */
 export const CASE_DESCRIPTIONS: Record<string, string> = {
-  "farmacia-garcia-del-cerro": "Tienda Shopify hecha desde cero que hoy vende de forma independiente gracias a la estrategia SEO, el calendario editorial y el seguimiento en Search Console.",
-  "marea-es": "WooCommerce de relojes y joyería: estrategia SEO de venta y un catálogo de 2.293 referencias que llega solo del proveedor a la tienda con n8n.",
-  "opoai-plataforma-estudio-oposiciones": "SaaS de oposiciones de Justicia con tutor jurídico que cita el BOE, y la estrategia de contenido y GEO para que deje de depender de su propia marca.",
-  "quad-studios": "SEO local para Quad Studios: creación y optimización avanzada de su ficha de Google Business Profile para captar clientes de su zona.",
-  "growmybiss": "Web completa, arquitectura y estrategia SEO para posicionar a GrowMyBiss en búsquedas de IA y Growth Marketing.",
-  "regalalo-io": "Digitalización y lanzamiento de un recomendador de regalos basado en IA, con estrategia de pre-lanzamiento y posicionamiento desde el primer día.",
-  "totfinestra": "Web de ventanas de aluminio a medida diseñada para captar y cualificar solicitudes de presupuesto.",
-  "clinica-de-la-ansiedad": "Primera en Google en psicoanálisis en Mataró y el Maresme y en la respuesta con IA. Web nueva, SEO local, ficha de Google y medición de reservas.",
-  "clinica-de-la-ansiedad-blog-automatizado": "Workflow en n8n que lleva cada fila del calendario editorial a Contentful con imagen, SEO y autor, y deja el texto listo para revisión antes de publicar.",
+  "marea-es": "WooCommerce de relojes y joyería: estrategia SEO de venta, filtros que por fin funcionan y 2.293 referencias que llegan solas del proveedor a la tienda con n8n.",
+  "farmacia-garcia-del-cerro": "Tienda en Shopify hecha desde cero que hoy vende de forma independiente gracias a la estrategia SEO, el calendario editorial y el seguimiento en Search Console.",
+  "totfinestra": "Web de ventanas de aluminio a medida diseñada para captar y cualificar solicitudes de presupuesto, con SEO local de proximidad sobre una base rápida y medible.",
+  "pelican-catchy-infraestructura-ia": "Arquitectura multi-agente en n8n que automatiza 8 procesos de marketing en paralelo: estrategia, SEO, publicación, tareas y reporting. 187 nodos en producción.",
+  "clinica-de-la-ansiedad-blog-automatizado": "Workflow en n8n que lleva cada fila del calendario editorial a Contentful con imagen, SEO, FAQs y autor, y deja el texto listo para revisión antes de publicar.",
+  "seoscar-os-plataforma-propia": "Plataforma propia que cubre todo el ciclo de un consultor SEO independiente, con rastreador, CRM y facturación, y sustituye ocho suscripciones de 521 $ al mes.",
+  "opoai-plataforma-estudio-oposiciones": "Plataforma SaaS de oposiciones de Justicia con tutor jurídico que cita el BOE, y la estrategia de contenido y GEO para que deje de depender de su propia marca.",
+  "clinica-de-la-ansiedad": "Primera en Google en psicoanálisis en Mataró y el Maresme, y en la respuesta con IA. Web nueva, SEO local, ficha de Google completa y medición de cada reserva.",
+  "regalalo-io": "Digitalización y lanzamiento de Regalalo.io, recomendador de regalos con Gemini AI entrenado en local, estrategia de pre-lanzamiento y SEO desde el primer día.",
+  "peritando-es": "Rediseño estructural y estrategia de contenidos para maximizar el CTR y el posicionamiento orgánico en el sector pericial, con una landing por tipo de peritaje.",
+  "quad-studios": "SEO local para Quad Studios: creación y optimización avanzada de su ficha de Google Business, con reseñas y fotos del estudio, para captar clientes de su zona.",
+  "bebubbleibiza": "Estrategia de SEO local para captar clientes de alto nivel en Ibiza con su Google Business Profile, reseñas de clientes VIP y publicaciones según la temporada.",
+  "salvador-mendoza": "Potenciando la marca personal y la captación de leads con SEO local y autoridad de contenidos, una ficha de Google Business optimizada y un sistema de reseñas.",
+  "growmybiss": "Web completa, arquitectura y estrategia SEO para posicionar a GrowMyBiss en búsquedas sobre IA y Growth Marketing, con silos temáticos y clusters de contenido.",
+  "controltemp": "Refactorización web completa y estrategia de contenido enfocada a servicios industriales específicos para la captación B2B en España, Portugal y Latinoamérica.",
+  "dimonte-homelift": "Estrategia completa de contenido SEO y arquitectura web para posicionar ascensores domésticos de gama alta, con un recorrido hasta la solicitud de presupuesto.",
 }
 
 /** Meta description de una ficha: la escrita a mano, y si no, el resumen. */

@@ -7,7 +7,7 @@ import { i18nAlternates } from "@/lib/i18n"
 import { WOO_FAQS_CA } from "@/lib/wooFaqs"
 
 const TITLE = "Agència WooCommerce: SEO, rendiment i catàleg | SEOscar"
-const DESCRIPTION = "Consultor WooCommerce i SEO WordPress que implementa: SEO tècnic, velocitat, integració amb ERP i catàleg sobre el teu WordPress. Barcelona i tot Espanya."
+const DESCRIPTION = "Consultor WooCommerce i SEO WordPress que implementa: SEO tècnic, velocitat, integració amb ERP i catàleg sobre el teu propi WordPress. Barcelona i tot Espanya."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

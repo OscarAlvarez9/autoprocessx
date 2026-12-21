@@ -3,7 +3,7 @@ import { SITE_URL, i18nAlternates } from "@/lib/i18n"
 
 const TITLE = "Automatització i gestió de catàleg WooCommerce | SEOscar"
 const DESCRIPTION =
-  "Automatització de catàleg a WooCommerce: alta des del full del proveïdor, fotos per EAN, categories, estoc i SEO. El teu equip només revisa i aprova."
+  "Automatització de catàleg a WooCommerce: alta des del full del proveïdor, fotos per EAN, categories, variants, estoc i SEO. El teu equip només revisa i aprova."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

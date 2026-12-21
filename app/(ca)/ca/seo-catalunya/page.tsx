@@ -7,7 +7,7 @@ import { i18nAlternates } from "@/lib/i18n"
 
 const TITLE = "Consultor SEO a Catalunya: SEO local i ecommerce | SEOscar"
 const DESCRIPTION =
-  "Consultor SEO a Catalunya per a negocis locals i botigues en línia: posicionament a Google, al mapa i a ChatGPT, amb dades. Diagnòstic gratuït."
+  "Consultor SEO a Catalunya per a negocis locals i botigues en línia: posicionament web a Google, al mapa i a ChatGPT, sense cap intermediari. Diagnòstic gratuït."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

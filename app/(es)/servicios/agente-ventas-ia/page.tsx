@@ -8,13 +8,13 @@ import { ORG_ID, SITE_URL } from "@/lib/seo"
 export const metadata: Metadata = {
   title: { absolute: "Chatbot de ventas para ecommerce y WhatsApp 24/7 | SEOscar" },
   description:
-    "Chatbot para tu tienda online y WhatsApp que responde con tu catálogo real: no inventa precios ni stock, recomienda producto y acompaña al checkout 24/7.",
+    "Chatbot con IA para tu tienda online y WhatsApp que responde con tu catálogo real: no inventa precios ni stock, recomienda producto y acompaña al checkout 24/7.",
   keywords: ["agente de ventas IA", "chatbot ecommerce", "asistente de ventas IA", "chatbot WhatsApp tienda", "IA para ecommerce", "RAG catálogo", "agente IA Shopify WooCommerce"],
   openGraph: {
             images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SEOscar, agencia de ecommerce en Barcelona" }],
     title: "Chatbot de ventas para ecommerce y WhatsApp 24/7 | SEOscar",
     description:
-      "Chatbot para tu tienda online y WhatsApp que responde con tu catálogo real: no inventa precios ni stock, recomienda producto y acompaña al checkout 24/7.",
+      "Chatbot con IA para tu tienda online y WhatsApp que responde con tu catálogo real: no inventa precios ni stock, recomienda producto y acompaña al checkout 24/7.",
     type: "website",
     locale: "es_ES",
     url: `${SITE_URL}/servicios/agente-ventas-ia`,

@@ -3,7 +3,7 @@ import { i18nAlternates } from "@/lib/i18n"
 
 const TITLE = "Casos de éxito ecommerce: SEO, CRO y catálogo | SEOscar"
 const DESCRIPTION =
-  "Casos de éxito ecommerce en WooCommerce y Shopify: el problema de partida, lo que hice y el resultado. Además, automatización, IA y SEO local y B2B."
+  "Casos de éxito ecommerce en WooCommerce y Shopify: el problema de partida, lo que hice y el resultado. Además, automatización, IA y SEO de negocio local y B2B."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

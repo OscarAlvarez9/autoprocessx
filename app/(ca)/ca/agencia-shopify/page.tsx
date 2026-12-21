@@ -6,7 +6,7 @@ import { ORG_ID, SITE_URL } from "@/lib/seo"
 import { i18nAlternates } from "@/lib/i18n"
 
 const TITLE = "Agència Shopify a Barcelona: SEO, CRO i catàleg | SEOscar"
-const DESCRIPTION = "Agència Shopify a Barcelona: SEO tècnic, CRO i catàleg automatitzat sobre la teva botiga, sense migrar. Reunions en persona i en remot a tot Espanya."
+const DESCRIPTION = "Agència Shopify a Barcelona: SEO tècnic, velocitat, CRO i catàleg automatitzat sobre la teva botiga, sense migrar. Reunions en persona i en remot a tot Espanya."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

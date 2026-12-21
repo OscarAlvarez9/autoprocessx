@@ -5,7 +5,7 @@ import { i18nAlternates } from "@/lib/i18n"
 // (Service + FAQPage) vive en page.tsx junto a las FAQs que lo alimentan.
 const TITLE = "Crecimiento ecommerce: SEO y CRO en tu tienda | SEOscar"
 const DESCRIPTION =
-  "Servicio mensual para Shopify y WooCommerce: analizo tus datos, aplico yo los cambios de SEO, CRO y catálogo y mido el resultado. Sin permanencia."
+  "Servicio mensual para Shopify y WooCommerce: analizo tus datos, aplico yo los cambios de SEO, CRO y catálogo en tu tienda y mido el resultado. Sin permanencia."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

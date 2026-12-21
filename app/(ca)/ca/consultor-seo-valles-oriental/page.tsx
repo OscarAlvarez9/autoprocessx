@@ -7,7 +7,7 @@ import { ORG_ID, SITE_URL } from "@/lib/seo"
 
 const TITLE = "Consultor SEO al Vallès Oriental: Granollers i la comarca"
 const DESCRIPTION =
-  "Consultor SEO per a negocis del Vallès Oriental: Mollet, Sant Celoni, Cardedeu, la Garriga i tota la comarca, a Google, al mapa i a ChatGPT."
+  "Consultor SEO per a negocis del Vallès Oriental: Mollet, Sant Celoni, Cardedeu, la Garriga i tota la comarca, a Google, al mapa i a ChatGPT, amb tracte directe."
 const URL = `${SITE_URL}/ca/consultor-seo-valles-oriental`
 
 export const metadata: Metadata = {

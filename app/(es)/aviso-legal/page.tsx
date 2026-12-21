@@ -4,7 +4,7 @@ import LegalShell from "@/components/LegalShell"
 
 export const metadata: Metadata = {
     title: { absolute: "Aviso legal y condiciones de uso del sitio web | SEOscar" },
-    description: "Aviso legal de SEOscar: titularidad del sitio web, condiciones de uso, propiedad intelectual y legislación aplicable conforme a la LSSI-CE española vigente.",
+    description: "Aviso legal de SEOscar: titularidad de la web, condiciones de uso, propiedad intelectual, responsabilidad y legislación aplicable conforme a la LSSI-CE vigente.",
     alternates: i18nAlternates("/aviso-legal", "es"),
     robots: { index: true, follow: true },
 }

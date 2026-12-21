@@ -7,7 +7,7 @@ import { ORG_ID, SITE_URL } from "@/lib/seo"
 
 const TITLE = "Consultor SEO en Premià de Mar: SEO local y web | SEOscar"
 const DESCRIPTION =
-  "Consultor SEO en Premià de Mar, desde el Maresme: posiciono negocios del Maresme en Google, en el mapa y en ChatGPT, con trato directo. Diagnóstico gratis."
+  "Consultor SEO en Premià de Mar: SEO local y web para negocios del Maresme en Google, en el mapa y en ChatGPT, con trato directo. Diagnóstico gratis en 24-48 h."
 const URL = `${SITE_URL}/consultor-seo-premia-de-mar`
 
 // Publicada el 14-oct-2026 con el visto bueno de Óscar.

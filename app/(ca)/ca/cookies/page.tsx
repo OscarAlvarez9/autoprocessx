@@ -6,7 +6,7 @@ import CookiePreferencesButton from "@/components/CookiePreferencesButton"
 
 export const metadata: Metadata = {
     title: { absolute: "Política de galetes: quines faig servir i com gestionar-les" },
-    description: "Quines galetes fa servir el web de SEOscar i per a què, i com acceptar-les, rebutjar-les o retirar el consentiment quan vulguis des del navegador.",
+    description: "Quines galetes tècniques i analítiques fa servir el web de SEOscar, amb quina finalitat i com acceptar-les, rebutjar-les o retirar el consentiment quan vulguis.",
     alternates: i18nAlternates("/cookies", "ca"),
     robots: { index: true, follow: true },
 }

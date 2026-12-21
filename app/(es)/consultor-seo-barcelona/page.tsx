@@ -7,7 +7,7 @@ import { ORG_ID, SITE_URL } from "@/lib/seo"
 
 const TITLE = "Consultor SEO en Barcelona: más clientes en Google | SEOscar"
 const DESCRIPTION =
-  "Consultor SEO en Barcelona: posiciono tu web en Google y en ChatGPT. Hablas con quien hace el trabajo y decides con datos reales. Diagnóstico gratis."
+  "Consultor SEO en Barcelona: posiciono tu web en Google y en ChatGPT. Hablas siempre con quien hace el trabajo y decides tú con datos reales. Diagnóstico gratis."
 const URL = `${SITE_URL}/consultor-seo-barcelona`
 
 // Publicada el 14-oct-2026 con el visto bueno de Óscar.

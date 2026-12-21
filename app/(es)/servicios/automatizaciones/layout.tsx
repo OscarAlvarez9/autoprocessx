@@ -45,12 +45,12 @@ const serviceSchema = {
 
 export const metadata: Metadata = {
   title: { absolute: "Automatización ecommerce con n8n: pedidos y stock | SEOscar" },
-  description: "Audito tus procesos con business intelligence, detecto los flujos que fallan y automatizo pedidos, stock y reporting con n8n y código propio. Self-hosted.",
+  description: "Audito tus procesos con business intelligence, detecto los flujos que no funcionan y automatizo pedidos, stock y reporting con n8n y código propio. Self-hosted.",
   keywords: ["automatización ecommerce", "automatización de procesos", "n8n automatización", "automatizar pedidos tienda online", "sincronización de stock", "workflow automation Barcelona", "automatizar tareas repetitivas", "n8n self-hosted"],
   openGraph: {
             images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SEOscar, agencia de ecommerce en Barcelona" }],
     title: "Automatización ecommerce con n8n: pedidos y stock | SEOscar",
-    description: "Audito tus procesos con business intelligence, detecto los flujos que fallan y automatizo pedidos, stock y reporting con n8n y código propio. Self-hosted.",
+    description: "Audito tus procesos con business intelligence, detecto los flujos que no funcionan y automatizo pedidos, stock y reporting con n8n y código propio. Self-hosted.",
     type: "website",
     locale: "es_ES",
     url: "https://www.seoscar.com/servicios/automatizaciones",

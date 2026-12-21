@@ -5,7 +5,7 @@ import LegalShell from "@/components/LegalShell"
 
 export const metadata: Metadata = {
     title: { absolute: "Política de privacidad y protección de datos personales" },
-    description: "Cómo tratamos tus datos en SEOscar: finalidad, base legal, plazos de conservación y tus derechos de acceso, conforme al RGPD y a la LOPDGDD española vigente.",
+    description: "Cómo tratamos tus datos en SEOscar: finalidad, base legal, conservación, destinatarios y tus derechos de acceso, conforme al RGPD y la LOPDGDD española vigente.",
     alternates: i18nAlternates("/privacidad", "es"),
     robots: { index: true, follow: true },
 }

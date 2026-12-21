@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { i18nAlternates } from "@/lib/i18n"
 
 const TITLE = "Agencia Shopify en Barcelona: SEO, CRO y catálogo | SEOscar"
-const DESCRIPTION = "Agencia Shopify en Barcelona: SEO técnico, CRO y catálogo automatizado sobre tu tienda, sin migrar. Reuniones en persona y remoto en toda España."
+const DESCRIPTION = "Agencia Shopify en Barcelona: SEO técnico, velocidad, CRO y catálogo automatizado sobre tu tienda, sin migrar. Reuniones en persona y en remoto en toda España."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

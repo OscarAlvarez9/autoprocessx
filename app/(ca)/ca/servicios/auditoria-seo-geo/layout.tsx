@@ -3,7 +3,7 @@ import { SITE_URL, i18nAlternates } from "@/lib/i18n"
 
 const TITLE = "Auditoria SEO per a ecommerce: SEO, GEO i CRO | SEOscar"
 const DESCRIPTION =
-  "Auditoria SEO tècnica, GEO i CRO de la teva botiga: pla prioritzat per impacte en vendes i sessió de lliurament en directe. Preu tancat abans de començar."
+  "Auditoria SEO tècnica, GEO i CRO de la teva botiga: un pla prioritzat per impacte en vendes, amb sessió de lliurament en directe. Preu tancat abans de començar."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

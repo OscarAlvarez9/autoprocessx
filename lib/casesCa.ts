@@ -299,15 +299,22 @@ export const CASE_TITLES_CA: Record<string, string> = {
   "clinica-de-la-ansiedad-blog-automatizado": "Clínica de la Ansiedad: del calendari a Contentful amb n8n",
 }
 
-/** Meta description de cada ficha en catalán (≤ 155 caracteres). */
+/** Meta description de cada ficha en catalán (159-160 caracteres, como en castellano). */
 export const CASE_DESCRIPTIONS_CA: Record<string, string> = {
-  "farmacia-garcia-del-cerro": "Botiga Shopify feta des de zero que avui ven de manera independent gràcies a l'estratègia SEO, el calendari editorial i el seguiment a Search Console.",
-  "marea-es": "WooCommerce de rellotges i joieria: estratègia SEO de venda i un catàleg de 2.293 referències que arriba sol del proveïdor a la botiga amb n8n.",
-  "opoai-plataforma-estudio-oposiciones": "SaaS d'oposicions de Justícia amb tutor jurídic que cita el BOE, i l'estratègia de contingut i GEO perquè deixi de dependre de la seva marca.",
-  "quad-studios": "SEO local per a Quad Studios: creació i optimització avançada de la fitxa de Google Business Profile per captar clients de la seva zona.",
-  "growmybiss": "Web completa, arquitectura i estratègia SEO per posicionar GrowMyBiss en cerques d'IA i Growth Marketing.",
-  "regalalo-io": "Digitalització i llançament d'un recomanador de regals basat en IA, amb estratègia de prellançament i posicionament des del primer dia.",
-  "totfinestra": "Web de finestres d'alumini a mida dissenyada per captar i qualificar sol·licituds de pressupost.",
-  "clinica-de-la-ansiedad": "Primera a Google en psicoanàlisi a Mataró i al Maresme i a la resposta amb IA. Web nova, SEO local, fitxa de Google i mesura de reserves.",
-  "clinica-de-la-ansiedad-blog-automatizado": "Workflow a n8n que porta cada fila del calendari editorial a Contentful amb imatge, SEO i autor, i deixa el text a punt per revisar abans de publicar.",
+  "marea-es": "WooCommerce de rellotges i joies: estratègia SEO de venda, filtres que per fi funcionen i 2.293 referències que arriben soles del proveïdor a la botiga amb n8n.",
+  "farmacia-garcia-del-cerro": "Botiga a Shopify feta des de zero que avui ven de manera independent gràcies a l'estratègia SEO, el calendari editorial i el seguiment continu a Search Console.",
+  "totfinestra": "Web de finestres d'alumini a mida dissenyada per captar i qualificar sol·licituds de pressupost, amb SEO local de proximitat sobre una base ràpida i mesurable.",
+  "pelican-catchy-infraestructura-ia": "Arquitectura multiagent a n8n que automatitza 8 processos de màrqueting en paral·lel: estratègia, SEO, publicació, tasques i reporting. 187 nodes en producció.",
+  "clinica-de-la-ansiedad-blog-automatizado": "Workflow a n8n que porta cada fila del calendari editorial a Contentful amb imatge, SEO, FAQ i autor, i deixa el text a punt per a la revisió abans de publicar.",
+  "seoscar-os-plataforma-propia": "Plataforma pròpia que cobreix tot el cicle d'un consultor SEO independent, amb rastrejador, CRM i facturació, i substitueix vuit subscripcions de 521 $ al mes.",
+  "opoai-plataforma-estudio-oposiciones": "Plataforma SaaS d'oposicions de Justícia amb tutor jurídic que cita el BOE, i l'estratègia de contingut i GEO perquè deixi de dependre de la seva pròpia marca.",
+  "clinica-de-la-ansiedad": "Primera a Google en psicoanàlisi a Mataró i al Maresme, i també a la resposta de la IA. Web nova, SEO local, fitxa de Google completa i mesura de cada reserva.",
+  "regalalo-io": "Digitalització i llançament de Regalalo.io, un recomanador de regals amb Gemini AI entrenat en local, amb estratègia de prellançament i SEO des del primer dia.",
+  "peritando-es": "Redisseny estructural i estratègia de continguts per maximitzar el CTR i el posicionament orgànic en el sector pericial, amb una landing per tipus de peritatge.",
+  "quad-studios": "SEO local per a Quad Studios: creació i optimització avançada de la fitxa de Google Business, amb ressenyes i fotos de l'estudi, per captar clients de la zona.",
+  "bebubbleibiza": "Estratègia de SEO local per captar clients d'alt nivell a Eivissa amb Google Business Profile, ressenyes de clients VIP i publicacions adaptades a la temporada.",
+  "salvador-mendoza": "Potenciant la marca personal i la captació de leads amb SEO local i autoritat de continguts, una fitxa de Google Business optimitzada i un sistema de ressenyes.",
+  "growmybiss": "Web completa, arquitectura i estratègia SEO per posicionar GrowMyBiss a les cerques sobre IA i Growth Marketing, amb sitges temàtiques i clústers de continguts.",
+  "controltemp": "Refactorització web completa i estratègia de continguts enfocada als serveis industrials específics per a la captació B2B a Espanya, Portugal i Llatinoamèrica.",
+  "dimonte-homelift": "Estratègia completa de contingut SEO i arquitectura web per posicionar ascensors domèstics de gamma alta, amb un recorregut fins a la sol·licitud de pressupost.",
 }

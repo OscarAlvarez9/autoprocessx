@@ -3,7 +3,7 @@ import { i18nAlternates } from "@/lib/i18n"
 
 const TITLE = "Automatización y gestión de catálogo WooCommerce | SEOscar"
 const DESCRIPTION =
-  "Automatización de catálogo en WooCommerce: alta desde la hoja del proveedor, fotos por EAN, categorías, stock y SEO. Tu equipo solo revisa y aprueba."
+  "Automatización de catálogo en WooCommerce: alta desde la hoja del proveedor, fotos por EAN, categorías, variantes, stock y SEO. Tu equipo solo revisa y aprueba."
 const URL = "https://www.seoscar.com/servicios/automatizacion-gestion-productos"
 
 export const metadata: Metadata = {

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     absolute: "Consultor SEO ecommerce para Shopify y WooCommerce | SEOscar",
   },
   description:
-    "Óscar Álvarez, analista de datos y consultor SEO de ecommerce. Posicionamiento, conversión y catálogo de tu tienda, del diagnóstico a la implementación.",
+    "Óscar Álvarez, analista de datos y consultor SEO de ecommerce. Posicionamiento, conversión y catálogo de tu tienda online, del diagnóstico a la implementación.",
   alternates: i18nAlternates("/", "es"),
 }
 

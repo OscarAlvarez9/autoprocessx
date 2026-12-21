@@ -9,7 +9,7 @@ import { casosEnOrden } from "@/lib/casosListado"
 
 const TITLE = "Casos d'èxit ecommerce: SEO, CRO, GEO i catàleg | SEOscar"
 const DESCRIPTION =
-  "Casos d'èxit ecommerce a WooCommerce i Shopify: el problema de partida, el que vaig fer i el resultat. A més, automatització, IA i SEO local i B2B."
+  "Casos d'èxit ecommerce a WooCommerce i Shopify: el problema de partida, el que vaig fer i el resultat. A més, automatització, IA i SEO per a negoci local i B2B."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

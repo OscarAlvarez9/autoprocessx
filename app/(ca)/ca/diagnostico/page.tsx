@@ -7,7 +7,7 @@ import { i18nAlternates } from "@/lib/i18n"
 
 const TITLE = "Auditoria SEO gratuïta per a ecommerce en 24-48 h | SEOscar"
 const DESCRIPTION =
-  "Diagnòstic gratuït de la teva botiga: respons quatre preguntes, reviso la teva web i en 24-48 h et dic on se t'escapen les vendes. Sense compromís."
+  "Diagnòstic gratuït de la teva botiga en línia: respons quatre preguntes, reviso el teu web a mà i en 24-48 h et dic on se t'escapen les vendes. Sense compromís."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

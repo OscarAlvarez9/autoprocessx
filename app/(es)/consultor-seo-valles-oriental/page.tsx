@@ -7,7 +7,7 @@ import { ORG_ID, SITE_URL } from "@/lib/seo"
 
 const TITLE = "Consultor SEO en el Vallès Oriental: Granollers y comarca"
 const DESCRIPTION =
-  "Consultor SEO para negocios del Vallès Oriental: Mollet, Sant Celoni, Cardedeu, La Garriga y toda la comarca, en Google, en el mapa y en ChatGPT."
+  "Consultor SEO para negocios del Vallès Oriental: Mollet, Sant Celoni, Cardedeu, La Garriga y toda la comarca, en Google, en el mapa y en ChatGPT. Trato directo."
 const URL = `${SITE_URL}/consultor-seo-valles-oriental`
 
 // Publicada el 14-oct-2026 con el visto bueno de Óscar.

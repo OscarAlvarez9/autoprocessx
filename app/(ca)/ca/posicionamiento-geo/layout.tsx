@@ -3,7 +3,7 @@ import { SITE_URL, i18nAlternates } from "@/lib/i18n"
 
 const TITLE = "Posicionament GEO ecommerce: que la IA citi la teva botiga"
 const DESCRIPTION =
-  "Que ChatGPT, Perplexity i els AI Overviews de Google citin la teva marca: accés de bots, schema, llms.txt i contingut citable. Diagnòstic gratuït, 24-48 h."
+  "Que ChatGPT, Perplexity i els AI Overviews de Google citin la teva marca: accés de bots d'IA, schema, llms.txt i contingut citable. Diagnòstic gratuït, 24-48 h."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

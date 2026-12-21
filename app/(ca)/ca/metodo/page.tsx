@@ -7,7 +7,7 @@ import { i18nAlternates } from "@/lib/i18n"
 
 const TITLE = "Mètode: del diagnòstic a vendre més, amb dades | SEOscar"
 const DESCRIPTION =
-  "Com treballo: diagnòstic amb dades reals, pla prioritzat per impacte en vendes, implementació sobre la teva botiga i seguiment mensual. El codi és teu."
+  "Com treballo: diagnòstic amb dades reals, un pla prioritzat per impacte en les vendes, implementació sobre la teva botiga i seguiment mes a mes. El codi és teu."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

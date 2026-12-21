@@ -43,7 +43,7 @@ const serviceSchema = {
 }
 
 const TITLE = "Plataformes internes a mida amb IA i RAG per a empreses"
-const DESCRIPTION = "Plataformes internes i aplicacions RAG a mida que responen amb els teus documents i citen la font. Next.js, PostgreSQL i n8n. El codi és teu."
+const DESCRIPTION = "Plataformes internes i aplicacions RAG a mida que responen amb els teus documents i en citen la font. Next.js, PostgreSQL i n8n, sense lock-in. El codi és teu."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
