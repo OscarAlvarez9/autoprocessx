@@ -10,7 +10,7 @@ import Accordion from "@mui/material/Accordion"
 import AccordionSummary from "@mui/material/AccordionSummary"
 import AccordionDetails from "@mui/material/AccordionDetails"
 import { tokens, fonts } from "@/lib/mui/theme"
-import { SiteHeader, SiteFooter, DiagnosticoCTA, ServiceHero, StatementBand, Reveal, ArtifactWindow, Crumbs } from "@/components/mui/shared"
+import { SiteHeader, SiteFooter, DiagnosticoCTA, ServiceHero, StatementBand, Reveal, ArtifactWindow, Crumbs, EntityDefinition } from "@/components/mui/shared"
 import BrandCaseCard from "@/components/mui/BrandCaseCard"
 import { EsNoMark } from "@/components/mui/landingGlyphs"
 import { N8nFlow } from "@/components/mui/artifacts"
@@ -474,6 +474,9 @@ export default function CrecimientoMui({ faqs }: { faqs: CrecimientoFaq[] }) {
       <SiteHeader />
       <Crumbs items={[{ label: "Crecimiento ecommerce" }]} />
       <Hero />
+      <EntityDefinition>
+        <Box component="strong" sx={{ color: tokens.ink, fontWeight: 700 }}>Crecimiento ecommerce</Box> es el servicio mensual de SEOscar para tiendas Shopify y WooCommerce que ya venden. Cada mes, Óscar Álvarez analiza los datos de la tienda, aplica él mismo los cambios de SEO, conversión o automatización y mide el resultado. No es una consultoría de recomendaciones, no tiene permanencia y, al terminar, el mantenimiento es opcional.
+      </EntityDefinition>
       <ParaQuien />
       <Incluye />
       <Entregables />

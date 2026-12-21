@@ -54,7 +54,8 @@ const organizationSchema = {
     width: 512,
     height: 512,
   },
-  description: "Consultoría SEO para ecommerce de Óscar Álvarez, en Barcelona y el Maresme. SEO y GEO que traen tráfico que compra, CRO, agente de ventas IA y automatización de procesos. Sobre tu plataforma actual, sin migrar.",
+  // Misma definición que el bloque visible de la home (EntityDefinition).
+  description: "SEOscar es la consultoría de Óscar Álvarez, analista de datos y consultor SEO de ecommerce con base en Sant Andreu de Llavaneres (Maresme, Barcelona). Trabaja sobre tiendas Shopify y WooCommerce ya en marcha, sin migrarlas: SEO y GEO, conversión y automatización del catálogo. Él mismo analiza, implementa y mide.",
   slogan: "Más tráfico que compra. Más visitas que convierten.",
   // Antes era un array vacío, que afirma "no tengo perfiles". Ahora van los
   // dos perfiles del negocio: LinkedIn de empresa y ficha de Google.
@@ -146,7 +147,7 @@ const websiteSchema = {
   "@id": `${SITE_URL}/#website`,
   name: "SEOscar",
   url: SITE_URL,
-  description: "Consultoría SEO para tiendas online y negocios locales de Óscar Álvarez, desde Sant Andreu de Llavaneres: SEO, GEO, CRO y automatización.",
+  description: "Consultoría SEO de ecommerce de Óscar Álvarez, desde Sant Andreu de Llavaneres (Maresme): SEO y GEO, conversión y automatización del catálogo para Shopify y WooCommerce.",
   inLanguage: ["es-ES", "ca-ES"],
   publisher: { "@id": ORG_ID },
 };

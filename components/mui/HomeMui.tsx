@@ -16,7 +16,7 @@ import AccordionSummary from "@mui/material/AccordionSummary"
 import AccordionDetails from "@mui/material/AccordionDetails"
 import { tokens, fonts } from "@/lib/mui/theme"
 import { RoasChart, StoreTemplate, Funnel, Gauge, DatosIntuicion, StockDesync, N8nFlow, ConversionChart, UnnecessaryApps, ToolsScatter } from "@/components/mui/artifacts"
-import { SiteHeader, SiteFooter, DiagnosticoCTA, Blueprint, StatementBand, Reveal, HeroReveal, PrimaryCTA, ArtifactWindow } from "@/components/mui/shared"
+import { SiteHeader, SiteFooter, DiagnosticoCTA, Blueprint, StatementBand, Reveal, HeroReveal, PrimaryCTA, ArtifactWindow, EntityDefinition } from "@/components/mui/shared"
 import ScrollSteps, { type ScrollStep } from "@/components/mui/ScrollSteps"
 import ClientShowcase from "@/components/mui/ClientShowcase"
 import FeaturedCases from "@/components/mui/FeaturedCases"
@@ -599,6 +599,9 @@ export default function HomeMui() {
     <Box sx={{ bgcolor: tokens.paper, color: tokens.body, fontFamily: fonts.sans }}>
       <SiteHeader />
       <Hero />
+      <EntityDefinition centered>
+        <Box component="strong" sx={{ color: tokens.ink, fontWeight: 700 }}>SEOscar</Box> es la consultoría de Óscar Álvarez, analista de datos y consultor SEO de ecommerce con base en Sant Andreu de Llavaneres (Maresme, Barcelona). Trabaja sobre tiendas Shopify y WooCommerce ya en marcha, sin migrarlas: SEO y GEO, conversión y automatización del catálogo. Él mismo analiza, implementa y mide. El diagnóstico inicial es gratis y llega en 24 a 48 horas.
+      </EntityDefinition>
       <ClientShowcase />
       <Problems />
       <Areas />

@@ -478,7 +478,7 @@ function EnProduccion() {
                 Ja gestiona un catàleg de rellotges i joieria en producció.
               </Typography>
               <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 17 }, color: tokens.body, mb: { xs: 3.5, md: 4.5 }, maxWidth: 560 }}>
-                A marea.es el producte arriba sol des dels fulls del proveïdor fins a la botiga, amb totes les escriptures simulades, amb còpia de seguretat i verificades.
+                {"El sistema de gestió de productes de SEOscar automatitza el catàleg des del full del proveïdor fins a la fitxa publicada, amb fluxos de n8n sobre Shopify o WooCommerce. A marea.es gestiona 2.293 referències de rellotges i joieria amb 25 fluxos en producció, i l'equip només revisa i aprova el que el sistema prepara."}
               </Typography>
               <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", rowGap: 3.5 }}>
                 {cifras.map((m, i) => (

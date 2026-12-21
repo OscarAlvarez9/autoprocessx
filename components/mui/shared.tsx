@@ -380,6 +380,22 @@ export function HeroReveal({ children, delay = 0 }: { children: React.ReactNode;
   )
 }
 
+// Bloque de definición de entidad: 40-60 palabras en texto visible, en tercera
+// persona y empezando por la entidad ("SEOscar es…"). Es la frase que citan
+// los buscadores y los asistentes de IA, y dice lo mismo que la descripción de
+// la Organización en los datos estructurados. Uno por página como mucho arriba.
+export function EntityDefinition({ children, centered }: { children: React.ReactNode; centered?: boolean }) {
+  return (
+    <Box component="section" sx={{ borderBottom: `1px solid ${tokens.lineSoft}` }}>
+      <Container sx={{ py: { xs: 4, md: 5 } }}>
+        <Typography component="p" sx={{ fontSize: { xs: 15.5, md: 17 }, lineHeight: 1.65, color: tokens.body, maxWidth: 780, mx: centered ? "auto" : 0, textAlign: centered ? "center" : "left", textWrap: "pretty" }}>
+          {children}
+        </Typography>
+      </Container>
+    </Box>
+  )
+}
+
 export function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const reduce = useReducedMotion()
   if (reduce) return <>{children}</>
