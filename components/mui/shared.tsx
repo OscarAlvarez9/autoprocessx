@@ -77,7 +77,6 @@ const T = {
     footCompany: [
       ["Agencia Shopify", "/agencia-shopify"],
       ["Agencia WooCommerce", "/agencia-woocommerce"],
-      ["Agencia Magento", "/agencia-magento"],
       ["SEO local en Catalunya", "/seo-catalunya"],
       ["SEO en Barcelona", "/consultor-seo-barcelona"],
       ["SEO en el Maresme", "/agencia-seo-maresme"],
@@ -142,7 +141,6 @@ const T = {
     footCompany: [
       ["Agència Shopify", "/agencia-shopify"],
       ["Agència WooCommerce", "/agencia-woocommerce"],
-      ["Agència Magento", "/agencia-magento"],
       ["SEO local a Catalunya", "/seo-catalunya"],
       ["SEO a Barcelona", "/consultor-seo-barcelona"],
       ["SEO al Maresme", "/agencia-seo-maresme"],

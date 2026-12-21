@@ -432,7 +432,7 @@ function PlatformsBlock() {
         </Box>
         <Reveal>
           <Typography variant="body2" sx={{ color: tokens.muted, mt: 2.5, maxWidth: 640 }}>
-            ¿<Box component={Link} href="/agencia-magento" sx={{ color: tokens.ink, fontWeight: 600, textDecoration: "underline", textDecorationColor: tokens.line, "&:hover": { textDecorationColor: tokens.petrol } }}>Magento</Box> u otra plataforma? La{" "}
+            ¿Magento u otra plataforma? La{" "}
             <Box component={Link} href="/servicios/auditoria-seo-geo" sx={{ color: tokens.ink, fontWeight: 600, textDecoration: "underline", textDecorationColor: tokens.line, "&:hover": { textDecorationColor: tokens.petrol } }}>auditoría SEO/GEO</Box>{" "}
             y la automatización trabajan sobre cualquier stack.
           </Typography>

@@ -91,6 +91,9 @@ const nextConfig: NextConfig = {
       { source: "/servicios/seo-geo", destination: "/servicios/crecimiento-ecommerce", permanent: true },
       { source: "/servicios/aplicaciones-ia", destination: "/servicios/a-medida", permanent: true },
       { source: "/servicios", destination: "/servicios/crecimiento-ecommerce", permanent: true },
+      // Magento deja de ser un servicio propio (dic-2026): la auditoría sirve para cualquier plataforma.
+      { source: "/agencia-magento", destination: "/servicios/auditoria-seo-geo", permanent: true },
+      { source: "/ca/agencia-magento", destination: "/ca/servicios/auditoria-seo-geo", permanent: true },
       { source: "/servicios/seo", destination: "/servicios/crecimiento-ecommerce", permanent: true },
       { source: "/servicios/seo-local", destination: "/servicios/crecimiento-ecommerce", permanent: true },
       { source: "/servicios/posicionamiento-ia", destination: "/servicios/crecimiento-ecommerce", permanent: true },

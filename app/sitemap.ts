@@ -33,7 +33,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/servicios/agente-ventas-ia`, lastModified: at('/servicios/agente-ventas-ia'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/servicios/auditoria-seo-geo`, lastModified: at('/servicios/auditoria-seo-geo'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/posicionamiento-geo`, lastModified: at('/posicionamiento-geo'), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/agencia-magento`, lastModified: at('/agencia-magento'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/agencia-shopify`, lastModified: at('/agencia-shopify'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/agencia-woocommerce`, lastModified: at('/agencia-woocommerce'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/casos-de-exito`, lastModified: at('/casos-de-exito'), changeFrequency: 'monthly', priority: 0.8 },

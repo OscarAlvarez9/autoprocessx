@@ -625,7 +625,7 @@ function PlatformsBlock() {
         </Box>
         <Reveal>
           <Typography variant="body2" sx={{ color: tokens.muted, mt: 2.5, maxWidth: 640 }}>
-            <Box component={Link} href="/agencia-magento" sx={{ color: tokens.ink, fontWeight: 600, textDecoration: "underline", textDecorationColor: tokens.line, "&:hover": { textDecorationColor: tokens.petrol } }}>Magento</Box> o una altra plataforma? {"L'"}
+            Magento o una altra plataforma? {"L'"}
             <Box component={Link} href="/servicios/auditoria-seo-geo" sx={{ color: tokens.ink, fontWeight: 600, textDecoration: "underline", textDecorationColor: tokens.line, "&:hover": { textDecorationColor: tokens.petrol } }}>auditoria SEO/GEO</Box>{" "}
             {"i l'automatització treballen sobre qualsevol stack."}
           </Typography>

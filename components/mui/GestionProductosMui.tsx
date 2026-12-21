@@ -505,7 +505,7 @@ function SobreTuTienda() {
   const cols: { title: string; body: string; items: [string, string?][] }[] = [
     { title: "De dónde salen los datos", body: "La hoja de cálculo del proveedor, un Excel o CSV que te envían, o tu ERP.", items: [["Google Sheets"], ["Excel y CSV"], ["ERP"]] },
     { title: "Dónde están las fotos", body: "La carpeta compartida del proveedor o la tuya, identificadas por EAN o referencia.", items: [["Dropbox"], ["Google Drive"]] },
-    { title: "Dónde se publica", body: "En producción hoy sobre WooCommerce. En Shopify o Magento cambian los conectores, no la lógica.", items: [["WooCommerce", "/agencia-woocommerce"], ["Shopify", "/agencia-shopify"], ["Magento", "/agencia-magento"]] },
+    { title: "Dónde se publica", body: "En producción hoy sobre WooCommerce. En Shopify o Magento cambian los conectores, no la lógica.", items: [["WooCommerce", "/agencia-woocommerce"], ["Shopify", "/agencia-shopify"]] },
   ]
   const chip = ([label, href]: [string, string?]) => {
     const sx = { textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5, border: `1px solid ${tokens.line}`, borderRadius: 999, px: 1.5, py: 0.6, bgcolor: tokens.win } as const

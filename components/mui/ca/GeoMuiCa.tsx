@@ -185,7 +185,6 @@ function ParaQuien() {
   const plataformas: [string, string][] = [
     ["Shopify", "/agencia-shopify"],
     ["WooCommerce", "/agencia-woocommerce"],
-    ["Magento", "/agencia-magento"],
   ]
   const zonas: [string, string][] = [
     ["Maresme", "/agencia-seo-maresme"],
