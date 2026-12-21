@@ -9,7 +9,10 @@ import Typography from "@mui/material/Typography"
 import Paper from "@mui/material/Paper"
 import Button from "@mui/material/Button"
 import { tokens, fonts } from "@/lib/mui/theme"
+import Image from "next/image"
 import { SiteHeader, SiteFooter, Blueprint, Crumbs } from "@/components/mui/shared"
+import FeaturedCases from "@/components/mui/FeaturedCases"
+import { FOUNDER_PHOTO } from "@/components/mui/FounderPhoto"
 import { quote } from "@/lib/commerce/pricing/engine"
 import { normalizeDomain } from "@/lib/commerce/validation"
 import {
@@ -59,6 +62,7 @@ export default function AuditConfigurator() {
   const [languages, setLanguages] = useState(1)
   const [domain, setDomain] = useState("")
   const [domainTouched, setDomainTouched] = useState(false)
+  const [payNote, setPayNote] = useState(false)
 
   const togglePlatform = (p: Platform) =>
     setPlatforms((cur) => (cur.includes(p) ? cur.filter((x) => x !== p) : [...cur, p]))
@@ -86,20 +90,29 @@ export default function AuditConfigurator() {
     <Box sx={{ bgcolor: tokens.paper, minHeight: "100dvh", display: "flex", flexDirection: "column" }}>
       <SiteHeader />
       <Box component="main" sx={{ flex: 1 }}>
-        <Box component="section" sx={{ position: "relative", overflow: "hidden", pt: { xs: 4, md: 6 }, pb: { xs: 8, md: 12 } }}>
+        <Box component="section" sx={{ position: "relative", overflow: "hidden", pt: { xs: 4, md: 6 }, pb: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
           <Blueprint />
-          <Container maxWidth="md" sx={{ position: "relative", zIndex: 1 }}>
+          <Container sx={{ position: "relative", zIndex: 1 }}>
             <Box sx={{ mx: { xs: -2, sm: -3 } }}>
               <Crumbs items={[{ label: "Auditoría SEO y GEO", href: "/servicios/auditoria-seo-geo" }, { label: "Configurador" }]} />
             </Box>
 
-            <Box role="note" sx={{ mt: 2, mb: 3, px: 2, py: 1.25, borderRadius: 2, border: `1px dashed ${tokens.line}`, bgcolor: tokens.surface }}>
-              <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted, lineHeight: 1.5 }}>
-                Vista previa interna · tarifa en borrador · el pago online aún no está activo
+            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 1.2fr) minmax(0, 1fr)" }, gap: { xs: 4, md: 6 }, alignItems: "start", mt: { xs: 2, md: 3 } }}>
+            {/* columna principal: titular + configurador */}
+            <Box sx={{ minWidth: 0 }}>
+              <Typography component="h1" sx={{ fontFamily: fonts.serif, fontWeight: 600, color: tokens.ink, fontSize: { xs: 32, md: 46 }, lineHeight: 1.08, letterSpacing: "-0.01em", mb: 1.5 }}>
+                Configura tu auditoría y ve el precio al momento.
               </Typography>
-            </Box>
+              <Typography sx={{ color: tokens.body, fontSize: { xs: 16, md: 18 }, mb: { xs: 3, md: 4 }, maxWidth: 560 }}>
+                Tres preguntas y sin dejar el email. Si tu tienda encaja en la tarifa estándar, la reservas aquí mismo; si no, te la presupuesto a mano.
+              </Typography>
 
-            <Paper elevation={2} sx={{ p: { xs: 2.5, sm: 3.5, md: 5 }, borderRadius: 3, border: `1px solid ${tokens.lineSoft}` }}>
+              {/* en móvil el vídeo va antes del configurador; en escritorio, en la columna derecha */}
+              <Box sx={{ display: { xs: "block", md: "none" }, mb: 3 }}>
+                <VideoSlot />
+              </Box>
+
+            <Paper elevation={2} sx={{ p: { xs: 2.5, sm: 3.5, md: 4.5 }, borderRadius: 3, border: `1px solid ${tokens.lineSoft}` }}>
               {/* progreso */}
               <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 1.25 }}>
                 <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.muted }}>
@@ -120,7 +133,7 @@ export default function AuditConfigurator() {
                 <Box sx={{ height: "100%", width: `${((step + 1) / TOTAL) * 100}%`, bgcolor: tokens.cobalt, transition: "width .3s ease", "@media (prefers-reduced-motion: reduce)": { transition: "none" } }} />
               </Box>
 
-              <Typography component="h1" sx={{ fontFamily: fonts.serif, fontWeight: 600, color: tokens.ink, fontSize: { xs: 26, md: 34 }, lineHeight: 1.15, mb: 1 }}>
+              <Typography component="h2" sx={{ fontFamily: fonts.serif, fontWeight: 600, color: tokens.ink, fontSize: { xs: 24, md: 30 }, lineHeight: 1.15, mb: 1 }}>
                 {STEPS[step].title}
               </Typography>
               <Typography sx={{ color: tokens.body, fontSize: { xs: 15, md: 16 }, mb: { xs: 3, md: 4 } }}>{STEPS[step].sub}</Typography>
@@ -222,12 +235,24 @@ export default function AuditConfigurator() {
                         )}
                       </Box>
 
-                      <Stack direction={{ xs: "column", sm: "row" }} sx={{ gap: 1.5, mt: 3, alignItems: { sm: "center" } }}>
-                        <Button variant="contained" color="primary" disabled sx={{ borderRadius: 2, minHeight: 48, width: { xs: "100%", sm: "auto" } }}>
-                          Pagar {eur(result.total)} y reservar
-                        </Button>
-                        <Typography sx={{ fontSize: 13, color: tokens.muted }}>El pago online se activará cuando apruebe la tarifa.</Typography>
+                      <Button
+                        variant="contained"
+                        color="primary"
+                        aria-disabled
+                        onClick={() => setPayNote(true)}
+                        sx={{ mt: 3, borderRadius: 2, minHeight: 52, fontSize: 16, width: "100%" }}
+                      >
+                        Pagar {eur(result.total)} y reservar
+                      </Button>
+                      <Stack direction="row" sx={{ alignItems: "center", justifyContent: "center", gap: 0.75, mt: 1.25 }}>
+                        <LockIcon />
+                        <Typography sx={{ fontSize: 13, color: tokens.muted }}>Pago con tarjeta a través de Stripe. No guardo los datos de tu tarjeta.</Typography>
                       </Stack>
+                      {payNote && (
+                        <Typography role="status" sx={{ mt: 1.5, fontSize: 13, color: tokens.ink, bgcolor: tokens.surface, borderRadius: 2, px: 1.5, py: 1, textAlign: "center" }}>
+                          Vista previa: el pago online se activará cuando apruebe la tarifa.
+                        </Typography>
+                      )}
                     </>
                   )}
 
@@ -268,11 +293,152 @@ export default function AuditConfigurator() {
                 </Button>
               )}
             </Paper>
+              <Typography sx={{ mt: 1.5, fontFamily: fonts.mono, fontSize: 11.5, color: tokens.muted }}>
+                Vista previa interna · tarifa en borrador
+              </Typography>
+            </Box>
+
+            {/* columna de confianza */}
+            <Box component="aside" sx={{ minWidth: 0, display: "grid", gap: 2.5, position: { md: "sticky" }, top: { md: 96 } }}>
+              <Box sx={{ display: { xs: "none", md: "block" } }}>
+                <VideoSlot />
+              </Box>
+              <FounderCard />
+              <Guarantees />
+            </Box>
+            </Box>
           </Container>
         </Box>
+
+        {/* qué recibes: los cuatro entregables que ya publica la página de la auditoría */}
+        <Box component="section" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}` }}>
+          <Container>
+            <Typography component="h2" sx={{ fontFamily: fonts.serif, fontWeight: 600, color: tokens.ink, fontSize: { xs: 28, md: 40 }, lineHeight: 1.1, mb: { xs: 4, md: 5 }, maxWidth: 640 }}>
+              Qué te llevas con la auditoría.
+            </Typography>
+            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "repeat(2, minmax(0, 1fr))", md: "repeat(4, minmax(0, 1fr))" }, gap: 2 }}>
+              {ENTREGABLES.map((e) => (
+                <Box key={e.n} sx={{ p: 2.5, borderRadius: 3, bgcolor: tokens.win, border: `1px solid ${tokens.lineSoft}` }}>
+                  <Typography sx={{ fontFamily: fonts.mono, fontSize: 12, color: tokens.cobalt, mb: 1.5 }}>{e.n}</Typography>
+                  <Typography component="h3" sx={{ fontWeight: 700, color: tokens.ink, fontSize: 17, mb: 0.75 }}>{e.t}</Typography>
+                  <Typography sx={{ color: tokens.body, fontSize: 15, lineHeight: 1.55 }}>{e.d}</Typography>
+                </Box>
+              ))}
+            </Box>
+          </Container>
+        </Box>
+
+        <FeaturedCases title="Tiendas en las que ya he trabajado." slugs={["marea-es", "farmacia-garcia-del-cerro", "totfinestra"]} />
       </Box>
       <SiteFooter />
     </Box>
+  )
+}
+
+// Vídeo de presentación. Cuando esté grabado: pon la ruta en src (y un póster)
+// y se pinta un <video> con controles, sin autoplay ni sonido automático y
+// con preload="none" para no pesar en la carga. Mientras src sea null se ve
+// el hueco reservado con la misma proporción, así el diseño no salta.
+const VIDEO: { src: string | null; poster: string | null } = { src: null, poster: null }
+
+function VideoSlot() {
+  if (VIDEO.src) {
+    return (
+      <Box sx={{ borderRadius: 3, overflow: "hidden", border: `1px solid ${tokens.lineSoft}`, aspectRatio: "16 / 9", bgcolor: tokens.ink }}>
+        <video src={VIDEO.src} poster={VIDEO.poster ?? undefined} controls preload="none" playsInline style={{ width: "100%", height: "100%", display: "block", objectFit: "cover" }} />
+      </Box>
+    )
+  }
+  return (
+    <Box
+      role="img"
+      aria-label="Espacio reservado para el vídeo de presentación de la auditoría"
+      sx={{
+        position: "relative",
+        aspectRatio: "16 / 9",
+        borderRadius: 3,
+        overflow: "hidden",
+        bgcolor: tokens.cobalt,
+        backgroundImage: `linear-gradient(rgba(255,239,179,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,239,179,.06) 1px, transparent 1px)`,
+        backgroundSize: "28px 28px",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 1.5,
+        color: "#FFEFB3",
+        textAlign: "center",
+        px: 3,
+      }}
+    >
+      <Box sx={{ width: 64, height: 64, borderRadius: "50%", bgcolor: tokens.accentSoft, display: "grid", placeItems: "center", boxShadow: "0 8px 24px rgba(0,0,0,.25)" }}>
+        <svg width="22" height="24" viewBox="0 0 22 24" aria-hidden><path d="M2 2.5v19a1 1 0 0 0 1.5.86l16-9.5a1 1 0 0 0 0-1.72l-16-9.5A1 1 0 0 0 2 2.5Z" fill="#013E37" /></svg>
+      </Box>
+      <Typography sx={{ fontFamily: fonts.serif, fontSize: { xs: 18, md: 20 }, fontWeight: 600, color: "#FFEFB3", lineHeight: 1.2 }}>
+        Te enseño cómo es una auditoría por dentro
+      </Typography>
+      <Typography sx={{ position: "absolute", left: 14, bottom: 10, fontFamily: fonts.mono, fontSize: 11, color: tokens.onDarkMuted }}>
+        hueco del vídeo · 16:9
+      </Typography>
+    </Box>
+  )
+}
+
+function FounderCard() {
+  return (
+    <Box sx={{ p: 2.5, borderRadius: 3, bgcolor: tokens.win, border: `1px solid ${tokens.lineSoft}` }}>
+      <Stack direction="row" sx={{ gap: 1.75, alignItems: "center", mb: 1.5 }}>
+        <Box sx={{ position: "relative", width: 56, height: 56, borderRadius: "50%", overflow: "hidden", flexShrink: 0, border: `1px solid ${tokens.line}` }}>
+          <Image src={FOUNDER_PHOTO} alt="Óscar Álvarez" fill sizes="56px" style={{ objectFit: "cover", objectPosition: "50% 30%" }} />
+        </Box>
+        <Box sx={{ minWidth: 0 }}>
+          <Typography sx={{ fontWeight: 700, color: tokens.ink, fontSize: 16 }}>Óscar Álvarez</Typography>
+          <Typography sx={{ fontSize: 13, color: tokens.muted }}>Consultor SEO de ecommerce</Typography>
+        </Box>
+      </Stack>
+      <Typography sx={{ color: tokens.body, fontSize: 15, lineHeight: 1.6 }}>
+        La auditoría la hago yo de principio a fin y te la explico en directo. Trabajo solo: hablas siempre conmigo.
+      </Typography>
+      <Box component={Link} href="/sobre-nosotros" sx={{ display: "inline-flex", alignItems: "center", minHeight: 44, mb: -1, fontSize: 14, fontWeight: 600, color: tokens.ink, textDecoration: "underline", textDecorationColor: tokens.line, "&:hover": { textDecorationColor: tokens.cobalt } }}>
+        Quién hay detrás ↗
+      </Box>
+    </Box>
+  )
+}
+
+const GARANTIAS = [
+  "Precio cerrado que sabes antes de empezar",
+  "Sin bolsa de horas ni ampliaciones a mitad",
+  "Sin permanencia: el documento es tuyo, lo apliques conmigo o por tu cuenta",
+  "Sesión de entrega en directo para resolver dudas",
+]
+
+function Guarantees() {
+  return (
+    <Box component="ul" sx={{ listStyle: "none", m: 0, p: 2.5, borderRadius: 3, border: `1px solid ${tokens.lineSoft}`, display: "grid", gap: 1.25 }}>
+      {GARANTIAS.map((g) => (
+        <Box component="li" key={g} sx={{ display: "flex", gap: 1.25, fontSize: 15, color: tokens.body, lineHeight: 1.5 }}>
+          <Box component="span" aria-hidden sx={{ flexShrink: 0, mt: "2px", width: 20, height: 20, borderRadius: "50%", bgcolor: "rgba(15,138,94,.12)", color: tokens.green, fontSize: 12, fontWeight: 800, display: "grid", placeItems: "center" }}>✓</Box>
+          {g}
+        </Box>
+      ))}
+    </Box>
+  )
+}
+
+const ENTREGABLES = [
+  { n: "01", t: "El documento completo", d: "Todo lo encontrado en las cuatro áreas, explicado en claro y con ejemplos de tu propia tienda. Nada de volcados de herramienta." },
+  { n: "02", t: "Plan priorizado por impacto", d: "Cada mejora ordenada por lo que aporta a la venta, no por lo fácil que es. Sabes por dónde empezar y por qué." },
+  { n: "03", t: "Revisión de diseño accionable", d: "Recomendaciones concretas de jerarquía, fricción y confianza, listas para pasar a quien toque tu tienda." },
+  { n: "04", t: "Sesión de entrega", d: "Te lo explico en directo y resuelvo dudas, para que el documento no se quede en un PDF sin abrir." },
+]
+
+function LockIcon() {
+  return (
+    <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden>
+      <rect x="1" y="6" width="10" height="7.5" rx="1.5" fill="none" stroke={tokens.muted} strokeWidth="1.4" />
+      <path d="M3.5 6V4.2a2.5 2.5 0 0 1 5 0V6" fill="none" stroke={tokens.muted} strokeWidth="1.4" />
+    </svg>
   )
 }
 
