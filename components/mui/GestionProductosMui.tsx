@@ -479,7 +479,7 @@ function EnProduccion() {
                 Ya gestiona un catálogo de relojes y joyería en producción.
               </Typography>
               <Typography variant="body1" sx={{ fontSize: { xs: 16, md: 17 }, color: tokens.body, mb: { xs: 3.5, md: 4.5 }, maxWidth: 560 }}>
-                El sistema de gestión de productos de SEOscar automatiza el catálogo de la hoja del proveedor a la ficha publicada, con flujos de n8n sobre Shopify o WooCommerce. En marea.es gestiona 2.293 referencias de relojes y joyería con 25 flujos en producción, y el equipo solo revisa y aprueba lo que el sistema prepara.
+                En marea.es el producto llega solo desde las hojas del proveedor hasta la tienda, con todas las escrituras simuladas, respaldadas y verificadas.
               </Typography>
               <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", rowGap: 3.5 }}>
                 {cifras.map((m, i) => (
