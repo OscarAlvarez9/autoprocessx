@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { baseMetadata } from "@/lib/siteMetadata"
 import { i18nAlternates } from "@/lib/i18n"
 import Link from "next/link"
 import LegalShell from "@/components/LegalShell"
@@ -7,6 +8,8 @@ import CookiePreferencesButton from "@/components/CookiePreferencesButton"
 export const metadata: Metadata = {
     title: { absolute: "Política de cookies: qué uso y cómo gestionarlas | SEOscar" },
     description: "Qué cookies técnicas y analíticas utiliza la web de SEOscar, con qué finalidad y cómo puedes aceptarlas, rechazarlas o retirar tu consentimiento cuando quieras.",
+    openGraph: { ...baseMetadata.openGraph, images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SEOscar, consultor SEO para ecommerce en Barcelona" }], url: "https://www.seoscar.com/cookies", title: "Política de cookies: qué uso y cómo gestionarlas | SEOscar", description: "Qué cookies técnicas y analíticas utiliza la web de SEOscar, con qué finalidad y cómo puedes aceptarlas, rechazarlas o retirar tu consentimiento cuando quieras." },
+    twitter: { ...baseMetadata.twitter, title: "Política de cookies: qué uso y cómo gestionarlas | SEOscar", description: "Qué cookies técnicas y analíticas utiliza la web de SEOscar, con qué finalidad y cómo puedes aceptarlas, rechazarlas o retirar tu consentimiento cuando quieras." },
     alternates: i18nAlternates("/cookies", "es"),
     robots: { index: true, follow: true },
 }

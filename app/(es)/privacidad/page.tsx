@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { baseMetadata } from "@/lib/siteMetadata"
 import { i18nAlternates } from "@/lib/i18n"
 import Link from "next/link"
 import LegalShell from "@/components/LegalShell"
@@ -6,6 +7,8 @@ import LegalShell from "@/components/LegalShell"
 export const metadata: Metadata = {
     title: { absolute: "Política de privacidad y protección de datos personales" },
     description: "Cómo tratamos tus datos en SEOscar: finalidad, base legal, conservación, destinatarios y tus derechos de acceso, conforme al RGPD y la LOPDGDD española vigente.",
+    openGraph: { ...baseMetadata.openGraph, images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SEOscar, consultor SEO para ecommerce en Barcelona" }], url: "https://www.seoscar.com/privacidad", title: "Política de privacidad y protección de datos personales", description: "Cómo tratamos tus datos en SEOscar: finalidad, base legal, conservación, destinatarios y tus derechos de acceso, conforme al RGPD y la LOPDGDD española vigente." },
+    twitter: { ...baseMetadata.twitter, title: "Política de privacidad y protección de datos personales", description: "Cómo tratamos tus datos en SEOscar: finalidad, base legal, conservación, destinatarios y tus derechos de acceso, conforme al RGPD y la LOPDGDD española vigente." },
     alternates: i18nAlternates("/privacidad", "es"),
     robots: { index: true, follow: true },
 }

@@ -1,10 +1,13 @@
 import type { Metadata } from "next"
+import { caMetadata } from "@/lib/siteMetadata"
 import { i18nAlternates } from "@/lib/i18n"
 import LegalShell from "@/components/LegalShell"
 
 export const metadata: Metadata = {
     title: { absolute: "Avís legal i condicions generals d'ús del lloc web | SEOscar" },
     description: "Avís legal de SEOscar: titularitat del lloc web, condicions d'ús, propietat intel·lectual, responsabilitat i legislació aplicable d'acord amb la LSSI-CE vigent.",
+    openGraph: { ...caMetadata.openGraph, images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SEOscar, consultor SEO per a ecommerce a Barcelona" }], url: "https://www.seoscar.com/ca/aviso-legal", title: "Avís legal i condicions generals d'ús del lloc web | SEOscar", description: "Avís legal de SEOscar: titularitat del lloc web, condicions d'ús, propietat intel·lectual, responsabilitat i legislació aplicable d'acord amb la LSSI-CE vigent." },
+    twitter: { ...caMetadata.twitter, title: "Avís legal i condicions generals d'ús del lloc web | SEOscar", description: "Avís legal de SEOscar: titularitat del lloc web, condicions d'ús, propietat intel·lectual, responsabilitat i legislació aplicable d'acord amb la LSSI-CE vigent." },
     alternates: i18nAlternates("/aviso-legal", "ca"),
     robots: { index: true, follow: true },
 }

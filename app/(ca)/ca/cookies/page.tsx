@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { caMetadata } from "@/lib/siteMetadata"
 import { i18nAlternates } from "@/lib/i18n"
 import Link from "@/components/LocaleLink"
 import LegalShell from "@/components/LegalShell"
@@ -7,6 +8,8 @@ import CookiePreferencesButton from "@/components/CookiePreferencesButton"
 export const metadata: Metadata = {
     title: { absolute: "Política de galetes: quines faig servir i com gestionar-les" },
     description: "Quines galetes tècniques i analítiques fa servir el web de SEOscar, amb quina finalitat i com acceptar-les, rebutjar-les o retirar el consentiment quan vulguis.",
+    openGraph: { ...caMetadata.openGraph, images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SEOscar, consultor SEO per a ecommerce a Barcelona" }], url: "https://www.seoscar.com/ca/cookies", title: "Política de galetes: quines faig servir i com gestionar-les", description: "Quines galetes tècniques i analítiques fa servir el web de SEOscar, amb quina finalitat i com acceptar-les, rebutjar-les o retirar el consentiment quan vulguis." },
+    twitter: { ...caMetadata.twitter, title: "Política de galetes: quines faig servir i com gestionar-les", description: "Quines galetes tècniques i analítiques fa servir el web de SEOscar, amb quina finalitat i com acceptar-les, rebutjar-les o retirar el consentiment quan vulguis." },
     alternates: i18nAlternates("/cookies", "ca"),
     robots: { index: true, follow: true },
 }
