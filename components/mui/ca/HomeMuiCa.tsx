@@ -21,6 +21,7 @@ import { SiteHeader, SiteFooter, DiagnosticoCTA, Blueprint, StatementBand, Revea
 import ScrollSteps, { type ScrollStep } from "@/components/mui/ScrollSteps"
 import ClientShowcase from "@/components/mui/ClientShowcase"
 import FeaturedCases from "@/components/mui/FeaturedCases"
+import FounderPhoto from "@/components/mui/FounderPhoto"
 
 
 /* ---------- secciones ---------- */
@@ -805,6 +806,53 @@ function Faq() {
   )
 }
 
+/* ---------- Sobre l'Òscar ---------- */
+// Mateixos fets que la versió en castellà (màster, base a Premià). Sense anys ni
+// xifres noves.
+function SobreMi() {
+  const files: [string, string][] = [
+    ["formació", "Analista de dades, amb un màster en Big Data."],
+    ["feina", "SEO, analítica, CRO i desenvolupament d'automatitzacions i integracions."],
+    ["com", "Sol, sense gestors de compte: parles amb qui implementa."],
+    ["on", "Des de Premià de Mar, per a botigues de tot Espanya."],
+  ]
+  return (
+    <Box component="section" id="sobre-mi" sx={{ py: { xs: 8, md: 12 }, borderBottom: `1px solid ${tokens.lineSoft}`, scrollMarginTop: 72 }}>
+      <Container>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "320px 1fr" }, gap: { xs: 4, md: 8 }, alignItems: "start" }}>
+          <Reveal>
+            <FounderPhoto alt="Òscar Álvarez, analista de dades i consultor SEO d'ecommerce, darrere de SEOscar" caption="Òscar Álvarez · Premià de Mar" maxWidth={320} />
+          </Reveal>
+          <Reveal delay={0.08}>
+            <Box>
+              <Typography variant="h2" sx={{ fontSize: { xs: 28, md: 40 }, color: tokens.ink, mb: 2.5 }}>
+                Dades, SEO i la capacitat d&apos;implementar-ho.
+              </Typography>
+              <Typography variant="body1" sx={{ color: tokens.body, mb: 2, maxWidth: 560 }}>
+                Sóc analista de dades i consultor especialitzat en ecommerce. Combino SEO, analítica i desenvolupament per detectar problemes i implementar solucions.
+              </Typography>
+              <Typography variant="body1" sx={{ color: tokens.body, mb: 3.5, maxWidth: 560 }}>
+                {"No em quedo en l'auditoria ni en una llista de recomanacions. Si el problema és tècnic, de conversió o de catàleg, puc desenvolupar i implantar la millora o el sistema que cal, i mesurar després si ha funcionat."}
+              </Typography>
+              <Button component={Link} href="/portfolio-oscar-alvarez" sx={{ color: tokens.ink, fontWeight: 700, px: 0, "&:hover": { bgcolor: "transparent", color: tokens.petrol } }}>
+                Veure el meu portfolio <Box component="span" sx={{ color: tokens.petrol, ml: 0.5 }}>↗</Box>
+              </Button>
+              <Box component="dl" sx={{ m: 0, mt: 4, borderTop: `1px solid ${tokens.line}` }}>
+                {files.map(([k, v]) => (
+                  <Box key={k} sx={{ display: "grid", gridTemplateColumns: "96px 1fr", gap: 2, py: 2, borderBottom: `1px solid ${tokens.line}` }}>
+                    <Typography component="dt" sx={{ fontFamily: fonts.mono, fontSize: 12.5, color: tokens.muted, pt: 0.3 }}>{k}</Typography>
+                    <Typography component="dd" sx={{ m: 0, color: tokens.ink, fontWeight: 600 }}>{v}</Typography>
+                  </Box>
+                ))}
+              </Box>
+            </Box>
+          </Reveal>
+        </Box>
+      </Container>
+    </Box>
+  )
+}
+
 export default function HomeMuiCa() {
   return (
     <Box sx={{ bgcolor: tokens.paper, color: tokens.body, fontFamily: fonts.sans }}>
@@ -822,6 +870,7 @@ export default function HomeMuiCa() {
       <Methodology />
       {/* BOFU · decisión: prueba real → herramienta de decisión → objeciones → manifiesto → único CTA */}
       <FeaturedCases id="casos" title="Botigues que creixen sobre la seva pròpia plataforma." slugs={["marea-es", "farmacia-garcia-del-cerro", "totfinestra"]} />
+      <SobreMi />
       <RoiCalc />
       <Faq />
       <StatementBand title="Enginyeria, no fum. Al servei de fer que la teva botiga vengui més." photo="/assets/gen/photo-estudio.png" />
